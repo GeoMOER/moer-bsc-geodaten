@@ -26,7 +26,7 @@ Die Bearbeitungsschritte in Ihrer README haben Sie bisher von Hand in Excel durc
 <!-- Aktuelle Lerneinheit: Welcher konkrete Inhalt erwartet die Studierenden? -->
 ## In dieser Lerneinheit ...
 
-... lernen wir das Prinzip kennen, Arbeitsschritte als „Rezept“ aufzuschreiben, das ein Computer ausführt. Zwei kurze Aufgaben probieren Sie direkt im Browser aus. Mit Git betrachten wir, wie Änderungen und Bearbeitungsstände eines Projekts nachvollziehbar werden.
+... lernen wir das Prinzip kennen, Arbeitsschritte als „Rezept“ aufzuschreiben, das ein Computer ausführt. Diese Aufgaben probieren Sie direkt im Browser aus. Mit Git betrachten wir, wie Änderungen und Bearbeitungsstände eines Projekts nachvollziehbar werden.
 <!-- Lernziele: Was sollten Studierende am Ende dieser Lerneinheit wissen und anwenden können? -->
 ## Lernziele
 

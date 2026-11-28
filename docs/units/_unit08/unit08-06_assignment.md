@@ -10,10 +10,7 @@ header:
 
 <!-- Übungsaufgabe 08: Automation -->
 ## Übungsaufgabe 08
-
-In dieser Übungsaufgabe sollen Studierende ...
-
-- das gelernte selbstständig anwenden
+Bitte lesen Sie das Kapitel und beantworten Sie die JiTT Fragen
 
 
 <!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->

@@ -27,7 +27,7 @@ Halten Sie für einen wiederkehrenden Arbeitsschritt fest:
 3. **Ausgabe:** Welche Datei oder welches Ergebnis soll entstehen?
 4. **Kontrolle:** Woran erkennen Sie, dass das Ergebnis vollständig und plausibel ist?
 
->Wichtig: Speichern Sie Ausgangsdaten unverändert. Schreiben Sie Ergebnisse in einen getrennten Ordner und dokumentieren Sie die verwendeten Einstellungen.
+> Tipp: machen Sie sich zunächst das Ziel klar und was Sie dazu benötigen. Visualisierungen helfen dabei.
 
 ## Zusammenfassung
 
