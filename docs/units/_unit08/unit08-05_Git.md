@@ -71,7 +71,8 @@ Git ist das Programm auf Ihrem Rechner. **GitHub** und **GitLab** sind Dienste i
  
 - eine **zweite Kopie an einem anderen Ort** haben wollen (hilft bei der 3-2-1-Regel, für Textdateien),
 - mit **anderen gemeinsam** an Skripten oder Dokumenten arbeiten,
-- von **mehreren Rechnern** aus arbeiten.
+- von **mehreren Rechnern** aus arbeiten.  
+
 | | GitHub | GitLab der Uni Marburg (GitLab_UMR) |
 |---|---|---|
 | Betreiber | Firma (Microsoft), Server meist außerhalb der EU | Rechenzentrum (HRZ) der Universität |

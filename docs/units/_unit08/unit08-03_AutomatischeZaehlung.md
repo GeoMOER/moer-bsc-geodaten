@@ -1,5 +1,5 @@
 ---
-title: Automatische Zählung von Tropennächten
+title: Automatische Zählung von Tropennächten I
 published: true
 toc: true
 header:
@@ -22,7 +22,7 @@ Jeden Tag kommt **ein neues Datenpaket** vom Mikroklima-Messnetz. Ein Paket best
 **Paket annehmen → bereinigen → Tmax und Tmin bestimmen → an die bisherigen Tage anhängen → Kenntage zählen → Warnstufe entscheiden**
 --> 
  
-Die Daten sind erfunden (Julitage). Die Schwellen für Kenntage entsprechen dem DWD (Sommertag: Tmax ≥ 25 °C, Tropennacht: Tmin ≥ 20 °C, Frosttag: Tmin < 0 °C). Hier gilt als Vereinfachung: Tmax ist der höchste, Tmin der niedrigste Wert des Pakets.
+Die Daten sind erfunden (Julitage). Die Schwellen für Kenntage entsprechen dem DWD (Sommertag: Tmax ≥ 25 °C, Tropennacht: Tmin ≥ 20 °C). Hier gilt als Vereinfachung: Tmax ist der höchste Wert des ganzen Tages, Tmin der niedrigste Wert der **Nacht** (Position 1 bis 2 und  8 im Paket, also Übertragung um 3, 6 und 24 Uhr).
  
 ---
  
@@ -30,53 +30,55 @@ Die Daten sind erfunden (Julitage). Die Schwellen für Kenntage entsprechen dem 
  
 Im Skript stehen die **bisherigen Tage** (`_bisher`, Tag 1 bis 11) und das **neue Paket** von heute (`paket`, Tag 12). Die Pipeline bestimmt daraus Tmax und Tmin, hängt den neuen Tag an und zählt. Im Diagramm ist der neue Tag der dicke Punkt.
  
-Klicken Sie auf „Run“ und lesen Sie die Zahlen. Ändern Sie dann im Paket den Wert von 3 Uhr (die zweite Zahl, die 21) auf 17 und führen Sie das Skript erneut aus. Die übrigen Zeilen müssen Sie nicht anfassen.
+Klicken Sie auf „Run“ und lesen Sie die Zahlen. Ändern Sie dann im Paket den Wert von 6 Uhr (die zweite Zahl, die 21) auf 17 und führen Sie das Skript erneut aus. Die übrigen Zeilen müssen Sie nicht anfassen.
  
 <div data-datacamp-exercise data-lang="r" data-height="auto">
 <code data-type="pre-exercise-code"># no pec</code>
 <code data-type="sample-code">
 # die Temperaturen der vergangenen Tage wurden schon ausgewertet
-ttag_max_bisher <- c(24, 27, 29, 31, 33, 30, 26, 22, 28, 33, 35)
+t_max_bisher <- c(24, 27, 29, 31, 33, 30, 26, 22, 28, 33, 35)
 tnacht_min_bisher <- c(15, 16, 18, 19, 20, 21, 17, 14, 17, 20, 22)
-
+#
 # NEUES Paket von heute 
 paket <- c(22, 21, 22, 27, 30, 32, 28, 24)
-ttag_neu <- max(paket[c(1:3, 7:8)])
-tnacht_neu <- min(paket[c(1:3, 7:8)])
-  
-tmax <- c(ttag_max_bisher, ttag_neu)
+tmax_neu <- max(paket)
+tnacht_neu <- min(paket[c(1:2, 8)])
+#
+tmax <- c(t_max_bisher, tmax_neu)
 tmin <- c(tnacht_min_bisher, tnacht_neu)
- 
- 
+#
+#
 # Kenntage zählen
 sommertage    <- sum(tmax >= 25, na.rm = TRUE)
 tropennaechte <- sum(tmin >= 20, na.rm = TRUE)
- 
-cat("Heute: Tmax", max(paket), "| Tmin", min(paket), "\n")
+#
+cat("Heute: Tmax", tmax_neu, "| Tmin Nacht", tnacht_neu, "\n")
 cat("Sommertage:", sommertage, "\n")
 cat("Tropennächte:", tropennaechte, "\n")
- 
+#
 # Diagramm (dicker Punkt = neuer Tag)
 plot(tmax, type = "b", col = "red", ylim = range(tmax, tmin, na.rm = TRUE),
      xlab = "Tag", ylab = "Temperatur in °C")
 lines(tmin, type = "b", col = "blue")
 abline(h = 20, lty = 2)
 points(length(tmin), tmin[length(tmin)], pch = 19, cex = 2, col = "blue")
- 
+#
 # AUFGABE: Ändern Sie oben im paket die 21 (3 Uhr) auf 17.
 </code>
 </div>
+
 ---
  
 ### Runde 2: Das neue Paket ist fehlerhaft
- 
-Heute kommt ein Paket mit einem **Fehlwert**: Der Sensor hat um 12 Uhr `-999` gesendet. Führen Sie das Skript einmal unverändert aus. Was stimmt nicht (Tmin? Frosttage? Diagramm)?
+
+Heute kommt ein Paket mit einem **Fehlwert**: Der Sensor hat um 3 Uhr `-999` gesendet. Führen Sie das Skript einmal unverändert aus. Was stimmt nicht (Tmin, Frosttage, Diagramm)?
  
 Nur das **neue** Paket muss geprüft werden, die bisherigen Tage sind schon sauber. Eine der folgenden Zeilen löst das Problem sauber:
  
 - A: `paket[paket == -999] <- 0`
 - B: `paket[paket == -999] <- NA`
 - C: `paket <- paket[paket != -999]`
+
 > Diskussion in der Klasse
  
  
@@ -84,31 +86,30 @@ Tippen Sie die richtige Zeile an einer passenden Stelle ins Script. Die Reihenfo
  
 <div data-datacamp-exercise data-lang="r" data-height="auto">
 <code data-type="pre-exercise-code"># no pec</code>
-<code data-type="sample-code">tmax_bisher <- c(24, 27, 29, 31, 33, 30, 26, 22, 28, 33, 35)
-tmin_bisher <- c(15, 16, 18, 19, 20, 21, 17, 14, 17, 20, 22)
-
-# NEUES Paket von heute (Tag 12): um 12 Uhr kam -999
-paket <- c(22, 21, 22, 27, -999, 32, 28, 24)
- 
-ttag_neu <- max(paket[c(1:3, 7:8)])
-tnacht_neu <- min(paket[c(1:3, 7:8)])
-  
-tmax <- c(ttag_max_bisher, ttag_neu)
+<code data-type="sample-code"># die Temperaturen der vergangenen Tage wurden schon ausgewertet
+t_max_bisher <- c(24, 27, 29, 31, 33, 30, 26, 22, 28, 33, 35)
+tnacht_min_bisher <- c(15, 16, 18, 19, 20, 21, 17, 14, 17, 20, 22)
+#
+# NEUES Paket von heute (Tag 12): um 3 Uhr kam -999
+paket <- c(22, -999, 22, 27, 30, 32, 28, 24)
+#
+tmax_neu <- max(paket)
+tnacht_neu <- min(paket[c(1:2, 8)])
+#
+tmax <- c(t_max_bisher, tmax_neu)
 tmin <- c(tnacht_min_bisher, tnacht_neu)
- 
-  
- 
+#
+#
+#
 sommertage    <- sum(tmax >= 25, na.rm = TRUE)
 tropennaechte <- sum(tmin >= 20, na.rm = TRUE)
-frosttage     <- sum(tmin < 0, na.rm = TRUE)
- 
-cat("Heute: Tmax", max(paket), "| Tmin", min(paket), "\n")
+#
+cat("Heute: Tmax", tmax_neu, "| Tmin Nacht", tnacht_neu, "\n")
 cat("Sommertage:", sommertage, "\n")
 cat("Tropennächte:", tropennaechte, "\n")
-cat("Frosttage:", frosttage, "\n")
- 
+#
 n    <- length(tmin)
- 
+#
 # Diagramm: nur die letzten 7 Tage
 tage <- (n - 6):n
 plot(tage, tmax[tage], type = "b", col = "red", ylim = c(10, 36),
@@ -116,7 +117,8 @@ plot(tage, tmax[tage], type = "b", col = "red", ylim = c(10, 36),
 lines(tage, tmin[tage], type = "b", col = "blue")
 abline(h = 20, lty = 2)
 </code>
-<div data-type="hint">Bereinigen kommt immer vor dem Rechnen, also vor der Zeile mit max() und min(). Frage: Welche Zeile markiert den Fehlwert als unbekannt?</div>
+<div data-type="hint">Bereinigen kommt immer vor dem Rechnen</div>
 </div>
+
 ---
  
