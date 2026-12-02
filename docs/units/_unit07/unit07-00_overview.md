@@ -39,11 +39,6 @@ Am Ende dieser Unit sind Studierende in der Lage, ...
 * die FAIR-Prinzipien zu erklären und auf einen einfachen Datenbestand zu beziehen,
 * eine README-Datei mit den für Verständnis und Nachnutzung nötigen Angaben zu erstellen und
 * Metadaten zu erstellen
-<!-- 
-{% include video id="B6Yn-U1Ff60" provider="youtube" %}
--->
-<!-- Organisatorisches: Gibt es Formalitäten, welche noch geklärt werden sollten? -->
-
 
 ## Gruppenarbeit
 
