@@ -1,5 +1,5 @@
 ---
-title: Automation
+title: Git
 published: true
 toc: true
 header:

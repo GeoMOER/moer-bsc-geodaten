@@ -72,3 +72,5 @@ Anschließend vergleichen wir die Beispiele gemeinsam und ordnen die Lücken den
 
 <iframe src="{{ '/assets/games/Datenchaos.html' | relative_url }}" width="100%" height="700" style="border:none;"></iframe>
 
+
+{% include pdf pdf="Geodaten_Slides_Unit07.pdf" %}
