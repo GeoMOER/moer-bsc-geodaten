@@ -100,8 +100,6 @@ Typische Beispiele:
 | Linie | Verlauf und Länge | Straße |
 | Polygon | Form und Fläche | Gemeindegebiet |
 
-<!-- Optional: Dasselbe Landschaftsbild mit darübergelegten Punkten, Linien und Polygonen zeigen. -->
-
 ## Features und Attribute
 
 Ein einzelnes räumliches Objekt in einem Vektorlayer wird häufig als **Feature** bezeichnet. Ein Feature besteht aus:
@@ -187,8 +185,6 @@ Temperatur kann dargestellt werden als:
 
 > **Wichtig:** Das Datenmodell ergibt sich nicht allein aus dem Namen des dargestellten Phänomens. Es ergibt sich aus der Kombination von Datenquelle, Maßstab und Fragestellung.
 
-<!-- Optional: Marburg und einen Fluss jeweils als Punkt/Linie/Polygon/Raster gegenüberstellen. -->
-
 ## Das geeignete Datenmodell auswählen
 
 Vor der Auswahl oder Erstellung eines Geodatensatzes helfen folgende Fragen:
@@ -208,44 +204,24 @@ Vor der Auswahl oder Erstellung eines Geodatensatzes helfen folgende Fragen:
 5. **Welche Verarbeitung ist geplant?**  
    Die spätere Analyse kann bestimmte Geometrien, Zellgrößen oder Datenformate erfordern.
 
-## Kurze Übung
+## Fünf Beispiele für die Modellwahl
+{: id="kurze-übung"}
 
 ### 1. Datenmodelle zuordnen
 
-Schlagen Sie für jede Fragestellung ein geeignetes Datenmodell und gegebenenfalls einen Geometrietyp vor:
-
-1. Wo wurden Feuersalamander beobachtet?
-2. Wie verlaufen die Radwege in Marburg?
-3. Welche Flächen gehören zu einem Naturschutzgebiet?
-4. Wie hoch liegt jeder Ort in Hessen?
-5. Welche Landbedeckung besitzt jeder Ausschnitt eines Satellitenbildes?
-
-Begründen Sie Ihre Entscheidung jeweils in einem Satz.
+| Fragestellung aus der Sitzung | Passendes Modell und Begründung |
+|---|---|
+| Wo wurde ein Feuersalamander beobachtet? | Ein Punkt hält die Position des einzelnen Nachweises fest. |
+| Wie verlaufen die Radwege in Marburg? | Linien bilden die Verläufe der Wege ab. |
+| Welche Flächen gehören zu einem Naturschutzgebiet? | Ein Polygon beschreibt das Gebiet samt seiner Grenze. So lässt sich prüfen, ob ein Ort darin liegt. |
+| Wie hoch liegt das Gelände in Hessen? | Ein Höhenraster speichert für jede abgedeckte Zelle einen Höhenwert. |
+| Welche Landbedeckung wurde in einem Satellitenbild erkannt? | Ein klassifiziertes Raster kann für jede Zelle eine Kategorie wie Wald oder Wasser speichern. |
 
 ### 2. Anders modellieren
 
-Wählen Sie eines der folgenden Beispiele und beschreiben Sie zwei unterschiedliche Möglichkeiten der räumlichen Modellierung:
+Ein Fluss lässt sich als Linie oder als Polygon darstellen. Für die Länge eines Flussabschnitts interessiert sein Verlauf. Dafür ist eine Linie geeignet. Soll die Wasserfläche des Abschnitts bestimmt werden, brauchen wir auch die beiden Ufer als seitliche Begrenzung. Ein Polygon beschreibt die Fläche dazwischen. In beiden Fällen entscheidet die Fragestellung, welche geometrische Information wir brauchen.
 
-* Stadt,
-* Wald,
-* Fluss,
-* Niederschlag oder
-* Straße.
-
-Erklären Sie, für welche Fragestellung die jeweilige Darstellung geeignet wäre.
-
-<!-- Lösungshinweise für Lehrende:
-Übung 1, mögliche Lösungen:
-1. Punktvektor für einzelne Beobachtungen.
-2. Linienvektor für den Verlauf der Radwege.
-3. Polygonvektor für die räumliche Ausdehnung der Schutzgebiete.
-4. kontinuierliches Raster mit Höhenwert je Zelle.
-5. kategoriales Raster mit Landbedeckungsklasse je Zelle.
-
-Übung 2:
-- Es sind verschiedene fachlich begründete Antworten möglich.
-- Entscheidend ist, dass Datenmodell, Maßstab und Fragestellung zusammenpassen.
--->
+Weitere Beispiele für Stadt und Temperatur finden Sie im Abschnitt [Dieselbe Realität, verschiedene Modelle](#dieselbe-realität-verschiedene-modelle).
 
 ## Zusammenfassung
 
@@ -255,20 +231,3 @@ Erklären Sie, für welche Fragestellung die jeweilige Darstellung geeignet wär
 * Diskrete Objekte werden häufig als Vektoren und kontinuierliche Phänomene häufig als Raster dargestellt.
 * Diese Zuordnung ist keine feste Regel: Dasselbe Phänomen kann abhängig von Datenquelle, Maßstab und Fragestellung unterschiedlich modelliert werden.
 * Ein geeignetes Datenmodell wird anhand der Forschungsfrage und der benötigten räumlichen Information ausgewählt.
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Möglicher Einstieg im Seminar:
-- Foto oder Luftbild eines Landschaftsausschnitts zeigen.
-- Studierende markieren lassen, was sie als Punkt, Linie, Polygon oder Raster darstellen würden.
-- Anschließend unterschiedliche Lösungen anhand verschiedener Fragestellungen vergleichen.
-
-Didaktisch wichtig:
-- Punktdaten von Beginn an als Teil des Vektormodells benennen.
-- Nicht den Eindruck vermitteln, dass jedes Phänomen genau ein „richtiges“ Datenmodell besitzt.
-- Raster hier nur konzeptionell einführen; Auflösung, Zellwerte und NoData folgen ausführlich in Unit 13.
-
-Anschluss an unit10-02_qgis.html:
-- Wie organisiert und zeigt eine GIS-Software Vektor- und Rasterdaten als Layer?
--->

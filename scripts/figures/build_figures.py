@@ -2,6 +2,7 @@
 """Rebuild the additional WP12 teaching SVGs; no course data are modified."""
 import argparse
 from html import escape
+from math import cos, radians
 from pathlib import Path
 from statistics import quantiles
 
@@ -69,7 +70,133 @@ class Figure:
         print(self.path.relative_to(ROOT))
 
 
+def city_models():
+    f = Figure(9, 'stadt-punkt-flaeche-raster', 474, 'Eine Stadt, drei Darstellungen',
+               'Drei gleich große Ausschnitte derselben fiktiven Stadt zeigen einen Lagepunkt, '
+               'den Umriss ihrer bebauten Fläche und ein grobes Raster derselben Fläche.')
+    outline = [(0.8, 3.2), (1.4, 1.8), (2.6, 1.6), (2.9, 0.6), (4.4, 0.8),
+               (4.9, 1.6), (6.1, 1.9), (7.2, 3.1), (6.3, 3.5), (5.4, 3.3),
+               (4.8, 4.5), (3.8, 4.2), (3.2, 3.5), (2.1, 3.8)]
+    left, cell = 48, 23
+    for top, model, question in [(68, 'Punkt', 'Wo liegt die Stadt?'),
+                                 (204, 'Fläche', 'Wie weit reicht die Bebauung?'),
+                                 (340, 'Raster', 'Welche Zellen zeigen Bebauung?')]:
+        f.rect(left, top, 8 * cell, 5 * cell, fill='white', stroke='#8a9ca3')
+        f.text(260, top + 44, model, 28, bold=True)
+        f.text(260, top + 83, question, 23)
+        if model == 'Punkt':
+            f.circle(left + 4 * cell, top + 2.5 * cell, 10, TEAL)
+        elif model == 'Fläche':
+            points = ' '.join(f'{left + x * cell:.1f},{top + y * cell:.1f}' for x, y in outline)
+            f.raw(f'<polygon points="{points}" fill="#b9ddcf" stroke="{TEAL}" stroke-width="3"/>')
+        else:
+            for row in range(5):
+                # Intersect the outline at the cell centres' height to classify each cell.
+                y = row + 0.5
+                crossings = [x1 + (y - y1) * (x2 - x1) / (y2 - y1)
+                             for (x1, y1), (x2, y2) in zip(outline, outline[1:] + outline[:1])
+                             if (y1 > y) != (y2 > y)]
+                for col in range(8):
+                    inside = sum(x > col + 0.5 for x in crossings) % 2
+                    f.rect(left + col * cell, top + row * cell, cell, cell,
+                           fill=TEAL if inside else 'white', stroke='#91a5a8', sw=1)
+    f.save()
+
+
+def station_locations():
+    f = Figure(9, 'wetterstationen-lage', 378, 'Wo liegen die beiden Wetterstationen?',
+               'Die Beispielstation Marburg-Marbach liegt bei 50,82 Grad Nord und 8,73 Grad Ost. '
+               'Von Marburg-Cappel bei 50,78 Grad Nord und 8,77 Grad Ost aus liegt sie nordwestlich.')
+    f.rect(24, 66, 592, 292, fill='white')
+    f.line(75, 150, 75, 112, width=3, arrow=True)
+    f.text(75, 101, 'N', 24, bold=True, anchor='middle')
+
+    # North-up local graticule near 51° N, with longitude scaled by cos(latitude).
+    lat_scale = 4150
+    lon_scale = lat_scale * cos(radians(50.80))
+
+    def position(lat, lon):
+        return (round(224 + (lon - 8.73) * lon_scale, 1),
+                round(127 - (lat - 50.82) * lat_scale, 1))
+
+    north = position(50.82, 8.73)
+    south = position(50.78, 8.77)
+    # Shorten the arrow so that its head and both station symbols remain distinct.
+    dx, dy = south[0] - north[0], south[1] - north[1]
+    f.line(south[0] - 0.09 * dx, south[1] - 0.09 * dy,
+           north[0] + 0.13 * dx, north[1] + 0.13 * dy, width=3, arrow=True)
+    for (x, y), name, coordinates in [(north, '002 · Marburg-Marbach', '50,82° N · 8,73° O'),
+                                      (south, '001 · Marburg-Cappel', '50,78° N · 8,77° O')]:
+        f.circle(x, y, 10, BLUE)
+        f.text(x + 25, y - 8, name, 23, bold=True)
+        f.text(x + 25, y + 21, coordinates, 23)
+    f.text(112, 226, 'nordwestlich', 23, bold=True)
+    f.save()
+
+
 def unit09():
+    city_models()
+    station_locations()
+    f = Figure(9, 'punkt-im-gitter', 510, 'Den Punkt (3, 5) finden',
+               'Vom Ursprung drei Einheiten nach rechts bis x = 3 und dort fünf Einheiten '
+               'nach oben bis y = 5. Der Punkt liegt auf dem Schnitt der beiden Gitterlinien.')
+    origin_x, origin_y, step = 104, 435, 54
+    point_x, point_y = origin_x + 3 * step, origin_y - 5 * step
+    for x_value in range(1, 9):
+        x = origin_x + x_value * step
+        f.line(x, origin_y, x, origin_y - 6 * step, '#cdd8dd', 1.5)
+        f.text(x, origin_y + 36, x_value, 24, bold=x_value == 3, anchor='middle')
+    for y_value in range(1, 7):
+        y = origin_y - y_value * step
+        f.line(origin_x, y, origin_x + 8 * step, y, '#cdd8dd', 1.5)
+        f.text(origin_x - 17, y + 8, y_value, 24, bold=y_value == 5, anchor='end')
+    f.line(origin_x, origin_y, 575, origin_y, width=3, arrow=True)
+    f.line(origin_x, origin_y, origin_x, 86, width=3, arrow=True)
+    f.text(80, 469, '0', 24, anchor='middle')
+    f.text(585, 444, 'x', 27, True)
+    f.text(78, 93, 'y', 27, True, anchor='end')
+    f.line(origin_x, point_y, point_x, point_y, BLUE, 2, dash=True)
+    f.line(origin_x, origin_y, point_x, origin_y, BLUE, 5)
+    f.line(point_x, origin_y, point_x, point_y, ORANGE, 5)
+    f.circle(point_x, origin_y, 6, ORANGE)
+    f.circle(point_x, point_y, 10, ORANGE)
+    f.text(115, origin_y - 14, '3 nach rechts', 21, True, BLUE)
+    f.text(point_x + 15, 320, '5 nach oben', 22, True, ORANGE)
+    f.text(point_x + 17, point_y - 13, '(3, 5)', 29, True)
+    f.save()
+
+    f = Figure(9, 'grad-minuten-sekunden', 431, 'Wo liegt 50° 48′ 36″ N?',
+               'Die obere Skala reicht von 50 bis 51 Grad Nord. Der Ausschnitt zwischen '
+               '50 Grad 48 Minuten und 50 Grad 49 Minuten ist darunter vergrößert. '
+               'Die Markierung bei 36 von 60 Bogensekunden entspricht 50,81 Grad Nord.')
+    left, right = 60, 580
+    span = right - left
+    minute_start = left + span * 48 / 60
+    minute_end = left + span * 49 / 60
+    f.text(24, 87, 'Ein Grad enthält 60 Bogenminuten.', 24)
+    for x, label, align in [(left, '50° N', 'start'), ((left + right) / 2, '50° 30′ N', 'middle'),
+                            (right, '51° N', 'end')]:
+        f.text(x, 132, label, 23, anchor=align)
+    f.raw(f'<polygon points="{minute_start},157 {minute_end},157 {right},226 {left},226" '
+          'fill="#e4eff7" stroke="#7997ab" stroke-width="1.5"/>')
+    for y_axis in (157, 226):
+        f.line(left, y_axis, right, y_axis, width=2)
+        for tick in range(61):
+            x = left + span * tick / 60
+            length = 13 if tick % 10 == 0 else 6
+            f.line(x, y_axis, x, y_axis - length)
+    f.line(minute_start, 157, minute_end, 157, BLUE, 7)
+    marker = left + span * 36 / 60
+    f.line(marker, 209, marker, 243, ORANGE, 4)
+    f.circle(marker, 226, 7, ORANGE)
+    f.text(left, 260, '50° 48′ N', 23, anchor='start')
+    f.text(right, 260, '50° 49′ N', 23, anchor='end')
+    f.text(marker, 293, '36″', 27, True, ORANGE, anchor='middle')
+    f.text(24, 343, '48′ = (48 / 60)° = 0,80°', 24)
+    f.text(24, 377, '36″ = (36 / 3600)° = 0,01°', 24)
+    f.text(24, 415, '50° + 0,80° + 0,01° = 50,81° N', 27, True, BLUE)
+    f.save()
+
     f=Figure(9,'achsenreihenfolge',650,'Gleiche Zahlen, anderer Ort',
              'Im gleichen lon/lat-Gitter liegt A bei 8,77 Grad Ost und 50,81 Grad Nord. '
              'Nach Vertauschen liegt B bei 50,81 Grad Ost und 8,77 Grad Nord. Beide Paare sind formal gültig.')

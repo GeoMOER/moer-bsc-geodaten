@@ -18,8 +18,6 @@ Koordinaten bestehen aus Zahlen, welche die Position eines Punktes innerhalb ein
 
 > **Merksatz:** Ein einzelner Koordinatenwert beschreibt noch keinen Ort. Erst ein vollständiges Koordinatenpaar und das zugehörige Bezugssystem ergeben gemeinsam eine räumliche Position.
 
-![Breitenkreise, Meridiane und die ungefähre Position Marburgs im Gradnetz.]({{ '/assets/images/unit09/gradnetz.svg' | relative_url }})
-
 ## Koordinaten in einem ebenen Gitter
 
 Das Grundprinzip lässt sich zunächst an einem einfachen Koordinatensystem zeigen. Eine Position wird durch ihren Abstand entlang zweier Achsen beschrieben:
@@ -31,9 +29,11 @@ Ein Punkt mit den Koordinaten `(3, 5)` liegt also bei `x = 3` und `y = 5`. Übli
 
 > **(x, y)**
 
-Dieses Prinzip begegnet uns später bei projizierten Koordinatensystemen wieder. Dort können x- und y-Werte beispielsweise Entfernungen in Metern angeben.
+[![Vom Ursprung geht es drei Einheiten nach rechts und anschließend fünf nach oben. Der Punkt (3, 5) liegt auf der senkrechten Gitterlinie bei x = 3 und der waagerechten bei y = 5.]({{ '/assets/images/unit09/punkt-im-gitter.svg' | relative_url }})]({{ '/assets/images/unit09/punkt-im-gitter.svg' | relative_url }})
 
-<!-- Optional: Punkt (3, 5) in einem kartesischen Koordinatensystem darstellen. -->
+*Sie können den Punkt auch rückwärts ablesen. Gehen Sie vom Punkt senkrecht zur x-Achse und waagerecht zur y-Achse.*
+
+Dieses Prinzip begegnet uns später bei projizierten Koordinatensystemen wieder. Dort können x- und y-Werte beispielsweise Entfernungen in Metern angeben.
 
 ## Geographische Koordinaten
 
@@ -76,13 +76,13 @@ Marburg liegt ungefähr bei:
 
 > **50,81° nördlicher Breite und 8,77° östlicher Länge**
 
+[![Äquator und Nullmeridian sind im Gradnetz beschriftet. Der Punkt für Marburg liegt nördlich des Äquators und östlich des Nullmeridians.]({{ '/assets/images/unit09/gradnetz.svg' | relative_url }})]({{ '/assets/images/unit09/gradnetz.svg' | relative_url }})
+
 In einer Datentabelle könnte dieselbe Position so gespeichert werden:
 
 | ort | latitude | longitude |
 |---|---:|---:|
 | Marburg | 50.81 | 8.77 |
-
-<!-- Optional: Weltkarte mit Äquator, Nullmeridian und der Position Marburgs ergänzen. -->
 
 ## Dezimalgrad und Grad-Minuten-Sekunden
 
@@ -98,13 +98,17 @@ Dabei gilt:
 
 Digitale Geodatensätze verwenden meist **Dezimalgrad**, weil sich diese Schreibweise einfacher in Tabellen speichern und mit Software verarbeiten lässt.
 
-Für die Umrechnung gilt:
+Für den Betrag des Winkels gilt:
 
 > Dezimalgrad = Grad + Minuten / 60 + Sekunden / 3600
 
 Beispiel:
 
 > `50° 48′ 36″ = 50 + 48/60 + 36/3600 = 50,81°`
+
+[![Ein Grad auf der oberen Skala wird in 60 Bogenminuten geteilt. Die untere Skala vergrößert das Intervall von 50° 48′ N bis 50° 49′ N. Die Markierung bei 36 Bogensekunden liegt auf 50,81° N.]({{ '/assets/images/unit09/grad-minuten-sekunden.svg' | relative_url }})]({{ '/assets/images/unit09/grad-minuten-sekunden.svg' | relative_url }})
+
+*Auf der unteren Skala entspricht jeder kleine Teilstrich einer Bogensekunde. Die 36″ liegen etwas hinter der Mitte dieser einen Bogenminute.*
 
 Vor der Verarbeitung sollte geprüft werden, in welcher Schreibweise die Koordinaten vorliegen. Die Zeichen `°`, `′`, `″`, `N`, `S`, `E` und `W` in einer Tabellenspalte können dazu führen, dass ein Programm die Einträge als Text statt als Zahlen interpretiert.
 
@@ -174,51 +178,35 @@ Bei der Arbeit mit Koordinaten sollten insbesondere folgende Fehler geprüft wer
 
 Gerade der Punkt `(0, 0)` sollte kritisch betrachtet werden: Er liegt tatsächlich im Golf von Guinea und ist nicht automatisch ein gültiger Platzhalter für fehlende Daten.
 
-## Kurze Übung
+## Koordinatenbeispiele zum Nachlesen
+{: id="kurze-übung"}
 
 ### 1. Koordinaten lesen
 
-Ordnen Sie den Angaben jeweils Breiten- und Längengrad zu:
+Bei den unbeschrifteten Zahlenpaaren `50.81, 8.77` und `8.77, 50.81` lassen sich beide Werte als Länge oder als Breite lesen. Erst die Beschriftung oder eine dokumentierte Reihenfolge klärt die Zuordnung:
 
-1. `50.81, 8.77`
-2. `8.77, 50.81`
-3. `latitude = 50.81, longitude = 8.77`
-4. `x = 8.77, y = 50.81`
+* Bei `latitude = 50.81, longitude = 8.77` steht die nördliche Breite zuerst.
+* Bei `x = 8.77, y = 50.81` steht nach der hier vereinbarten Reihenfolge für geographische Koordinaten die östliche Länge zuerst.
 
-Welche zusätzlichen Angaben benötigen Sie bei den ersten beiden Beispielen, um die Reihenfolge eindeutig zu bestimmen?
+Mit demselben CRS und der Einheit Grad beschreiben die beiden beschrifteten Angaben denselben Ort.
 
 ### 2. Daten prüfen
 
-Welche der folgenden Koordinatenpaare sind für einen Ort in Deutschland plausibel?
+Für diese fünf Beispiele gilt: Die erste Zahl ist der Längengrad, die zweite der Breitengrad, beide in Dezimalgrad. Erwartet wird jeweils ein Ort in Deutschland.
 
-1. `(8.77, 50.81)`
-2. `(50.81, 8.77)`
-3. `(188.40, 50.81)`
-4. `(8.77, −50.81)`
-5. `(0, 0)`
-
-Beachten Sie dabei die angegebene Reihenfolge `(Längengrad, Breitengrad)`.
+| Nr. | Zahlenpaar | Was ergibt die Prüfung? |
+|---|---|---|
+| 1 | `(8.77, 50.81)` | Die Werte passen zu einem Ort in Deutschland. Ob sie zur gesuchten Position gehören, lässt sich an der Datenquelle prüfen. |
+| 2 | `(50.81, 8.77)` | Beide Zahlen liegen in den erlaubten Wertebereichen, der Punkt liegt aber weit außerhalb Deutschlands. Ob die Spalten vertauscht wurden, lässt sich an der Datenquelle prüfen. |
+| 3 | `(188.40, 50.81)` | Die Länge liegt außerhalb des vereinbarten Bereichs von −180° bis +180°. |
+| 4 | `(8.77, −50.81)` | Die negative Breite verortet den Punkt auf der Südhalbkugel. |
+| 5 | `(0, 0)` | Diese Koordinate liegt im Golf von Guinea. Ob sie im Datensatz für einen fehlenden Ort steht, muss aus der Dokumentation hervorgehen. |
 
 ### 3. Schreibweisen umrechnen – freiwillige Vertiefung
 
-Rechnen Sie `8° 46′ 12″ E` in Dezimalgrad um. Prüfen Sie anschließend, ob das Ergebnis ungefähr zum Längengrad von Marburg passt.
+Rechnen Sie `8° 46′ 12″ E` in Dezimalgrad um.
 
-<!-- Lösungshinweise für Lehrende:
-Übung 1:
-- Ohne Beschriftung oder Konvention ist die Reihenfolge der ersten beiden Paare nicht eindeutig.
-- Bei latitude/longitude ist 50.81 die Breite und 8.77 die Länge.
-- Bei x/y ist 8.77 die x-Koordinate beziehungsweise Länge und 50.81 die y-Koordinate beziehungsweise Breite.
-
-Übung 2:
-- Unter der Konvention (lon, lat) ist nur (8.77, 50.81) für Deutschland plausibel.
-- (50.81, 8.77) liegt nach dieser Konvention nicht in Deutschland und deutet auf vertauschte Werte hin.
-- 188.40 ist kein gültiger Längengrad.
-- −50.81 liegt auf der Südhalbkugel.
-- (0, 0) ist formal gültig, liegt aber nicht in Deutschland.
-
-Übung 3:
-- 8 + 46/60 + 12/3600 = 8.77° E.
--->
+**Zum Vergleich:** `8 + 46/60 + 12/3600 = 8,77`. Das ergibt 8,77° östliche Länge und passt ungefähr zum Längengrad von Marburg.
 
 ## Zusammenfassung
 
@@ -228,21 +216,3 @@ Rechnen Sie `8° 46′ 12″ E` in Dezimalgrad um. Prüfen Sie anschließend, ob
 * Dezimalgrad ist für digitale Datensätze meist geeigneter als Grad-Minuten-Sekunden.
 * Reihenfolge, Einheit, Vorzeichen und Koordinatenreferenzsystem müssen bekannt sein.
 * Plausibilitätsprüfungen helfen, vertauschte oder fehlerhafte Koordinaten zu erkennen.
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Möglicher Einstieg im Seminar:
-- Die Zahlen 50.81 und 8.77 ohne weitere Angaben zeigen.
-- Studierende vermuten lassen, was sie bedeuten und welche Information noch fehlt.
-- Anschließend die Position zunächst korrekt und danach mit vertauschten Achsen auf einer Karte zeigen.
-
-Mögliche Demonstrationen:
-- Koordinaten eines bekannten Ortes in einem Kartendienst ablesen
-- eine kleine Tabelle mit latitude/longitude prüfen
-- denselben Ort in Dezimalgrad und Grad-Minuten-Sekunden vergleichen
-- den Punkt (0, 0) auf einer Weltkarte anzeigen
-
-Anschluss an unit09-03_projektionen.html:
-- Warum können Koordinaten desselben Ortes in einem anderen Bezugssystem völlig andere Zahlenwerte besitzen?
--->

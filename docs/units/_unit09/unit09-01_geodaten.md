@@ -18,7 +18,7 @@ Enthalten Daten einen Bezug zu einem Ort oder einem räumlichen Objekt, sprechen
 
 > **Merksatz:** Geodaten sind Daten, die Informationen über die Lage, Form oder räumliche Ausdehnung von Objekten und Phänomenen enthalten.
 
-![Eine Temperaturtabelle erhält durch ergänzte Koordinaten einen nutzbaren Raumbezug.]({{ '/assets/images/unit09/raumbezug.svg' | relative_url }})
+[![Dieselben drei Temperaturmessungen vor und nach dem Ergänzen von Breiten- und Längengrad. ID, Datum und Temperatur bleiben gleich.]({{ '/assets/images/unit09/raumbezug.svg' | relative_url }})]({{ '/assets/images/unit09/raumbezug.svg' | relative_url }})
 
 ## Wodurch erhalten Daten einen Raumbezug?
 
@@ -72,9 +72,11 @@ Eine Stadt kann beispielsweise:
 
 dargestellt werden. Keine dieser Darstellungen ist grundsätzlich richtig oder falsch. Sie eignen sich lediglich für unterschiedliche Zwecke.
 
-Auch die Grenze eines Waldes oder eines Stadtgebietes ist nicht immer so eindeutig, wie eine scharfe Linie auf einer Karte vermuten lässt. Geodaten enthalten daher immer Entscheidungen, Vereinfachungen und Unsicherheiten.
+[![Derselbe Ausschnitt einer fiktiven Stadt als Punkt, als Umriss der bebauten Fläche und als Raster. Am Rand der Bebauung folgen die eingefärbten Zellen dem Umriss nur ungefähr.]({{ '/assets/images/unit09/stadt-punkt-flaeche-raster.svg' | relative_url }})]({{ '/assets/images/unit09/stadt-punkt-flaeche-raster.svg' | relative_url }})
 
-<!-- Optional: Abbildung „Marburg als Punkt, Polygon und Rasterausschnitt“ ergänzen. -->
+*Alle drei Bilder zeigen denselben Ausschnitt einer fiktiven Stadt. Im vereinfachten Raster ist eine Zelle grün, wenn ihre Mitte innerhalb der bebauten Fläche liegt. Vergleichen Sie den schrägen Rand der Fläche mit den Stufen im Raster.*
+
+Auch die Grenze eines Waldes oder eines Stadtgebietes ist nicht immer so eindeutig, wie eine scharfe Linie auf einer Karte vermuten lässt. Geodaten enthalten daher immer Entscheidungen, Vereinfachungen und Unsicherheiten.
 
 ## Absolute und relative Lage
 
@@ -82,6 +84,10 @@ Die Lage eines Ortes kann auf zwei grundlegend verschiedene Arten beschrieben we
 
 * Die **absolute Lage** wird durch ein festgelegtes räumliches Bezugssystem angegeben, zum Beispiel durch geographische Koordinaten.
 * Die **relative Lage** beschreibt einen Ort im Verhältnis zu anderen Orten, zum Beispiel „nördlich des Hauptbahnhofs“ oder „fünf Kilometer von Marburg entfernt“.
+
+[![Die Beispielstation Marburg-Marbach liegt bei 50,82° N und 8,73° O. Ein Pfeil führt von Marburg-Cappel bei 50,78° N und 8,77° O nach Nordwesten zur Station Marburg-Marbach.]({{ '/assets/images/unit09/wetterstationen-lage.svg' | relative_url }})]({{ '/assets/images/unit09/wetterstationen-lage.svg' | relative_url }})
+
+*Die Koordinaten aus der Stationstabelle geben die absolute Lage an. Die Gradangaben beziehen sich hier auf das weltweit verwendete Koordinatenreferenzsystem WGS 84. Die relative Lage hängt vom Ausgangspunkt ab. Von Cappel aus liegt Marbach nordwestlich, von Marbach aus liegt Cappel südöstlich.*
 
 Für die digitale Verarbeitung von Geodaten benötigen wir meist eine eindeutig definierte absolute Lage. Relative Lagebeziehungen bleiben dennoch wichtig, denn viele geographische Fragen betreffen Entfernungen, Nachbarschaften oder räumliche Überschneidungen.
 
@@ -115,27 +121,17 @@ Mit gewöhnlichen Tabellen können wir Werte sortieren, filtern und vergleichen.
 
 Damit solche Fragen zuverlässig beantwortet werden können, müssen Lageinformationen eindeutig beschrieben sein. In den nächsten Unterseiten beschäftigen wir uns deshalb mit **Koordinaten**, **Koordinatenreferenzsystemen** und **Kartenprojektionen**.
 
-## Kurze Übung
+## Vier Beispiele für Raumbezug
+{: id="kurze-übung"}
 
-Entscheiden Sie für jedes Beispiel, ob ein Raumbezug vorhanden ist und wie genau dieser beschrieben wird:
+| Fall aus der Folienübung | Was lässt sich auf einer Karte zeigen? |
+|---|---|
+| **A · Namen und Einwohnerzahlen hessischer Gemeinden** | Die Namen stellen einen indirekten Raumbezug her. Für eine Flächenkarte müssen wir jeden Namen der richtigen Gemeinde und ihrem Gebietsumriss zuordnen. |
+| **B · Temperaturmesswert mit Datum, ohne Messort** | Wert und Datum geben an, was und wann gemessen wurde. Um die Messung zu verorten, fehlt der Messort. |
+| **C · Smartphone-Foto mit GPS-Koordinaten** | Die GPS-Koordinaten geben den Aufnahmeort an. Sind Koordinaten und Bezugssystem bekannt, können wir diesen Ort als Punkt zeigen. Das fotografierte Objekt kann an einer anderen Stelle liegen. |
+| **D · Pflanzenfund „in der Nähe von Marburg“** | Die Angabe stellt einen ungefähren Raumbezug her. Um die einzelne Pflanze wiederzufinden, brauchen wir eine genauere Beschreibung oder Koordinaten. |
 
-1. Eine Tabelle enthält den Namen und die Einwohnerzahl aller hessischen Gemeinden.
-2. Eine Temperaturmessung enthält einen Messwert und ein Datum, aber keinen Messort.
-3. Ein Foto wurde mit einem Smartphone aufgenommen und enthält GPS-Koordinaten.
-4. Ein Bericht nennt als Fundort einer Pflanze lediglich „in der Nähe von Marburg“.
-
-Überlegen Sie anschließend:
-
-* Welche Beispiele sind Geodaten?
-* Welche Angaben wären nötig, um die Daten auf einer Karte darzustellen?
-* Für welche Fragestellungen wäre der jeweilige Raumbezug zu ungenau?
-
-<!-- Lösungshinweise für Lehrende:
-1. Raumbezug über Gemeindenamen vorhanden, aber für eine Kartendarstellung ist eine Verknüpfung mit Gemeindegeometrien nötig.
-2. Kein nutzbarer Raumbezug.
-3. Direkter Raumbezug über Koordinaten.
-4. Raumbezug vorhanden, aber räumlich ungenau und nicht eindeutig abgegrenzt.
--->
+Auch ohne Koordinaten können Daten einen Raumbezug haben. Ob die Ortsangabe ausreicht, hängt davon ab, welche Frage die Karte beantworten soll.
 
 ## Zusammenfassung
 
@@ -144,19 +140,3 @@ Entscheiden Sie für jedes Beispiel, ob ein Raumbezug vorhanden ist und wie gena
 * Geodaten sind vereinfachte Modelle der Realität und werden passend zu einer Fragestellung erstellt.
 * Räumliche Ausdehnung, Maßstab und Lagegenauigkeit bestimmen, wofür ein Datensatz geeignet ist.
 * Für die gemeinsame Verarbeitung verschiedener Geodaten muss ihre räumliche Referenz eindeutig bekannt sein.
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Möglicher Einstieg im Seminar:
-- Zwei Tabellen zeigen: eine Temperaturmessung ohne Messort und dieselbe Messung mit Koordinaten.
-- Frage an die Gruppe: Welche zusätzliche Information macht aus den Tabellendaten Geodaten?
-
-Mögliche Abbildungen:
-- Tabelle und zugehörige Punktkarte
-- Marburg als Punkt, Polygon und Rasterausschnitt
-- Beispiele verschiedener räumlicher Ausdehnungen
-
-Anschluss an unit09-02_koordinaten.html:
-- Wie können wir einen Ort so durch Zahlen beschreiben, dass Computer ihn eindeutig auf einer Karte positionieren können?
--->

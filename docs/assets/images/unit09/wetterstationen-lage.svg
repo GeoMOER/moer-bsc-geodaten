@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="378" viewBox="0 0 640 378" role="img" aria-labelledby="title description">
+<title id="title">Wo liegen die beiden Wetterstationen?</title>
+<desc id="description">Die Beispielstation Marburg-Marbach liegt bei 50,82 Grad Nord und 8,73 Grad Ost. Von Marburg-Cappel bei 50,78 Grad Nord und 8,77 Grad Ost aus liegt sie nordwestlich.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#263238"/></marker></defs>
+<rect width="640" height="100%" fill="#f7f8fa"/>
+<g font-family="sans-serif" fill="#263238">
+<text x="24" y="42" font-size="28" font-weight="700" fill="#263238" text-anchor="start">Wo liegen die beiden Wetterstationen?</text>
+<rect x="24" y="66" width="592" height="292" fill="white" stroke="#b7c4cc" stroke-width="1.5" rx="0"/>
+<path d="M75 150L75 112" fill="none" stroke="#263238" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="75" y="101" font-size="24" font-weight="700" fill="#263238" text-anchor="middle">N</text>
+<path d="M319.459 278.06L237.637 148.58" fill="none" stroke="#263238" stroke-width="3" marker-end="url(#arrow)"/>
+<circle cx="224.0" cy="127.0" r="10" fill="#1565a7" stroke="white" stroke-width="2"/>
+<text x="249.0" y="119.0" font-size="23" font-weight="700" fill="#263238" text-anchor="start">002 · Marburg-Marbach</text>
+<text x="249.0" y="148.0" font-size="23" font-weight="400" fill="#263238" text-anchor="start">50,82° N · 8,73° O</text>
+<circle cx="328.9" cy="293.0" r="10" fill="#1565a7" stroke="white" stroke-width="2"/>
+<text x="353.9" y="285.0" font-size="23" font-weight="700" fill="#263238" text-anchor="start">001 · Marburg-Cappel</text>
+<text x="353.9" y="314.0" font-size="23" font-weight="400" fill="#263238" text-anchor="start">50,78° N · 8,77° O</text>
+<text x="112" y="226" font-size="23" font-weight="700" fill="#263238" text-anchor="start">nordwestlich</text>
+</g>
+</svg>

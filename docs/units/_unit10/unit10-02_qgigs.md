@@ -25,7 +25,7 @@ Mit einem GIS können wir beispielsweise:
 * räumliche Beziehungen analysieren und
 * Karten für die Weitergabe von Ergebnissen erstellen.
 
-In diesem Kurs verwenden wir **QGIS**. QGIS ist ein freies und quelloffenes Geoinformationssystem, das auf verschiedenen Betriebssystemen genutzt werden kann.
+In diesem Kurs verwenden wir **QGIS 3.44.15 „Solothurn“**. QGIS ist ein freies und quelloffenes Geoinformationssystem, das auf verschiedenen Betriebssystemen genutzt werden kann.
 
 > **Merksatz:** Ein GIS ist mehr als ein Zeichenprogramm für Karten. Es verknüpft räumliche Darstellung, Datenverwaltung und Analyse.
 
@@ -58,8 +58,8 @@ Die **Datendatei** enthält die eigentlichen Geodaten. Eine Datei kann einen ode
 | Begriff | enthält beziehungsweise beschreibt | Beispiel |
 |---|---|---|
 | Projekt | Arbeitsstand und Verweise | `unit10_einstieg.qgz` |
-| Layer | in QGIS verwendete Informationsebene | `gemeinden` |
-| Datendatei | gespeicherte Geodaten | `hessen.gpkg` |
+| Layer | in QGIS verwendete Informationsebene | `gewaesser` |
+| Datendatei | gespeicherte Geodaten | `data_raw/marburg_basis.gpkg` |
 
 > **Wichtig:** Wird nur die Projektdatei weitergegeben, fehlen auf einem anderen Rechner möglicherweise die zugehörigen Datendateien.
 
@@ -110,17 +110,22 @@ Die **Statusleiste** enthält unter anderem Informationen zu Maßstab, Mauskoord
 
 ![Schematische Übersicht der wichtigsten Bereiche einer QGIS-Oberfläche.]({{ '/assets/images/unit10/qgis-oberflaeche.svg' | relative_url }})
 
-Die Darstellung ist absichtlich vereinfacht. Position und Symbole einzelner Werkzeuge können je nach QGIS-Version, Betriebssystem und persönlicher Konfiguration abweichen.
+Die Abbildung ist ein Schema der Oberfläche. Position und Symbole einzelner Werkzeuge können je nach QGIS-Version, Betriebssystem und persönlicher Konfiguration abweichen.
 
 ## Einen Arbeitsordner vorbereiten
 
-Eine klare Dateiablage verhindert viele spätere Probleme. Legen Sie für die Übung einen eigenen Ordner an, beispielsweise:
+Entpacken Sie das vollständige [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}). Öffnen Sie den Ordner mit der `README.md`. Für Unit 10 sind folgende Dateien wichtig. Die Projektdatei legen Sie selbst an.
 
 ```text
 marburg_geodaten/
+  README.md
   data_raw/
+    marburg_basis.gpkg
+    dgm_marburg_10m.tif
   data_output/
   documentation/
+    quellen.md
+    processing_notes.md
   unit10_einstieg.qgz
 ```
 
@@ -133,11 +138,9 @@ Verwenden Sie eindeutige Dateinamen und vermeiden Sie es, Eingabedaten versehent
 
 ## Ein neues Projekt anlegen
 
-1. Starten Sie QGIS.
-2. Erstellen Sie ein neues, leeres Projekt.
-3. Speichern Sie es als `unit10_einstieg.qgz` im Hauptordner des entpackten Übungspakets.
-4. Prüfen Sie in der Statusleiste beziehungsweise in den Projekteigenschaften das **Projekt-CRS**.
-5. Speichern Sie das Projekt während der Arbeit regelmäßig.
+1. Öffnen Sie QGIS und wählen Sie **Projekt → Neu**.
+2. Klicken Sie unten rechts in der Statusleiste auf die Anzeige des Projekt-Koordinatenreferenzsystems. In der deutschen Oberfläche steht dafür auch die Abkürzung **KBS**. Suchen Sie nach `25832`, wählen Sie **ETRS89 / UTM zone 32N** und bestätigen Sie die Auswahl. Unten rechts sollte jetzt `EPSG:25832` stehen.
+3. Wählen Sie **Projekt → Speichern als …** und speichern Sie `unit10_einstieg.qgz` im Ordner neben der `README.md`.
 
 Das Projekt-CRS bestimmt, in welchem Koordinatenreferenzsystem die Layer gemeinsam in der Kartenansicht dargestellt werden. QGIS kann Layer mit unterschiedlichen bekannten CRS für die Anzeige dynamisch in das Projekt-CRS transformieren.
 
@@ -148,7 +151,7 @@ Das Projekt-CRS bestimmt, in welchem Koordinatenreferenzsystem die Layer gemeins
 QGIS bietet mehrere Wege, lokale Geodaten zu öffnen. Zwei besonders wichtige sind:
 
 * über den **Browser** und
-* über den **Datenquellenmanager**.
+* über die **Datenquellenverwaltung**.
 
 ### Über den Browser
 
@@ -157,10 +160,11 @@ QGIS bietet mehrere Wege, lokale Geodaten zu öffnen. Zwei besonders wichtige si
 3. Prüfen Sie, welche Datensätze QGIS erkennt.
 4. Ziehen Sie einen Datensatz in die Kartenansicht oder doppelklicken Sie auf den gewünschten Layer.
 
-### Über den Datenquellenmanager
+### Über die Datenquellenverwaltung
+{: id="über-den-datenquellenmanager"}
 
-1. Öffnen Sie den Datenquellenmanager.
-2. Wählen Sie passend zum Datensatz beispielsweise **Vektor** oder **Raster**.
+1. Öffnen Sie die **Datenquellenverwaltung**.
+2. Wählen Sie je nach Dateityp **Vektor** oder **Raster**. Sie können den passenden Bereich auch direkt über **Layer → Layer hinzufügen → Vektorlayer hinzufügen …** oder **Rasterlayer hinzufügen …** öffnen.
 3. Wählen Sie die Datei aus.
 4. Fügen Sie den gewünschten Layer dem Projekt hinzu.
 
@@ -181,12 +185,7 @@ Wenn ein geladener Layer nicht sichtbar erscheint, zoomen Sie zunächst auf sein
 
 Die Reihenfolge im Layer-Bereich entspricht einer Stapelung von oben nach unten. Oben liegende Flächen- oder Rasterlayer können darunterliegende Layer verdecken.
 
-Probieren Sie aus:
-
-1. Layer mit dem Kontrollkästchen ein- und auszublenden,
-2. die Reihenfolge per Drag-and-drop zu verändern,
-3. einen Layer sinnvoll umzubenennen und
-4. mehrere zusammengehörige Layer in einer Gruppe zu organisieren.
+Mit dem Kontrollkästchen neben dem Layernamen blenden Sie die Ebene ein oder aus. Ziehen Sie den Namen mit der Maus nach oben oder unten, um die Zeichenreihenfolge zu ändern. Im Marburger Projekt liegt `gewaesser` über dem Höhenraster, damit die Linien auf der Geländedarstellung sichtbar sind. Im Layer-Bereich können Sie auch Anzeigenamen vergeben und zusammengehörige Ebenen gruppieren.
 
 Ein umbenannter Layer erhält im Projekt lediglich einen neuen Anzeigenamen. Der Name der ursprünglichen Datendatei wird dadurch nicht verändert.
 
@@ -228,36 +227,23 @@ Notieren Sie den EPSG-Code des Layers und vergleichen Sie ihn mit dem Projekt-CR
 
 ## Praktische Übung
 
-Die folgenden Schritte bilden den **verbindlichen Praxisweg dieser Sitzung**. Schließen Sie ihn vor der gemeinsamen WMS-Demonstration ab. Entscheidend ist, dass das lokale Projekt nach dem erneuten Öffnen beide Datenquellen wiederfindet.
+Sie können den Praxisweg aus der Sitzung in QGIS 3.44.15 mit dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) nachvollziehen. Das Ergebnis ist ein gespeichertes Projekt mit Gewässerlinien und Geländehöhen.
 
-Verwenden Sie die in der Lehrveranstaltung bereitgestellten Daten:
+1. **Projekt anlegen.** Folgen Sie den Schritten unter [Ein neues Projekt anlegen](#ein-neues-projekt-anlegen). Die Projektdatei heißt `unit10_einstieg.qgz`, das Projekt-CRS ist `EPSG:25832`.
+2. **Gewässer laden.** Öffnen Sie im Browser-Bedienfeld von QGIS den Ordner `data_raw`. Klappen Sie `marburg_basis.gpkg` auf und doppelklicken Sie auf den enthaltenen Layer `gewaesser`.
+3. **Höhenraster laden.** Doppelklicken Sie im selben Ordner auf `dgm_marburg_10m.tif`. Ziehen Sie im Layer-Bereich `gewaesser` über `dgm_marburg_10m` und setzen Sie bei beiden Layern das Häkchen.
+4. **Kartenausschnitt einstellen.** Klicken Sie mit der rechten Maustaste auf den Rasterlayer und wählen Sie **Auf Layer zoomen**. Das Raster zeigt Geländehöhen für einen Teil der Region. In diesem Ausschnitt liegen die Gewässerlinien über dem Raster. Wenn Sie den Gewässerlayer ausblenden, bleibt das Gelände sichtbar. Blenden Sie die Gewässer anschließend wieder ein.
+5. **Karte und Tabelle verbinden.** Aktivieren Sie im Layer-Bereich `gewaesser`. Markieren Sie mit dem Auswahlwerkzeug eine sichtbare Linie. Klicken Sie mit der rechten Maustaste auf den Gewässerlayer und wählen Sie **Attributtabelle öffnen**. Die vollständige Tabelle enthält 412 Gewässerobjekte. Beschränken Sie die Anzeige unten in der Tabelle auf die ausgewählten Objekte. Lesen Sie die `quell_id` Ihrer markierten Linie ab. Zum Vergleich: Die Zeile mit der `quell_id` 23608 gehört zu einem Abschnitt des Mühlgrabens. Ihre eigene Auswahl kann eine andere Kennung haben.
+6. **Quellen dokumentieren.** Öffnen Sie für jeden Layer die Eigenschaften und lesen Sie unter **Information** die Quelle, das Koordinatenreferenzsystem und die räumliche Ausdehnung ab. In `documentation/processing_notes.md` finden Sie unter **Unit 10** die Pfade in den Zeilen **Vektor** und **Raster**. Ergänzen Sie in der Zeile **Datenmodelle und Layer-CRS geprüft** für jeden Layer das Modell, den EPSG-Code und die Ausdehnung. Beide Quellen verwenden `EPSG:25832`. Der Gewässerlayer enthält Linien. Das DGM speichert Höhenwerte in 2 000 × 2 000 Rasterzellen von jeweils 10 × 10 m. Die Gewässerlinien reichen über den Rasterausschnitt hinaus.
+7. **Projekt wieder öffnen.** Speichern Sie über **Projekt → Speichern** und wählen Sie anschließend **Projekt → QGIS beenden**. Starten Sie QGIS erneut. Wählen Sie **Projekt → Öffnen …** und öffnen Sie `unit10_einstieg.qgz` aus Ihrem Arbeitsordner.
+8. **Ergebnis prüfen.** Die Gewässerlinien sollten wieder vor dem Höhenraster zu sehen sein. Schalten Sie den Gewässerlayer aus und wieder ein. Wenn dabei nur die Linien verschwinden und wieder erscheinen, sind beide Datenquellen erreichbar und werden gezeichnet. Tragen Sie das Ergebnis in die Protokollzeile **Projekt nach erneutem Öffnen vollständig** ein.
 
-| Material | Festlegung |
-|---|---|
-| Datenpaket | [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}) |
-| Vektorlayer | `data_raw/marburg_basis.gpkg`, Layer `gewaesser` |
-| Rasterlayer | `data_raw/dgm_marburg_10m.tif` |
-| Projekt-CRS | `EPSG:25832` |
+Die Ausdehnungen aus den Layereigenschaften können Sie mit der folgenden Tabelle vergleichen. Die Werte sind auf ganze Meter gerundet und beziehen sich auf `EPSG:25832`.
 
-1. Verwenden Sie den entpackten Ordner des Marburger Übungspakets.
-2. Erstellen Sie ein neues QGIS-Projekt und speichern Sie es im Hauptordner als `unit10_einstieg.qgz`.
-3. Laden Sie den Gewässerlayer und das DGM.
-4. Ordnen Sie die Layer so an, dass beide sinnvoll sichtbar sind.
-5. Zoomen Sie auf die Ausdehnung des Vektorlayers.
-6. Öffnen Sie dessen Attributtabelle und wählen Sie ein Feature aus.
-7. Fragen Sie dasselbe Feature in der Kartenansicht ab.
-8. Notieren Sie für beide Layer:
-   * Namen,
-   * Datenquelle,
-   * Datenmodell,
-   * CRS beziehungsweise EPSG-Code und
-   * räumliche Ausdehnung.
-9. Speichern Sie das Projekt und schließen Sie QGIS.
-10. Öffnen Sie das Projekt erneut und prüfen Sie, ob alle Layer weiterhin gefunden werden.
-
-Notieren Sie alle Ergebnisse in `documentation/processing_notes.md`. Verwenden Sie dafür die vorbereitete Tabelle für Unit 10.
-
-> **Kontrollpunkt:** Erst wenn Gewässerlayer und DGM nach dem erneuten Öffnen wieder sichtbar und erreichbar sind, ist die Kernübung abgeschlossen. Die WMS-Einrichtung ist für das eigene Gerät eine freiwillige Vertiefung.
+| Layer | Ostwert min.–max. (m) | Nordwert min.–max. (m) |
+|---|---:|---:|
+| `gewaesser` | 461 784–498 204 | 5 608 586–5 647 018 |
+| `dgm_marburg_10m` | 474 000–494 000 | 5 619 000–5 639 000 |
 
 ## Typische Probleme
 
@@ -276,38 +262,14 @@ Notieren Sie alle Ergebnisse in `documentation/processing_notes.md`. Verwenden S
 * Ein Projekt speichert den Arbeitsstand und verweist auf die verwendeten Datenquellen.
 * Layer sind räumliche Informationsebenen innerhalb eines Projekts.
 * Browser, Layer-Bereich, Kartenansicht, Werkzeugleisten und Statusleiste bilden die wichtigsten Teile der Oberfläche.
-* Vektor- und Rasterdaten können über Browser oder Datenquellenmanager geladen werden.
+* Vektor- und Rasterdaten können über den Browser oder die Datenquellenverwaltung geladen werden.
 * Bei Vektorlayern sind Features in der Karte mit Zeilen der Attributtabelle verknüpft.
 * Das CRS von Layer und Projekt sollte geprüft, aber nicht miteinander verwechselt werden.
 * Eine klare Ordnerstruktur und regelmäßiges Speichern verhindern viele typische Fehler.
 
 ## Weiterführende Informationen
 
-* [QGIS-Benutzerhandbuch](https://docs.qgis.org/latest/en/docs/user_manual/)
-* [QGIS-Oberfläche](https://docs.qgis.org/latest/en/docs/user_manual/introduction/qgis_gui.html)
-* [Daten in QGIS öffnen](https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/opening_data.html)
-* [Arbeiten mit QGIS-Projekten](https://docs.qgis.org/latest/en/docs/user_manual/introduction/project_files.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Didaktische Hinweise:
-- Oberfläche nicht vollständig erklären, sondern die benötigten Werkzeuge direkt anwenden lassen.
-- Begriffe Projekt, Layer und Datendatei konsequent unterscheiden.
-- Attributtabelle an einen bereits aus der Tabellenarbeit bekannten Datensatz anbinden.
-- WMS und weitere Online-Dienste erst auf der nächsten Seite behandeln.
-
-Benötigte Screenshots:
-- beschriftete QGIS-Oberfläche
-- Browser und Layer-Bereich
-- Datenquellenmanager für Vektor und Raster
-- Layer-Eigenschaften mit hervorgehobenem CRS
-
-Vor Durchführung ergänzen:
-- konkrete Übungsdaten
-- erwartetes Projekt-CRS
-- betriebssystemspezifische Hinweise nur bei tatsächlichem Bedarf
-
-Anschluss an unit10-03_datenquellen.md:
-- Bisher lagen die Daten lokal vor. Wie können Daten aus Geoportalen gefunden und über Webdienste direkt in QGIS eingebunden werden?
--->
+* [QGIS-Benutzerhandbuch](https://docs.qgis.org/3.44/de/docs/user_manual/)
+* [QGIS-Oberfläche](https://docs.qgis.org/3.44/de/docs/user_manual/introduction/qgis_gui.html)
+* [Daten in QGIS öffnen](https://docs.qgis.org/3.44/de/docs/user_manual/managing_data_source/opening_data.html)
+* [Arbeiten mit QGIS-Projekten](https://docs.qgis.org/3.44/de/docs/user_manual/introduction/project_files.html)

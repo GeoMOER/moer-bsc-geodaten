@@ -20,8 +20,6 @@ Ein Koordinatenpaar ist daher nur dann eindeutig interpretierbar, wenn bekannt i
 
 ![Derselbe Referenzpunkt hat in WGS 84 die Winkelkoordinaten 8,77 Grad Ost und 50,81 Grad Nord; in ETRS89 UTM Zone 32N lautet das gerundete Zahlenpaar 483 795 Meter Ost und 5 628 722 Meter Nord.]({{ '/assets/images/unit09/crs-vergleich.svg' | relative_url }})
 
-<!-- Möglicher Einstieg: Zwei unterschiedlich aussehende Koordinatenpaare desselben Ortes zeigen. -->
-
 ## Was ist ein Koordinatenreferenzsystem?
 
 Ein **Koordinatenreferenzsystem**, kurz **CRS** nach dem englischen Begriff *Coordinate Reference System*, legt fest, wie Koordinaten mit Positionen auf der Erde verknüpft werden.
@@ -199,50 +197,29 @@ In solchen Fällen sollten zunächst folgende Informationen geprüft werden:
 4. Passt der räumliche Gültigkeitsbereich des CRS zum Untersuchungsgebiet?
 5. Wurde das CRS nur zugewiesen oder wurden die Daten tatsächlich transformiert?
 
-## Kurze Übung
+## Beispiele für die Wahl eines CRS
+{: id="kurze-übung"}
 
 ### 1. Koordinaten zuordnen
 
-Zwei Datensätze enthalten einen Punkt in der Nähe von Marburg:
+Zwei Beispieldatensätze beschreiben jeweils einen Punkt in der Nähe von Marburg. An den Zahlen lässt sich eine erste Vermutung prüfen:
 
-* Datensatz A: `(8.77, 50.81)`
-* Datensatz B: `(483000, 5629000)`
+* **A · `(8.77, 50.81)`** passt zu östlicher Länge und nördlicher Breite in Grad.
+* **B · `(483000, 5629000)`** passt zu einem Rechts- und Hochwert in Metern, etwa in einem UTM-System.
 
-Welche Einheit und welche Art von Koordinatenreferenzsystem vermuten Sie jeweils? Welche zusätzliche Information benötigen Sie, bevor Sie die Punkte zuverlässig verwenden können?
+Für eine verlässliche Kartendarstellung brauchen wir für jeden Datensatz die Achsenreihenfolge, die Einheit und das in der Quelle dokumentierte CRS. Bei UTM gehören auch Zone, Halbkugel und Referenzsystem dazu.
 
 ### 2. Ein CRS auswählen
 
-Welches der auf dieser Seite genannten CRS erscheint für die folgenden Zwecke grundsätzlich am geeignetsten?
-
-1. Speicherung weltweiter GPS-Beobachtungen in Längen- und Breitengraden
-2. Berechnung von Entfernungen zwischen Untersuchungsflächen rund um Marburg
-3. Darstellung einer Hintergrundkarte in einem Webkartendienst
-
-Begründen Sie Ihre Auswahl jeweils mit Einheit, räumlichem Einsatzbereich und Verwendungszweck.
+| Zweck | Begründete Wahl für dieses Beispiel |
+|---|---|
+| Weltweite GPS-Beobachtungen als Länge und Breite speichern | **WGS 84 (EPSG:4326)** beschreibt Positionen weltweit in Grad. |
+| Entfernungen zwischen Untersuchungsflächen rund um Marburg berechnen | **ETRS89 / UTM Zone 32N (EPSG:25832)** verwendet Meter. Marburg liegt innerhalb dieser Zone, wo die Projektion Strecken nur wenig verzerrt. |
+| Eine Hintergrundkarte aus üblichen Webkartenkacheln darstellen | **Web Mercator (EPSG:3857)** ist auf die Darstellung solcher Kartenkacheln abgestimmt. Für eine Entfernungsmessung um Marburg eignet sich die regionale Projektion besser. |
 
 ### 3. Projektionen vergleichen
 
-Betrachten Sie die Projektionsdarstellungen auf dieser Seite. Optional kann die Lehrperson zusätzlich dieselben Weltgeodaten in zwei Projektionen demonstrieren.
-
-* Welche Regionen erscheinen besonders stark vergrößert oder verkleinert?
-* Welche Formen unterscheiden sich sichtbar?
-* Welche Karte würde sich für einen Vergleich von Länderflächen besser eignen?
-
-<!-- Lösungshinweise für Lehrende:
-Übung 1:
-- A deutet auf ein geographisches CRS mit Gradwerten hin, beispielsweise WGS 84. Ohne CRS- und Achsenangabe bleibt dies eine Vermutung.
-- B deutet auf ein projiziertes CRS mit Meterwerten hin, möglicherweise UTM. Zone und Referenzsystem müssen zusätzlich bekannt sein.
-
-Übung 2:
-- weltweite GPS-Beobachtungen: EPSG:4326
-- regionale Entfernungen rund um Marburg: EPSG:25832
-- Hintergrundkarte eines üblichen Webkartendienstes: EPSG:3857
-- Die Auswahl ist an den hier beschriebenen vereinfachten Szenarien orientiert; konkrete Anforderungen können ein anderes CRS erfordern.
-
-Übung 3:
-- Ergebnis hängt von den ausgewählten Projektionen ab.
-- Für Flächenvergleiche ist eine flächentreue Projektion geeigneter als Web Mercator.
--->
+Im [Vergleich der Kartenprojektionen](#jede-kartenprojektion-verzerrt) vergrößert World Mercator die eingezeichnete Referenzfläche bei 70° Nord gegenüber der am Äquator. Equal Earth erhält das Flächenverhältnis, dabei verändern sich die Formen der Umrisse. Wer die Größen verschiedener Länder vergleichen möchte, kann daher eine flächentreue Karte verwenden. Aus den gezeichneten Flächen auf einer Mercator-Karte lässt sich dieser Vergleich nicht zuverlässig ablesen.
 
 ## Zusammenfassung
 
@@ -254,26 +231,3 @@ Betrachten Sie die Projektionsdarstellungen auf dieser Seite. Optional kann die 
 * Das geeignete CRS hängt von Untersuchungsgebiet, Fragestellung und gewünschter Berechnung ab.
 * Beim Zuweisen eines CRS bleiben Koordinatenwerte gleich; beim Transformieren werden sie umgerechnet.
 * CRS-Angaben sollten aus verlässlichen Metadaten übernommen und nicht durch Ausprobieren geraten werden.
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Möglicher Einstieg im Seminar:
-- Koordinaten von Marburg in EPSG:4326 und EPSG:25832 nebeneinanderstellen.
-- Frage: Wie können beide Zahlenpaare denselben Ort beschreiben?
-
-Mögliche Demonstrationen:
-- Globus beziehungsweise Orange gedanklich oder tatsächlich „abwickeln“
-- Grönland in Web Mercator und einer flächentreuen Weltkarte vergleichen
-- denselben Punkt in WGS 84 und ETRS89 / UTM Zone 32N anzeigen
-- einen Layer mit falsch zugewiesenem CRS demonstrieren
-- Zuweisen und Transformieren direkt gegenüberstellen
-
-Didaktische Begrenzung:
-- keine Projektionsformeln
-- Geoid, Ellipsoid und Datum nur so weit erläutern, wie sie für das Verständnis eines CRS nötig sind
-- keine vollständige Systematik von Projektionsfamilien
-
-Anschluss an Unit 10:
-- Wie erkennt und verwaltet QGIS die CRS verschiedener Layer und des Kartenprojekts?
--->

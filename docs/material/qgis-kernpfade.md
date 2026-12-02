@@ -12,14 +12,15 @@ Für alle Units gilt: Entpacken Sie das [Marburger Übungspaket]({{ '/material/m
 <a id="unit10"></a>
 ## Unit 10: Lokales Projekt sichern
 
-- [ ] Neues Projekt im Hauptordner als `unit10_einstieg.qgz` speichern.
-- [ ] `data_raw/marburg_basis.gpkg/gewaesser` und `data_raw/dgm_marburg_10m.tif` laden.
-- [ ] Am Gewässerlayer ein Feature in Karte und Attributtabelle verbinden.
-- [ ] Datenquelle, Datenmodell, CRS und Ausdehnung beider Layer im Protokoll festhalten.
-- [ ] Projekt speichern, QGIS schließen und das Projekt erneut öffnen.
-- [ ] Kontrollieren, dass beide Layer ohne Reparatur der Datenpfade erreichbar sind.
+- [ ] QGIS 3.44.15 „Solothurn“ starten. Ein neues Projekt mit `EPSG:25832` im Paketordner neben der `README.md` als `unit10_einstieg.qgz` speichern.
+- [ ] Im QGIS-Browser `data_raw/marburg_basis.gpkg` aufklappen und den Layer `gewaesser` laden. Das Höhenraster `data_raw/dgm_marburg_10m.tif` laden.
+- [ ] `gewaesser` im Layer-Bereich über das Höhenraster ziehen, beide aktivieren und auf das Höhenraster zoomen.
+- [ ] Eine Gewässerlinie auswählen und die `quell_id` in der zugehörigen Tabellenzeile ablesen.
+- [ ] Quelle, Datenmodell, Layer-CRS und Ausdehnung beider Layer im U10-Abschnitt von `documentation/processing_notes.md` festhalten.
+- [ ] Das Projekt speichern, QGIS vollständig beenden und die gespeicherte `.qgz` in einer neuen Sitzung öffnen.
+- [ ] Gewässer aus- und wieder einblenden. Die Linien verschwinden und erscheinen wieder über dem sichtbaren Höhenraster. Den Öffnungstest im Protokoll vermerken.
 
-**Fertig:** Das lokale Projekt öffnet sich mit Gewässerlayer und DGM. Die eigene WMS-Einrichtung gehört nicht zu diesem Kernpfad. Bei Dienstausfall verwendet die Lehrperson sofort das Material in `ersatz/`.
+**Fertig:** Das Projekt findet beide lokalen Quellen nach dem Neustart und zeigt dieselbe Karte. [Ausführlicher Praxisweg]({{ '/unit10/unit10-02_qgigs.html' | relative_url }}#praktische-übung). Die eigene WMS-Einrichtung ist freiwillig. Das gespeicherte Kartenbild liegt in `ersatz/`.
 
 <a id="unit11"></a>
 ## Unit 11: Tabelle in geprüfte Punkte überführen

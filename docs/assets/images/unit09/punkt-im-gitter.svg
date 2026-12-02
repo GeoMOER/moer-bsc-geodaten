@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="510" viewBox="0 0 640 510" role="img" aria-labelledby="title description">
+<title id="title">Den Punkt (3, 5) finden</title>
+<desc id="description">Vom Ursprung drei Einheiten nach rechts bis x = 3 und dort fünf Einheiten nach oben bis y = 5. Der Punkt liegt auf dem Schnitt der beiden Gitterlinien.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#263238"/></marker></defs>
+<rect width="640" height="100%" fill="#f7f8fa"/>
+<g font-family="sans-serif" fill="#263238">
+<text x="24" y="42" font-size="28" font-weight="700" fill="#263238" text-anchor="start">Den Punkt (3, 5) finden</text>
+<path d="M158 435L158 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="158" y="471" font-size="24" font-weight="400" fill="#263238" text-anchor="middle">1</text>
+<path d="M212 435L212 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="212" y="471" font-size="24" font-weight="400" fill="#263238" text-anchor="middle">2</text>
+<path d="M266 435L266 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="266" y="471" font-size="24" font-weight="700" fill="#263238" text-anchor="middle">3</text>
+<path d="M320 435L320 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="320" y="471" font-size="24" font-weight="400" fill="#263238" text-anchor="middle">4</text>
+<path d="M374 435L374 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="374" y="471" font-size="24" font-weight="400" fill="#263238" text-anchor="middle">5</text>
+<path d="M428 435L428 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="428" y="471" font-size="24" font-weight="400" fill="#263238" text-anchor="middle">6</text>
+<path d="M482 435L482 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="482" y="471" font-size="24" font-weight="400" fill="#263238" text-anchor="middle">7</text>
+<path d="M536 435L536 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="536" y="471" font-size="24" font-weight="400" fill="#263238" text-anchor="middle">8</text>
+<path d="M104 381L536 381" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="87" y="389" font-size="24" font-weight="400" fill="#263238" text-anchor="end">1</text>
+<path d="M104 327L536 327" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="87" y="335" font-size="24" font-weight="400" fill="#263238" text-anchor="end">2</text>
+<path d="M104 273L536 273" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="87" y="281" font-size="24" font-weight="400" fill="#263238" text-anchor="end">3</text>
+<path d="M104 219L536 219" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="87" y="227" font-size="24" font-weight="400" fill="#263238" text-anchor="end">4</text>
+<path d="M104 165L536 165" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="87" y="173" font-size="24" font-weight="700" fill="#263238" text-anchor="end">5</text>
+<path d="M104 111L536 111" fill="none" stroke="#cdd8dd" stroke-width="1.5"/>
+<text x="87" y="119" font-size="24" font-weight="400" fill="#263238" text-anchor="end">6</text>
+<path d="M104 435L575 435" fill="none" stroke="#263238" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M104 435L104 86" fill="none" stroke="#263238" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="80" y="469" font-size="24" font-weight="400" fill="#263238" text-anchor="middle">0</text>
+<text x="585" y="444" font-size="27" font-weight="700" fill="#263238" text-anchor="start">x</text>
+<text x="78" y="93" font-size="27" font-weight="700" fill="#263238" text-anchor="end">y</text>
+<path d="M104 165L266 165" fill="none" stroke="#1565a7" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M104 435L266 435" fill="none" stroke="#1565a7" stroke-width="5"/>
+<path d="M266 435L266 165" fill="none" stroke="#b45309" stroke-width="5"/>
+<circle cx="266" cy="435" r="6" fill="#b45309" stroke="white" stroke-width="2"/>
+<circle cx="266" cy="165" r="10" fill="#b45309" stroke="white" stroke-width="2"/>
+<text x="115" y="421" font-size="21" font-weight="700" fill="#1565a7" text-anchor="start">3 nach rechts</text>
+<text x="281" y="320" font-size="22" font-weight="700" fill="#b45309" text-anchor="start">5 nach oben</text>
+<text x="283" y="152" font-size="29" font-weight="700" fill="#263238" text-anchor="start">(3, 5)</text>
+</g>
+</svg>

@@ -1,131 +1,101 @@
-# Unit 10 – Moderation
-
-Titelfolie, 29 Hauptfolien für 90 Minuten, zwei Reserve-/Quellenfolien und eine Abschlussfolie. Zeitangaben stehen nur in diesen Notizen.
+# Unit 10 – Erläuterungen und Quellen zu den Folien
 
 ## 01 · Geodatenmodelle, QGIS und Datenquellen
 
-Titelfolie vor dem Einstieg zeigen.
-
-Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS und das vollständig entpackte Marburger Übungspaket müssen vor Sitzungsbeginn verfügbar sein. Keine Installation oder freie Datensuche während des verbindlichen Präsenzwegs einplanen.
+Die Sitzung verbindet Vektor- und Rastermodelle mit einem lokalen Projekt in QGIS 3.44.15 „Solothurn“. Der Arbeitsordner enthält Projektdatei, Geodaten und Dokumentation.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-/home/dirk/GeoMOER/moer-bsc-geodaten/docs/slides/Vorlagen/präs_ms02_powerpoint_de.pptx
+GeoMOER · Universität Marburg, FB19 · Präsentationsvorlagen.
 
 ## 02 · JiTT · Rückblick auf Unit 09
 
-Zeitfenster: Minute 0–10 (10 Minuten).
-
-VOR DEM TERMIN: Den gesamten Platzhalter durch die aktuelle JiTT-Auswertung zu Unit 09 ersetzen. Bei Bedarf die Folie duplizieren. Nur tatsächliche, zusammengefasste und anonymisierte Rückmeldungen einsetzen. Die gesamte Phase dauert zehn Minuten. Verständnisfragen zu Koordinaten, CRS oder Projektionen klären; keinen neuen Test daraus machen.
+Die Besprechung knüpft an die tatsächlichen Rückmeldungen zu Unit 09 an.
 
 ## 03 · Von Datenmodellen zum ersten QGIS-Projekt
 
-Zeitfenster: Minute 10–11 (1 Minuten).
-
-Den roten Faden ankündigen: ein Modell passend zur Frage wählen, lokale Daten in QGIS prüfen und das Projekt so sichern, dass es wieder geöffnet werden kann. Der WMS folgt erst nach dem abgeschlossenen lokalen Kernpfad. Alle Studierenden bearbeiten dieselben Aufgaben.
+Das Ergebnis ist ein gespeichertes Projekt, das beide lokalen Datenquellen beim erneuten Öffnen wiederfindet.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-00_overview.html
 
 ## 04 · Zwei Modelle räumlicher Wirklichkeit
 
-Zeitfenster: Minute 11–14 (3 Minuten).
-
-Die Abbildung aus der Kursseite gemeinsam lesen. Vektorfeatures modellieren einzelne Objekte mit Geometrien und Attributen. Raster teilen den Raum in Zellen mit Werten. Die Zuordnung ist keine starre Naturregel; Fragestellung, Maßstab und vorhandene Daten entscheiden.
+Ein Vektorfeature beschreibt ein einzelnes Objekt mit Geometrie und Attributen. In einem Raster steht jeder Zelle ein Wert zu. Das Modell hängt von der Frage, dem Maßstab und den verfügbaren Daten ab.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html
 Bild: assets/images/unit10/datenmodelle.svg
 
-## 05 · Vektor: Punkt, Linie und Polygon
+## 05 · Wie lässt sich ein Fluss darstellen?
 
-Zeitfenster: Minute 14–16 (2 Minuten).
-
-Punkt als Position, Linie als Verlauf und Polygon als Fläche erklären. Ein Punktsymbol besitzt auf dem Bildschirm eine sichtbare Größe; die Punktgeometrie selbst keine Fläche. Ein Fluss kann je nach Frage als Linie oder Polygon modelliert werden. Damit die Modellwahl an die benötigte Information binden.
+Ein Fluss kann als Linie seinen Verlauf beschreiben. Erfasst man seine Ufer als Grenze einer Fläche, lässt sich die Wasserfläche darstellen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html
 
-## 06 · Raster: Zellen speichern Werte
+## 06 · Vom Fluss zur Rasterzelle
 
-Zeitfenster: Minute 16–18 (2 Minuten).
-
-Links ein kontinuierliches Höhenraster, rechts ein kategoriales Landbedeckungsraster. Raster bedeutet regelmäßige Zellanordnung, nicht automatisch kontinuierliche Werte. Zellgröße, Ausdehnung, Einheit und NoData gehören zur Interpretation. Die Vertiefung folgt in Unit 13.
+Die Flusslinie gibt den Verlauf an. Ein Polygon zeigt die Ausdehnung zwischen den Ufern. In einem Raster kann ein Zellwert beispielsweise eine Höhe in Metern oder eine Landbedeckungsklasse bezeichnen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html
 
-## 07 · Welches Modell passt zur Frage?
+## 07 · Welches Modell passt zu welcher Frage?
 
-Zeitfenster: Minute 18–20 (2 Minuten).
-
-30 Sekunden allein entscheiden, eine Minute zu zweit begründen, anschließend drei kurze Antworten sammeln. Gefragt sind Datenmodell und gegebenenfalls Geometrietyp. Die Lösung folgt auf der nächsten Folie.
+Die Modellauswahl folgt der Information, die die jeweilige Frage verlangt.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html
 
-## 08 · Die benötigte Information entscheidet
+## 08 · Welche Information liefert das Modell?
 
-Zeitfenster: Minute 20–22 (2 Minuten).
-
-A: Polygonvektor beschreibt Fläche und Grenze. B: kontinuierliches Raster beschreibt ein flächendeckendes Höhenfeld. C: Punktvektor beschreibt einzelne Fundorte. Andere Modellierungen sind möglich, wenn eine andere Frage oder Datengrundlage genannt wird.
+Einzelbeobachtungen haben Positionen, Radwege einen Verlauf, Schutzgebiete eine Fläche und Grenze. Höhenwerte und Landbedeckungsklassen können als Zellwerte vorliegen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html
 
 ## 09 · Projekt, Layer und Datenquelle
 
-Zeitfenster: Minute 22–26 (4 Minuten).
-
-Die Abbildung aus der Kursseite erläutern. Das QGIS-Projekt speichert Arbeitsstand und Verweise. Layer sind die im Projekt verwendeten Informationsebenen. Die eigentlichen Daten kommen aus lokalen Dateien oder Webdiensten. Eine qgz-Datei enthält diese Daten normalerweise nicht vollständig.
+Die QGZ-Datei speichert unter anderem Projekt-CRS, Layerreihenfolge, Darstellungsregeln, Kartenausschnitt und Verweise auf Datenquellen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 Bild: assets/images/unit10/projekt-layer-datei.svg
-https://docs.qgis.org/3.40/en/docs/user_manual/introduction/project_files.html
+https://docs.qgis.org/3.44/de/docs/user_manual/introduction/project_files.html
 
 ## 10 · Warum fehlen die Layer?
 
-Zeitfenster: Minute 26–28 (2 Minuten).
-
-30 Sekunden allein entscheiden, dann A, B oder C per Handzeichen. Nur die Projektdatei wurde kopiert; auf dem ursprünglichen Rechner waren alle Layer sichtbar. Die Dateien wurden nicht durch QGIS gelöscht. Die Lösung folgt auf der nächsten Folie.
+Im Beispiel liegen die beiden lokalen Geodatendateien außerhalb der QGZ-Datei.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 
 ## 11 · Projekt und Daten gemeinsam erhalten
 
-Zeitfenster: Minute 28–30 (2 Minuten).
-
-B ist richtig. Die Projektdatei verweist auf Datendateien. Deshalb den vollständig entpackten Arbeitsordner mit stabiler Struktur verwenden. Relative Pfade erleichtern eine Übertragung, ersetzen die Dateien aber nicht. Das erneute Öffnen ist die entscheidende Kontrolle.
+Relative Pfade können auf einem anderen Rechner weiterhin funktionieren, wenn die Dateien zusammen mit dem Projekt an der erwarteten relativen Position liegen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 
-## 12 · Die wichtigsten Bereiche in QGIS
+## 12 · Orientierung in QGIS 3.44.15
 
-Zeitfenster: Minute 30–33 (3 Minuten).
-
-Die schematische QGIS-3.40-Ansicht aus der Kursseite zeigen. Browser, Layer-Bereich, Kartenansicht und Statusleiste finden lassen. Die genaue Position von Symbolen kann je nach Betriebssystem und persönlicher Konfiguration abweichen. Nur die heute benötigten Bereiche erklären.
+In QGIS 3.44.15 lassen sich Datenquellen im Browser öffnen. Die aktivierten Layer und ihre Reihenfolge bestimmen die Inhalte der Kartenansicht. Die Anordnung der Bedienfelder kann je nach Installation variieren.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 Bild: assets/images/unit10/qgis-oberflaeche.svg
-https://docs.qgis.org/3.40/en/docs/user_manual/introduction/qgis_gui.html
+https://docs.qgis.org/3.44/de/docs/user_manual/introduction/qgis_gui.html
 
 ## 13 · Unser verbindlicher Praxisweg
 
-Zeitfenster: Minute 33–35 (2 Minuten).
-
-Vor Beginn den Endzustand und die Reihenfolge klären. Alle Pfade beziehen sich auf den vollständig entpackten Ordner marburg_geodaten. Die WMS-Einrichtung beginnt erst nach dem geprüften lokalen Projekt und ist auf dem eigenen Gerät freiwillig.
+Das Marburger Übungspaket enthält die lokale Vektor- und Rasterquelle. Für die spätere WMS-Demonstration ist ein Bild im Paket enthalten.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
 ## 14 · Arbeitsordner und Projekt vorbereiten
 
-Zeitfenster: Minute 35–38 (3 Minuten).
-
-Den entpackten Paketordner öffnen. Kein zusätzlicher Unterordner unit10_qgis anlegen. Neues QGIS-Projekt erstellen, Projekt-CRS EPSG:25832 prüfen und sofort im Hauptordner speichern. Die gezeigte Struktur entspricht dem aktuellen Paket. Ausgangsdaten in data_raw nicht überschreiben.
+Wie in Unit 07 erschließt die README den Aufbau. documentation/quellen.md beschreibt die Herkunft der Daten. Eigene Arbeitsschritte gehören in documentation/processing_notes.md.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
@@ -133,9 +103,7 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
 ## 15 · Gewässerlayer laden
 
-Zeitfenster: Minute 38–42 (4 Minuten).
-
-Im Browser den Hauptordner und data_raw öffnen. Im GeoPackage marburg_basis.gpkg den Layer gewaesser wählen. Nach dem Laden auf die Layerausdehnung zoomen. Erwartet sind 412 Multi-Linienfeatures in EPSG:25832; die Zahl dient als Kontrollwert, nicht als auswendig zu lernender Inhalt.
+Das Gewässernetz stammt aus der Tabelle gewaesser des GeoPackages. Die 412 Linienfeatures sind Datensätze im Ausschnitt, keine Zählung eigenständiger Flüsse.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
@@ -143,9 +111,7 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
 ## 16 · Höhenraster laden
 
-Zeitfenster: Minute 42–46 (4 Minuten).
-
-Das GeoTIFF aus data_raw laden. Es besitzt 2000 × 2000 Zellen à 10 Meter und EPSG:25832. NoData ist −9999. Diese Werte dienen heute nur zur Identifikation und Kontrolle; die inhaltliche Rasteranalyse folgt in Unit 13. Wenn das Raster die Gewässer verdeckt, die Layerreihenfolge ändern.
+Das digitale Geländemodell hat 2000 × 2000 Zellen mit 10 m Kantenlänge. Die Zahlen im Raster sind Höhen in Metern. Flächen ohne Höhenwert können durchsichtig erscheinen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
@@ -153,9 +119,7 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
 ## 17 · Verdeckt heißt nicht gelöscht
 
-Zeitfenster: Minute 46–49 (3 Minuten).
-
-Die Abbildung der Kursseite erläutern. Oben stehende Layer werden zuletzt gezeichnet und können darunterliegende Inhalte verdecken. Sichtbarkeit und Reihenfolge verändern nur die Darstellung im Projekt, nicht die gespeicherten Features. Im eigenen Projekt Gewässer über dem DGM anzeigen.
+Ein deckendes Raster über den Linien kann deren Darstellung verdecken. Ein Umordnen im Layer-Bereich lässt die Geodaten unverändert.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
@@ -163,9 +127,7 @@ Bild: assets/images/unit10/layerreihenfolge.svg
 
 ## 18 · Beide Layer kurz bedienen
 
-Zeitfenster: Minute 49–55 (6 Minuten).
-
-Zeit zum angeleiteten Mitmachen. Sichtbarkeit beider Layer einzeln schalten, auf den Gewässerlayer zoomen und den Kartenausschnitt verschieben. Dann im Layer-Bereich benennen: Welcher Layer ist Vektor, welcher Raster? Nicht weitere Daten oder alternative Ladewege ergänzen.
+Verschwindet beim Ausblenden des Gewässerlayers nur die Linienzeichnung und beim Ausblenden des DGM nur das Höhenbild, lassen sich die beiden Informationsebenen in der Karte unterscheiden.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
@@ -173,18 +135,14 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
 ## 19 · Feature und Tabellenzeile verbinden
 
-Zeitfenster: Minute 55–59 (4 Minuten).
-
-Attributtabelle des Layers gewaesser öffnen. Ein Feature in der Karte auswählen beziehungsweise abfragen und die zugehörige Tabellenzeile zeigen. Raster besitzt keine gewöhnliche Featuretabelle. Die konkrete Attributausprägung wird nicht vorgegeben; Studierende wählen ein sichtbares Gewässerfeature.
+Beim Gewässerlayer gehört zu jeder Feature-Geometrie genau eine Tabellenzeile. Das Feld quell_id enthält die Kennung aus der Quelle. Der Wert hängt vom ausgewählten Gewässerfeature ab.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 
-## 20 · Datenquelle, Modell und CRS prüfen
+## 20 · Was steht in den Layereigenschaften?
 
-Zeitfenster: Minute 59–64 (5 Minuten).
-
-Für beide Layer die Eigenschaften öffnen und Datenquelle, Datenmodell, CRS und Ausdehnung finden. Die Studierenden tragen die tatsächliche Ausdehnung selbst ein. Beide Layer nutzen EPSG:25832. Unterschiedliche bekannte Layer-CRS wären nicht automatisch ein Fehler; QGIS kann für die Anzeige dynamisch transformieren.
+Die Ausdehnung nennt die Grenzen des Datenbestands im Koordinatenraum des Layers. Die vollständigen Gewässerlinien können über den Rasterausschnitt hinausreichen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
@@ -192,104 +150,82 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
 ## 21 · Kontrollen dokumentieren
 
-Zeitfenster: Minute 64–68 (4 Minuten).
-
-Die vorbereitete Tabelle unter documentation/processing_notes.md verwenden. Keine neue Vorlage anlegen. Datenquelle, Modell, Layer-CRS und Ausdehnung beider Layer festhalten. Das Ergebnis des späteren Öffnungstests wird anschließend ergänzt.
+Projekt, Datenquelle, Modell, Layer-CRS und räumliche Ausdehnung werden für den späteren Wiedergebrauch im Paketprotokoll dokumentiert.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
-## 22 · Speichern, schließen, erneut öffnen
+## 22 · QGIS beenden und das Projekt erneut öffnen
 
-Zeitfenster: Minute 68–72 (4 Minuten).
-
-Jetzt den verbindlichen Öffnungstest durchführen. Erst speichern, dann QGIS schließen. Die qgz-Datei aus dem Hauptordner erneut öffnen. Nicht über die Liste zuletzt geöffneter Projekte ausweichen, damit der Speicherort sichtbar bleibt.
+Nach dem vollständigen Beenden von QGIS liest eine neue Sitzung den gespeicherten Projektstand und die gespeicherten Datenpfade.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
-## 23 · Was prüfen Sie bei einem roten Ausrufezeichen?
+## 23 · Nach dem Öffnen fehlt ein Layer
 
-Zeitfenster: Minute 72–75 (3 Minuten).
-
-Das Symbol steht hier für eine nicht erreichbare Datenquelle. 30 Sekunden zu zweit den ersten sinnvollen Prüfschritt formulieren lassen. Nicht verschiedene CRS ausprobieren: Ein nicht erreichbarer Dateipfad ist zunächst ein Ablageproblem.
+In diesem Fall kann QGIS eine bereits im Projekt verzeichnete Datenquelle nicht finden.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 
 ## 24 · Ablage prüfen – dann Ergebnis sichern
 
-Zeitfenster: Minute 75–78 (3 Minuten).
-
-A ist richtig. Prüfen, ob Projekt und vollständig entpackter Datenordner noch zusammenliegen und ob Dateien umbenannt oder verschoben wurden. Nach einer nötigen Pfadreparatur erneut speichern, schließen und öffnen. Im Protokoll vollständig ja oder nein eintragen und ein Problem knapp notieren.
+Nach einer Änderung des Datenpfads zeigt ein weiterer Öffnungstest, ob QGIS den gespeicherten Arbeitsstand einschließlich beider Quellen wiederherstellen kann.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
-## 25 · Download oder Webdienst?
+## 25 · Welche Quelle liegt auf Ihrem Rechner?
 
-Zeitfenster: Minute 78–79 (1 Minuten).
-
-Die Abbildung kurz als Übergang lesen. Ein Download erzeugt eine lokale, dokumentierbare Kopie. Ein Webdienst antwortet bei jeder Anfrage über das Netz. In beiden Fällen Metadaten, Datenstand, Lizenz und Quelle dokumentieren.
+Ein Download liegt lokal vor. Ein Webdienst antwortet auf einzelne Anfragen über das Netzwerk. Datenstand, Quelle und Nutzungsbedingungen gehören bei beiden zur Dokumentation.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
 Bild: assets/images/unit10/download-webdienst.svg
 
-## 26 · Ein WMS liefert ein Kartenbild
+## 26 · Was liefert ein Web Map Service?
 
-Zeitfenster: Minute 79–81 (2 Minuten).
-
-WMS als Web Map Service auflösen. QGIS sendet Ausschnitt, Bildgröße und CRS; der Server liefert ein gerendertes Kartenbild. Ein WMS eignet sich für Orientierung und Hintergrund, aber normalerweise nicht für eine freie Vektoranalyse. Begrenzte Objektabfragen können möglich sein.
+Ein Web Map Service (WMS) liefert ein gerendertes Bild für den angeforderten Ausschnitt. Ein solcher Kartendienst kann zusätzlich Objektinformationen anbieten.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
 
-## 27 · HLNUG-WMS gemeinsam einbinden
+## 27 · Schutzgebiete aus dem WMS anzeigen
 
-Zeitfenster: Minute 81–84 (3 Minuten).
-
-Die lokale Kernübung ist beendet. Die Lehrperson demonstriert die vorgegebene Verbindung. Studierende mit fertigem Projekt können optional mitmachen. Dienstadresse von der Kursseite kopieren, nicht aus einer Portalseiten-URL erraten. Bei der ersten Nichterreichbarkeit direkt zur nächsten Folie wechseln.
+Der HLNUG-Dienst bietet unter anderem den Layer Naturschutzgebiete an. Die Verbindungsadresse sowie die Herkunfts- und Nutzungsangaben sind im Paket dokumentiert.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
 
-## 28 · Offline-Ersatz: derselbe Vergleich bleibt möglich
+## 28 · Was können Sie im Kartenbild untersuchen?
 
-Zeitfenster: Minute 84–85 (1 Minuten).
-
-Wenn der Dienst nicht unmittelbar reagiert, ohne weiteren Versuch diese vorbereiteten Paketdateien verwenden: wms_schutzgebiete.png, wms_capabilities.xml und documentation/quellen.md. Der Screenshot zeigt nur die gerenderte Schutzgebietsdarstellung. Capabilities und Quellenblatt liefern Dienst- und Metadaten. Der Ausfall ist kein studentischer Fehler.
+Die vorbereitete WMS-Abbildung und der gespeicherte Capabilities-Auszug beziehen sich auf den im Paket dokumentierten Abruf. Eine lokale Linie kann als Feature ausgewählt werden. Im WMS-Kartenbild ist dieselbe Art geometrischer Auswertung nicht verfügbar.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
 Ersatzbild aus assets/data/marburg/marburg_geodaten.zip
 
-## 29 · Exit-Ticket: Was nehmen Sie mit?
+## 29 · Exit-Ticket: Was speichert Ihr Projekt?
 
-Zeitfenster: Minute 85–88 (3 Minuten).
-
-Eine der drei Fragen passend zum Sitzungsverlauf auswählen. Eine Minute zu zweit formulieren lassen und anschließend eine gemeinsame Antwort sichern. Nicht alle drei Fragen als Pflichtaufgabe behandeln. Erwartet: 1. qgz speichert Arbeitsstand und Verweise, nicht normalerweise alle Daten. 2. Layerart über Symbol, Eigenschaften und Attributtabelle prüfen. 3. WMS liefert primär ein Kartenbild und keine frei analysierbaren Vektorfeatures.
+Das Exit-Ticket greift die Projektdatei und die Quellen des eigenen Öffnungstests auf.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-00_overview.html
 
-## 30 · Nachbereitung und nächster Schritt
+## 30 · Was gehört zum vollständigen Arbeitsordner?
 
-Zeitfenster: Minute 88–90 (2 Minuten).
-
-Als einzige Übungsaufgabe die JiTT-Fragen zu Unit 10 im ILIAS-Kurs nennen. Fragen und Frist stehen in ILIAS; der konkrete Link ist auf der Kursseite noch Platzhalter. Keine Fertigstellung der WMS-Einrichtung oder des Praxiswegs als Übungsaufgabe verlangen. Unit 11 beginnt nach der Winterpause mit dem kurzen QGIS-Wiedereinstieg und importiert Punktdaten.
+Die Projektdatei enthält Darstellungsregeln und Verweise. Die eigentlichen Gewässergeometrien und Rasterwerte liegen in den Dateien im Datenordner. Die einzige Übungsaufgabe sind die JiTT-Fragen zu Unit 10.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-04_assignment.html
 
 ## 31 · WMS oder WFS?
 
-Reserve; nicht zusätzlich in die 90 Minuten einplanen.
-
-Nur bei Bedarf zur begrifflichen Abgrenzung zeigen. Ein WMS liefert primär ein gerendertes Kartenbild. Ein WFS liefert Vektorfeatures mit Geometrien und Attributen. WFS wird in Unit 10 nicht praktisch eingerichtet. Die Abbildung ist schematisch und ersetzt keine Dienstprüfung.
+Ein WMS liefert Kartenbilder, ein WFS Vektorfeatures einschließlich Geometrie und Attributen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
@@ -297,9 +233,7 @@ Bild: assets/images/unit10/wms-wfs.svg
 
 ## 32 · Materialien und Quellen
 
-Reserve; nicht zusätzlich in die 90 Minuten einplanen.
-
-Fachliche Grundlage sind die aktuellen fünf Unit-10-Seiten, der QGIS-Kernpfad und das Marburger Übungspaket vom 08.09.2026. Die Folien verwenden die vorhandenen Unit-10-Abbildungen sowie den vorbereiteten WMS-Ersatz aus dem Paket. QGIS-Dokumentation passend zur Kursversion 3.40 verlinken. Der HLNUG-Dienst wird nach Angabe der Kursseite verwendet; seine Live-Erreichbarkeit ist nicht Voraussetzung der Sitzung.
+Die Kursabbildungen stellen fachliche Zusammenhänge schematisch dar. Das WMS-Ersatzbild stammt aus dem Marburger Übungspaket.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-00_overview.html
@@ -308,16 +242,14 @@ https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-04_assignment.html
 https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
-https://docs.qgis.org/3.40/en/docs/user_manual/
+https://docs.qgis.org/3.44/de/docs/user_manual/
 https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz
 https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WmsServer
 
 ## 33 · Vielen Dank für Ihre Aufmerksamkeit
 
-Abschluss nach der Nachbereitung; kein zusätzlicher Zeitblock.
-
-Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.
+Geodaten · Unit 10 · Fachbereich 19, Philipps-Universität Marburg.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-/home/dirk/GeoMOER/moer-bsc-geodaten/docs/slides/Vorlagen/präs_ms02_powerpoint_de.pptx
+GeoMOER · Universität Marburg, FB19 · Präsentationsvorlagen.
 

@@ -43,7 +43,7 @@ Typische Funktionen sind:
 
 **Open Data** bezeichnet Daten, die unter festgelegten offenen Bedingungen genutzt und weiterverwendet werden dürfen. „Im Internet sichtbar“ bedeutet jedoch nicht automatisch „frei verwendbar“. Prüfen Sie deshalb immer Lizenz, Quellenangabe und mögliche Einschränkungen.
 
-Für diese Unit verwenden wir das [Geoportal Hessen](https://www.geoportal.hessen.de/); die konkrete Dienstbeschreibung finden Sie beim [HLNUG](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz). Ein zweites Portal kann zum Vergleich gezeigt werden, ist aber nicht Bestandteil der Pflichtaufgabe.
+Der Schutzgebiets-Dienst aus der Sitzung ist beim [HLNUG](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz) beschrieben. Über das [Geoportal Hessen](https://www.geoportal.hessen.de/) können Sie freiwillig weitere Themen recherchieren.
 
 ## Metadaten prüfen
 
@@ -157,9 +157,7 @@ Kopieren Sie die angegebene Dienstadresse möglichst direkt aus den Metadaten. V
 
 ## Einen WMS in QGIS einbinden
 
-In der gemeinsamen Sitzung demonstriert die Lehrperson die folgenden Schritte am Beamer. Wenn Ihr lokales Projekt bereits geprüft ist, können Sie die Einrichtung auf dem eigenen Gerät mitvollziehen. Die vollständige Schrittfolge bleibt auch zum späteren Nachschlagen erhalten.
-
-Für Demonstration und Vergleich stehen insgesamt **7 Minuten** zur Verfügung. Ist der Dienst nicht unmittelbar erreichbar, verwenden wir ohne weitere Fehlersuche `ersatz/wms_schutzgebiete.png`, `ersatz/wms_capabilities.xml` und die Quellenbeschreibung. Der Unterschied zwischen einem Kartenbilddienst und lokalen analysierbaren Daten lässt sich damit ebenfalls untersuchen.
+Die WMS-Demonstration ergänzt die Arbeit mit den lokalen Dateien. Wer sie auf dem eigenen Gerät nacharbeiten möchte, kann die folgenden Schritte im bereits geprüften Marburger Projekt ausprobieren. Für den Offline-Vergleich liegen `ersatz/wms_schutzgebiete.png`, `ersatz/wms_capabilities.xml` und `documentation/quellen.md` im Übungspaket.
 
 Für die Übung wird folgende Verbindung verwendet:
 
@@ -171,9 +169,10 @@ Für die Übung wird folgende Verbindung verwendet:
 | Metadatenseite | [HLNUG: Geodienste Naturschutz](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz) |
 | Ersatzmaterial bei Ausfall | `ersatz/wms_schutzgebiete.png`, `ersatz/wms_capabilities.xml`, `documentation/quellen.md` im [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}) |
 
-### 1. Datenquellenmanager öffnen
+### 1. Datenquellenverwaltung öffnen
+{: id="1-datenquellenmanager-öffnen"}
 
-Öffnen Sie in QGIS den **Datenquellenmanager** und wählen Sie den Bereich **WMS/WMTS**.
+Öffnen Sie in QGIS die **Datenquellenverwaltung** und wählen Sie den Bereich **WMS/WMTS**.
 
 ### 2. Verbindung anlegen
 
@@ -200,7 +199,7 @@ Prüfen Sie:
 
 1. Wählen Sie den vorgesehenen WMS-Layer aus.
 2. Fügen Sie ihn dem Projekt hinzu.
-3. Schließen Sie den Datenquellenmanager.
+3. Schließen Sie die Datenquellenverwaltung.
 4. Verschieben Sie den WMS im Layer-Bereich an eine sinnvolle Position.
 5. Zoomen Sie auf Ihr Untersuchungsgebiet.
 
@@ -208,32 +207,15 @@ Ein flächendeckender WMS liegt meist unter eigenen Punkt-, Linien- und Polygonl
 
 ## Den WMS untersuchen
 
-Beantworten Sie nach dem Laden des Dienstes folgende Fragen:
+Der Name des Layers, die verantwortliche Stelle und die unterstützten Koordinatenreferenzsysteme lassen sich in der Dienstbeschreibung nachlesen. Im Offline-Material enthält `wms_capabilities.xml` diese Angaben für den gespeicherten Stand des Dienstes. Das PNG zeigt sein Kartenbild. Aufgenommene Layer, Maßstab und Darstellung richten sich nach der Anfrage an den Server.
 
-* Für welches Gebiet stellt der Dienst Karten bereit?
-* Welche Themen oder Layer sind verfügbar?
-* Welche herausgebende Stelle wird genannt?
-* Welche CRS unterstützt der ausgewählte Layer?
-* Ändert sich der sichtbare Detailgrad beim Hineinzoomen?
-* Lassen sich Objektinformationen abfragen?
-* Kann eine gewöhnliche Attributtabelle geöffnet werden?
-* Ist die Darstellung in QGIS frei symbolisierbar oder vom Server vorgegeben?
-
-Notieren Sie die Dienstadresse und die wichtigsten Metadaten. Der bloße Name im Layer-Bereich reicht für eine spätere Reproduktion nicht aus.
+Manche WMS erlauben eine Sachabfrage an einer angeklickten Kartenposition. Für eine räumliche Analyse, etwa die Auswahl aller Nachweispunkte innerhalb von Schutzgebieten, brauchen wir die Geometrien der Gebiete. Diese liefert im Marburger Paket der lokale Vektorlayer `schutzgebiete`.
 
 ## Lokale Daten und WMS kombinieren
 
-Laden Sie zusätzlich einen lokalen Vektorlayer aus der vorherigen Übung und legen Sie ihn über den WMS.
+Im selben Kartenausschnitt können Sie einen lokalen Layer und den WMS übereinanderlegen. Blenden Sie dafür das Höhenraster vorübergehend aus und lassen Sie `gewaesser` über dem WMS zeichnen. Beim Ausblenden des WMS verschwinden die Schutzgebiete aus der Ansicht. Die Gewässerlinien stammen weiterhin aus dem lokalen GeoPackage. Ihre Attribute lassen sich auch offline in der Tabelle öffnen. QGIS kann beide Quellen gemeinsam darstellen, wenn ihre räumlichen Bezugssysteme bekannt sind.
 
-Prüfen Sie:
-
-1. Liegen beide Layer räumlich korrekt übereinander?
-2. Besitzen Layer und Projekt dasselbe CRS?
-3. Falls nicht: Kann QGIS beide dennoch korrekt gemeinsam darstellen?
-4. Welche Information stammt aus der lokalen Datei und welche vom WMS?
-5. Welche Quelle wäre für eine räumliche Analyse geeignet und welche nur zur visuellen Orientierung?
-
-Damit wird sichtbar, dass ein QGIS-Projekt gleichzeitig Daten aus sehr unterschiedlichen Quellen verwenden kann. Diese Quellen bleiben dennoch fachlich und technisch verschieden.
+Wer den Vergleich nacharbeitet, kann anschließend den lokalen Projektstand wiederherstellen, indem der WMS aus dem Projekt entfernt und das Höhenraster eingeblendet wird.
 
 ## Typische Probleme
 
@@ -263,20 +245,12 @@ Für jeden verwendeten Datensatz oder Dienst sollten mindestens folgende Angaben
 
 Diese Informationen gehören zur wissenschaftlichen Dokumentation und werden später für Metadaten, Methodenbeschreibung und Quellenangaben benötigt.
 
-## Kurze Übung
+## Beispiel aus der WMS-Demonstration
+{: id="kurze-übung"}
 
-In der Sitzung betrachten wir die Portalseite und Metadaten gemeinsam. Die Lehrperson demonstriert die Schritte 4–8 mit der angegebenen Dienstadresse oder dem Offline-Ersatz. Wer die lokale Kernübung bereits abgeschlossen hat, kann die Schritte am eigenen Gerät mitvollziehen. Die eigenständige Suche in Schritten 1–3 sowie eine spätere vollständige Wiederholung sind freiwillige Vertiefung.
+Für eine Übersicht der Naturschutzgebiete liefert der WMS ein Kartenbild. Um zu ermitteln, welche Fundorte innerhalb dieser Naturschutzgebiete liegen, brauchen wir die Gebiete als auswertbare Polygone. Der lokale Layer `schutzgebiete` enthält zwölf Naturschutzgebiete und zehn FFH-Gebiete. Für den Vergleich mit dem WMS-Layer `Naturschutzgebiete` sind die zwölf Polygone mit dem Wert `NSG` im Attribut `kategorie` maßgeblich. Die im WMS sichtbaren Umrisse sind Teil des Kartenbilds.
 
-1. Öffnen Sie das in der Lehrveranstaltung ausgewählte Geoportal.
-2. Suchen Sie dort nach dem vorgegebenen Thema.
-3. Finden Sie die Metadatenseite und die WMS-Dienstadresse.
-4. Legen Sie die Verbindung in QGIS an.
-5. Laden Sie den vorgesehenen WMS-Layer.
-6. Kombinieren Sie ihn mit einem lokalen Vektorlayer.
-7. Dokumentieren Sie Quelle, Layername, URL, CRS, Lizenz und Zugriffsdatum.
-8. Erklären Sie in zwei Sätzen, warum der WMS für die Darstellung geeignet ist, für eine weitergehende Vektoranalyse aber möglicherweise nicht ausreicht.
-
-Falls der Dienst während der Sitzung nicht erreichbar ist, verwenden Sie das bereitgestellte Ersatzmaterial. Dokumentieren Sie den Ausfall und beantworten Sie die Vergleichsfragen anhand von Screenshot, Capabilities-Auszug und Metadatenblatt. Ein externer Dienstausfall darf nicht als studentischer Fehler bewertet werden.
+Die Dienstadresse, der Layername `Naturschutzgebiete`, der Anbieter, die Nutzungsangaben und die räumliche Referenz lassen sich anhand der Dienstbeschreibung und der Dateien im Paket nachvollziehen. Bei einer eigenen Abfrage ergänzen Sie das Zugriffsdatum in `documentation/processing_notes.md`. Haben Sie die gespeicherten Dateien verwendet, halten Sie dort den Offline-Vergleich fest.
 
 ## Zusammenfassung
 
@@ -291,28 +265,6 @@ Falls der Dienst während der Sitzung nicht erreichbar ist, verwenden Sie das be
 
 ## Weiterführende Informationen
 
-* [QGIS: WMS/WMTS Client](https://docs.qgis.org/latest/en/docs/user_manual/working_with_ogc/ogc_client_support.html#wms-wmts-client)
-* [QGIS-Übung zu Web Map Services](https://docs.qgis.org/latest/en/docs/training_manual/online_resources/wms.html)
-* [QGIS-Übung zu Web Feature Services](https://docs.qgis.org/latest/en/docs/training_manual/online_resources/wfs.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Didaktische Hinweise:
-- Mit einem realen, frei zugänglichen und erfahrungsgemäß stabilen WMS arbeiten.
-- Dienstadresse bereits bereithalten; die eigene Suche im Geoportal als Vertiefung behandeln.
-- WMS bewusst mit einem lokalen Vektorlayer vergleichen.
-- WFS nur konzeptionell abgrenzen; praktische Vertiefung kann später folgen.
-- Nach einem fehlgeschlagenen Verbindungsversuch unmittelbar auf das Offline-Ersatzmaterial wechseln und die Demonstration nach sieben Minuten beenden.
-
-Vor Durchführung ergänzen:
-- Geoportal und Suchbegriff
-- WMS-Verbindungsname und URL
-- auszuwählender Layer
-- lokaler Vergleichslayer
-- erwartete Lizenz- und Quellenangabe
-- alternative Dienstadresse für den Fall eines Ausfalls
-
-Anschluss an unit10-04_assignment.md:
-- Zur Nachbereitung ausschließlich auf die JiTT-Fragen zu Unit 10 in ILIAS verweisen.
--->
+* [QGIS: WMS/WMTS Client](https://docs.qgis.org/3.44/de/docs/user_manual/working_with_ogc/ogc_client_support.html#wms-wmts-client)
+* [QGIS-Übung zu Web Map Services](https://docs.qgis.org/3.44/de/docs/training_manual/online_resources/wms.html)
+* [QGIS-Übung zu Web Feature Services](https://docs.qgis.org/3.44/de/docs/training_manual/online_resources/wfs.html)

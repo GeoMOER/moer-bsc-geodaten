@@ -9,12 +9,14 @@ Für Units 10–14 verwenden wir ein gemeinsames Datenpaket aus Marburg und Umge
 
 **[Übungspaket herunterladen (ZIP)]({{ '/assets/data/marburg/marburg_geodaten.zip' | relative_url }})**
 
-Stand: **08.09.2026**. Paket und Kartenprojekte sind mit **QGIS 3.40.15** geprüft. Verwenden Sie für die Kursanleitungen QGIS 3.40. Das Paket enthält bereits geprüfte Ersatzdaten und benötigt nach dem Download für die Kernübungen keinen weiteren Datenabruf; den WMS betrachten wir zusätzlich live oder anhand des mitgelieferten Ersatzbilds.
+Das Übungspaket hat den Stand **08.09.2026**. Die damalige Prüfung des Pakets und der mitgelieferten Kartenprojekte erfolgte mit **QGIS 3.40.15**. Im aktuellen Kurs verwenden wir **QGIS 3.44.15 „Solothurn“**. Mit dieser Version wurde das Projekt aus Unit 10 am 2. Dezember 2026 unter Linux gespeichert und nach einem Neustart von QGIS erneut geöffnet. Die Gewässerlinien waren über dem Höhenraster sichtbar.
+
+Nach dem Download können Sie die Kernübungen mit den lokalen Daten bearbeiten. Für die WMS-Demonstration enthält das Paket ein gespeichertes Kartenbild als Alternative zum Live-Dienst.
 
 ## So beginnen Sie
 
 1. Entpacken Sie das gesamte ZIP in einen beschreibbaren lokalen Ordner. Arbeiten Sie nicht direkt im ZIP.
-2. Behalten Sie die Ordnerstruktur bei. Speichern Sie neue QGIS-Projekte im Hauptordner `marburg_geodaten/` und eigene Geodaten in `data_output/`.
+2. Öffnen Sie im entpackten Ordner die `README.md`. Sie beschreibt die Ordnerstruktur und die Inhalte. Behalten Sie diese Struktur bei. Speichern Sie neue QGIS-Projekte im Hauptordner `marburg_geodaten/` und eigene Geodaten in `data_output/`.
 3. Verwenden Sie als Projekt- und Ausgabe-CRS **ETRS89 / UTM Zone 32N (`EPSG:25832`)**.
 4. Öffnen Sie `documentation/processing_notes.md` als begleitendes Arbeitsprotokoll. Quellen und Bearbeitung stehen in `documentation/quellen.md`.
 
@@ -26,7 +28,7 @@ Die [QGIS-Kurzchecklisten für Units 10–14]({{ '/material/qgis-kernpfade.html'
 
 | Unit | Material | Gemeinsamer Arbeitsschritt |
 |---|---|---|
-| [10]({{ '/unit10/unit10-00_overview.html' | relative_url }}) | `marburg_basis.gpkg`, Layer `gewaesser`, und `dgm_marburg_10m.tif` in `data_raw/` | Layer laden, Attribute und CRS prüfen, Projekt speichern |
+| [10]({{ '/unit10/unit10-00_overview.html' | relative_url }}) | `marburg_basis.gpkg`, Layer `gewaesser`, und `dgm_marburg_10m.tif` in `data_raw/` | Gewässer über dem Höhenraster anzeigen, Attribute und CRS prüfen, Projekt speichern und beide Layer nach dem Neustart kontrollieren |
 | [11]({{ '/unit11/unit11-00_overview.html' | relative_url }}) | `data_raw/gbif_feuersalamander_marburg.csv` und gleichnamige CSVT-Datei | Nachweise importieren, Unsicherheit beurteilen und `gbif_checked` speichern |
 | [12]({{ '/unit12/unit12-00_overview.html' | relative_url }}) | `gbif_checked` und die Basislayer `schutzgebiete` und `gewaesser` | FFH-Gebiete auswählen; Punkte und Gewässer räumlich zuordnen |
 | [13]({{ '/unit13/unit13-00_overview.html' | relative_url }}) | `gbif_checked` und das DGM | Höhenwerte nach `hoehe_m` übertragen und fehlende Werte erklären |
