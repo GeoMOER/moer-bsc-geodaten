@@ -1,227 +1,179 @@
 # Unit 09 – Erläuterungen und Quellen zu den Folien
 
-## 01 · Geodaten, Koordinaten und Projektionen
+## 01 · Arbeiten mit Geodaten – Koordinaten und Projektionen
 
-Koordinaten erhalten ihre Bedeutung durch dokumentierte Achsen, Einheiten und ein Bezugssystem.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-GeoMOER · Universität Marburg, FB19 · Präsentationsvorlagen.
-
-## 02 · JiTT · Rückblick auf Unit 08
-
-Die Besprechung knüpft an die tatsächlichen Rückmeldungen zu Unit 08 an.
-
-## 03 · Geodaten, Koordinaten und Projektionen
-
-Unit 07 dokumentiert Daten und kennzeichnet Lücken. Unit 08 unterscheidet Eingabe, Verarbeitungsschritte und Ausgabe. Hier wenden wir denselben prüfenden Blick auf Ortsangaben an.
+Von der Stationsangabe zur Karte. Grundlage sind die fünf Seiten der Unit 09.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html
-Bild: assets/images/unit09/hero-unit09.jpg, KI-generierte Kursillustration.
 
-## 04 · Was verrät ein Zahlenpaar?
+## 02 · JiTT zu Unit 08
 
-Dieselben Zahlen können je nach Reihenfolge, Einheit und Bezugssystem unterschiedliche Positionen beschreiben.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html
-
-## 05 · Was wissen wir über die Station Wiesenweg?
-
-Die Station ist fiktiv. Die Methodenbeschreibung in Unit 07 belegt die Achsen, Winkel und Richtungen. Zur Verwendung in Software fehlt das Quell-CRS. Ein Vorschlag der Software wäre kein Beleg.
+Die Tabelle greift die drei Nachteinträge des zweiten Temperaturpakets aus der Vorwoche auf. Der Zahlenvergleich liefert −999, das Minimum der gültigen Messungen 22 °C. Die Folie kann durch die tatsächlichen Rückmeldungen zum JiTT ersetzt werden.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/../unit07/unit07-02_Metadaten.html
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html
+https://geomoer.github.io/moer-bsc-geodaten/unit09/../unit08/unit08-03_AutomatischeZaehlung.html
 
-## 06 · Wie bilden wir die Wirklichkeit ab?
+## 03 · Was können Sie am Ende dieser Sitzung?
 
-Eine Messstation kann ein Punkt sein, ein Straßenverlauf eine Linie und ein Stadtgebiet eine Fläche. Maßstab und Fragestellung bestimmen, welches Modell geeignet ist.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html
-
-## 07 · Welche Angaben verorten die Daten?
-
-Ein Ort kann durch Koordinaten, einen Gebietsnamen oder eine Beschreibung angegeben sein. Wie genau er bekannt sein muss, hängt von der Frage ab.
+Die fünf Aussagen entsprechen den verbindlichen Kernzielen der HTML-Übersicht. Die beiden Arbeitsphasen verbinden sie zu einer Prüfung von Ortsdaten und einer begründeten Entscheidung für die Karte.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html#verbindliche-kernziele
 
-## 08 · Was lässt sich auf einer Karte zeigen?
+## 04 · So kommen wir von der Station zur Karte
 
-Gemeindenamen erfordern passende Gebietsgeometrien. Ein Fotostandort bezeichnet den Aufnahmeort. „In der Nähe von Marburg“ rechtfertigt weder einen exakten Punkt noch einen bestimmten Radius.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html
-
-## 09 · Breite und Länge beschreiben Winkel
-
-Breitenkreise verlaufen parallel zum Äquator. Meridiane verbinden die Pole. Nord und Ost sind bei der üblichen Vorzeichenkonvention positiv, Süd und West negativ.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html
-
-## 10 · Welche Zahl steht für die Breite?
-
-Eine Beschriftung oder dokumentierte Konvention klärt die Reihenfolge. Die Position eines Werts in einem Zahlenpaar allein genügt dafür nicht.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html
-https://proj.org/en/stable/faq.html
-
-## 11 · Welche Beschriftung löst die Frage?
-
-Die Kurskonvention für geographische Tabellen lautet x = Länge und y = Breite. Andere Schnittstellen können eine andere Reihenfolge verlangen. Punkte mit vertauschten Achsen können beide in den globalen Wertebereichen liegen.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html
-Bild: assets/images/unit09/achsenreihenfolge.svg
-
-## 12 · Welche Koordinatenpaare müssen wir prüfen?
-
-Die fünf Beispielpaare verwenden Dezimalgrad und die Reihenfolge Länge, Breite. Die erwartete Region ist Deutschland.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html
-
-## 13 · Plausibel ist noch nicht geprüft
-
-Paar 2 könnte vertauscht sein. Paar 5 ist weltweit möglich, liegt aber außerhalb Deutschlands. Erst ein Abgleich mit der Quelle rechtfertigt eine Korrektur oder den Ausschluss eines Datensatzes.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html
-
-## 14 · Grad oder Meter?
-
-Die zwei Datensätze enthalten je einen Punkt nahe Marburg. Ein Zahlenbereich liefert eine Vermutung über die Einheit. Das genaue Bezugssystem ist aus den Zahlen allein nicht abzulesen.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-
-## 15 · Wie lässt sich die Vermutung prüfen?
-
-A könnte in Grad, B in Metern vorliegen. Für beide Datensätze müssen Quelle, Einheit, Achsen und Bezugssystem belegt sein. Beim dokumentierten Vergleichspunkt ergibt die Transformation von 8,77° E, 50,81° N nach EPSG:25832 rund 483 795 m E, 5 628 722 m N (auf ganze Meter gerundet).
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-https://proj.org/en/stable/usage/quickstart.html
-
-## 16 · Von der gekrümmten Erde auf die Ebene
-
-Eine Kartenprojektion bildet die gekrümmte Oberfläche mathematisch auf eine Ebene ab. Fläche, Winkel, Richtung und Entfernung können auf einer Weltkarte nicht zugleich überall unverzerrt bleiben.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-
-## 17 · Was verändert sich auf der Karte?
-
-Die Konstruktion verwendet geodätische Referenzflächen mit gleichem Radius auf WGS 84. Ihre Umrisse sind in World Mercator und Equal Earth dargestellt.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-Bildgrundlage: assets/images/unit09/projektionsvergleich.svg
-
-## 18 · Welche Karte wählen Sie für Länderflächen?
-
-Die dargestellten Regionen sind geodätische Referenzflächen. Der Vergleich ihrer relativen Größen hilft bei der Wahl einer Karte für Länderflächen.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-
-## 19 · Equal Earth erhält Flächenverhältnisse
-
-World Mercator ist winkeltreu und vergrößert polnahe Gebiete stärker als äquatornahe. Equal Earth erhält Flächenverhältnisse und verändert die Formen. Die Projektion verändert die Darstellung, nicht die Fläche auf der Erde.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-https://proj.org/en/stable/operations/projections/merc.html
-
-## 20 · Drei CRS, die uns im Kurs begegnen
-
-EPSG-Codes identifizieren Bezugssysteme. 4326 ist geographisch, 25832 und 3857 sind projiziert. Bei 3857 ist die Einheit Meter, die Verzerrung bleibt für die Messung relevant.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-https://proj.org/en/stable/usage/quickstart.html
-https://proj.org/en/stable/operations/projections/webmerc.html
-
-## 21 · UTM: Die Zone muss zum Gebiet passen
-
-Bei Marburg reicht Zone 32 von 6° bis 12° Ost. 32N bezeichnet hier die Zone auf der Nordhalbkugel. UTM benötigt zusätzlich ein Referenzsystem; im Kurs verwenden wir ETRS89 / UTM 32N.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-
-## 22 · Welches CRS passt zum Zweck?
-
-Einheit, Gebiet und Verwendungszweck helfen bei der Auswahl eines Ziel-CRS. Das ursprüngliche Bezugssystem eines Datensatzes muss aus seiner Quelle bekannt sein.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-
-## 23 · Gebiet, Einheit und Zweck zusammen prüfen
-
-WGS 84 eignet sich im Beispiel für weltweite Winkelkoordinaten. ETRS89 / UTM 32N passt für die regionale Analyse um Marburg. EPSG:3857 passt zu den hier gemeinten Webkartenkacheln.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-
-## 24 · Zuweisen und Transformieren unterscheiden
-
-Zuweisen kennzeichnet vorhandene Zahlen mit ihrem bekannten Bezugssystem. Eine Transformation rechnet die Werte zwischen zwei bekannten Systemen um und beschreibt weiterhin denselben Ort.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-Bild: assets/images/unit09/zuweisen-transformieren.svg
-
-## 25 · Was wäre hier der richtige nächste Schritt?
-
-Die Datenquelle belegt in diesem Fall das Quell-CRS und die Achsenreihenfolge. Für regionale Entfernungsmessungen ist ein dafür geeignetes Ziel-CRS nötig.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-
-## 26 · Erst richtig zuweisen, dann umrechnen
-
-Ein bekanntes Quell-CRS zuweisen verändert keine Koordinaten. Direkt UTM zuzuweisen würde Gradwerte fälschlich als Meter interpretieren. Die eigentliche Umrechnung erfolgt bei der Transformation.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
-
-## 27 · Exit-Ticket: Was ändert sich beim Transformieren?
-
-Eine Transformation rechnet Koordinaten aus einem bekannten Bezugssystem in ein anderes um.
+Wiesenweg eröffnet die Sitzung und kehrt in der zweiten Arbeitsphase wieder. Die Klasse prüft zuerst Ortsdaten und erstellt anschließend eine Anleitung für einen konkreten Kartenauftrag.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html
 
-## 28 · Was bleibt am selben Ort?
+## 05 · Wo wurde der Niederschlag gemessen?
 
-Beim Transformieren ändern sich die Koordinatenwerte und in diesem Beispiel die Einheit. Der Punkt bezeichnet weiterhin denselben Ort. Die JiTT-Fragen zu Unit 09 und die Bearbeitungsfrist stehen in ILIAS.
+Die Stellen aus der Methodenbeschreibung sind als Metadaten-Tabelle neu gesetzt. Die Quelle nennt die Koordinaten, die Höhe, 2 952 Stundenwerte für Mai bis August 2026 und den Logger-Ausfallcode. Einzelne Niederschlagshöhen sind dort nicht angegeben.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/../unit07/unit07-02_Metadaten.html#die-methodenbeschreibung
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html
+
+## 06 · Was soll ein Punkt auf der Karte zeigen?
+
+Ein Punkt kann einen Messort markieren. An derselben fiktiven Stadt zeigt die Kursabbildung, wie der Raumbezug je nach Frage als Punkt, Fläche oder Rasterzellen dargestellt wird.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html#geodaten-beschreiben-nicht-die-realität-selbst
+
+## 07 · Welchen Ort können wir tatsächlich zeigen?
+
+Der Aufnahmeort kann vom Ort des fotografierten Gegenstands abweichen. Eine ungefähre Fundortangabe erlaubt keinen exakten Fundpunkt.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html#kurze-übung
+
+## 08 · Wie liest man 50,81° N und 8,77° O?
+
+Die Breite zählt vom Äquator, die Länge vom Nullmeridian. Der Marburger Beispielpunkt liegt auf der Nordhalbkugel und östlich von Greenwich.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html#das-gradnetz-der-erde
+
+## 09 · Warum kann die Reihenfolge den Ort verändern?
+
+Auf der Abbildung sind Länge und Breite ausdrücklich als x und y festgelegt. Beide vertauschten Zahlen bleiben gültige Winkel, bezeichnen aber verschiedene Punkte.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html#welche-koordinate-steht-zuerst
+
+## 10 · Welche Ortsangaben können wir übernehmen?
+
+Der Arbeitsauftrag verbindet die fünf Fälle der HTML-Fachseite zu einem gemeinsamen Prüfprotokoll. Ein zweistufiges Urteil über Wertebereich und erwartetes Gebiet verhindert, dass formal mögliche Zahlen automatisch akzeptiert werden.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html#2-daten-prüfen
+
+## 11 · Welcher Wert passt nicht zur erwarteten Lage?
+
+0/0 ist ein echter Ort. Ob ein Platzhalter oder ein Erfassungsfehler vorliegt, folgt nicht aus dem Zahlenpaar. Analog zu Unit 05 sollen Verdachtsfälle zuerst dokumentiert werden.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html#2-daten-prüfen
+
+## 12 · Ein Ort kann zwei verschiedene Zahlenpaare haben
+
+Der Marburger Referenzpunkt ist ein eigenständiges, auf der Fachseite dokumentiertes Beispiel. Seine Meterkoordinaten sind auf ganze Meter gerundet. Das Quell-CRS der Station Wiesenweg lässt sich daraus nicht ableiten.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#dieselbe-position-andere-zahlen
+
+## 13 · Wie wird aus der Erdoberfläche ein ebenes Gitter?
+
+Eine Projektion bildet das gekrümmte Erdmodell auf eine Ebene ab. Beim Stauchen oder Dehnen einer Orangenschale wird anschaulich, warum nicht alle geometrischen Eigenschaften überall zugleich erhalten bleiben.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#die-erde-ist-nicht-flach
+
+## 14 · Welche Weltkarte bewahrt die Größenverhältnisse?
+
+World Mercator vergrößert hohe Breiten stärker. Equal Earth erhält Flächenverhältnisse und verändert die Form. Der Vergleich der Referenzflächen ist innerhalb derselben Karte zu lesen.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#3-projektionen-vergleichen
+
+## 15 · Wie messen wir Entfernungen um Marburg?
+
+Die Frage wechselt vom weltweiten Größenvergleich zur regionalen Strecke. Ein Grad Länge umfasst je nach Breite eine andere Strecke. Eine regional geeignete Projektion erlaubt eine ebene Messung in Metern bei kleiner lokaler Verzerrung.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#welches-crs-ist-geeignet
+
+## 16 · Ein EPSG-Code benennt das Bezugssystem eindeutig
+
+Der Code identifiziert die Definition des CRS. Der Zweck entscheidet über die Eignung. Web Mercator verwendet ebenfalls Meter, verzerrt für regionale Messaufgaben aber stärker als das hier geeignete UTM-System.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#epsg-codes
+
+## 17 · Weshalb liegt Marburg in UTM-Zone 32N?
+
+UTM steht für Universal Transverse Mercator. Für Marburg gelten die regulären Längengradgrenzen dieser Zone. Das N steht hier für die Nordhalbkugel. ETRS89 benennt den geodätischen Bezug.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#utm
+
+## 18 · Zuweisen und Transformieren am selben Punkt
+
+Für diesen Vergleichspunkt belegt die Datenquelle WGS 84 und die Reihenfolge Länge, Breite. Die Datei enthält anfangs nur die Zahlen. Meterwerte sind auf ganze Meter gerundet.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#crs-zuweisen-oder-daten-transformieren
+
+## 19 · Welche Stationsabstände lassen sich bestimmen?
+
+Cappel und Marbach mit WGS 84 stammen aus der Stationstabelle und der Abbildung zur relativen Lage in Unit 09. Wiesenwegs Lage stammt aus Unit 07. Die falsche Kennung beim Testexport überträgt den Fehlerfall der CRS-Seite auf Cappel.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html#absolute-und-relative-lage
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#crs-zuweisen-oder-daten-transformieren
+
+## 20 · Von Cappel nach Marbach sind es rund 5 km
+
+Kontrollrechnung aus den gerundeten Gradangaben der HTML-Tabelle, mit PROJ von EPSG:4326 nach EPSG:25832 in der Eingabereihenfolge Länge, Breite. Cappel (483 784,8 / 5 625 385,7 m), Marbach (480 981,0 / 5 629 843,3 m). Die ebene Strecke beträgt rund 5,27 km. Die Anzeige bleibt der groben Eingabegenauigkeit angemessen.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html#absolute-und-relative-lage
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#crs-zuweisen-oder-daten-transformieren
+
+## 21 · Was antworten wir zu Wiesenweg?
+
+Die zwei möglichen Strecken von Wiesenweg nach Cappel oder Marbach bleiben ohne dokumentiertes Quell-CRS offen. Die fehlende Information kann der Stationsbetreiber liefern.
+
+Quellen / Anschluss an die HTML-Lernumgebung:
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html
+
+## 22 · Nachbereitung und Ausblick auf QGIS
+
+Die einzige Übungsaufgabe sind die JiTT-Fragen zu Unit 09. In Unit 10 beginnt die praktische Arbeit mit einem QGIS-Projekt für Marburg. Der Anhang dient zum Nachschlagen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-04_assignment.html
+https://geomoer.github.io/moer-bsc-geodaten/unit09/../unit10/unit10-00_overview.html
 
-## 29 · Dezimalgrad selbst berechnen
+## 23 · Wie schreibt man 50° 48′ 36″ N in Dezimalgrad?
 
-Bogenminuten werden durch 60 geteilt, Bogensekunden durch 3 600. Für Süd und West erhält der gesamte Betrag ein negatives Vorzeichen.
+In Unit 03 wurden Koordinaten als Text zerlegt. Hier geht es um die Bedeutung der Teile. Für Süd und West erhält der gesamte Betrag ein negatives Vorzeichen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html#dezimalgrad-und-grad-minuten-sekunden
 
-## 30 · Materialien und fachliche Quellen
+## 24 · Wo finde ich die Beispiele wieder?
 
-Die Kursabbildungen zeigen berechnete Referenzflächen. Layout und Master stammen aus der universitären Präsentationsvorlage. Externe PROJ-Dokumentation wurde am 07.09.2026 geprüft.
+Die fünf HTML-Seiten enthalten den vollständigen Lernweg, die Abbildungen und den Hinweis zur Nachbereitung. Die fachlichen Grafiken stammen aus dem Kursmaterial. Gestaltung und Bild auf Titel und Abschluss stammen aus den Marburger Vorlagen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html
-https://proj.org/en/stable/faq.html
-
-## 31 · Vielen Dank für Ihre Aufmerksamkeit
-
-Geodaten · Unit 09 · Fachbereich 19, Philipps-Universität Marburg.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-GeoMOER · Universität Marburg, FB19 · Präsentationsvorlagen.
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-01_geodaten.html
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html
+https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-04_assignment.html
 

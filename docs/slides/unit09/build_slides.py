@@ -5,6 +5,7 @@ Run with /usr/bin/python3, which provides the distro's python3-uno package.
 Text, tables and diagrams remain editable PowerPoint shapes.
 """
 from pathlib import Path
+from shutil import copyfile
 import math
 import subprocess
 import tempfile
@@ -28,7 +29,6 @@ TEMPLATE = ROOT/'slides/Vorlagen/präs_ms02_powerpoint_de.pptx'
 FB19 = ROOT/'slides/Vorlagen/fb19-praesentationsvorlage_16-9-format.pot'
 FB19_IMAGE = OUT/'assets/fb19-marburg-europa.png'
 COURSE = 'https://geomoer.github.io/moer-bsc-geodaten/unit09/'
-PROJ = 'https://proj.org/en/stable/'
 RECORDS = []
 
 
@@ -174,10 +174,10 @@ def table(page, headers, rows, widths, y=235, row_h=86, size=24, colors=None):
     for r, values in enumerate([headers] + rows):
         x = x0
         for j, (value, width) in enumerate(zip(values, widths)):
-            fill = INK if r == 0 else (WHITE if r % 2 else PALE)
+            fill = TEAL if r == 0 else (WHITE if r % 2 else PALE)
             box(page, x, y + r * row_h, width - 3, row_h - 3, fill)
             color = WHITE if r == 0 else (colors.get(r - 1, INK) if colors else INK)
-            text(page, x + 18, y + r * row_h + 17, width - 36, row_h - 20,
+            text(page, x + 18, y + r * row_h + 12, width - 36, row_h - 13,
                  value, size, color, r == 0)
             x += width
 
@@ -192,7 +192,7 @@ def globe(page, cx, cy, radius):
     for lon in [-60, -30, 0, 30, 60]:
         pts = [(cx + radius*math.cos(math.radians(a))*math.sin(math.radians(lon)),
                 cy-radius*math.sin(math.radians(a))) for a in range(-90,91,3)]
-        poly(page, pts, ORANGE if lon == 0 else GRID, width=60 if lon == 0 else 25)
+        poly(page, pts, TEAL if lon == 0 else GRID, width=60 if lon == 0 else 25)
 
 
 def comparison_maps(workdir):
@@ -219,319 +219,267 @@ def show_comparison(page, maps):
     text(page, 815, 212, 680, 50, 'B · Equal Earth', 25, TEAL, True, 'CENTER')
     picture(page, maps, 155, 267, 1290, 329)
     text(page, 100, 602, 1400, 44,
-         'Oben: 70° N   ·   Unten: Äquator   ·   Beide Referenzflächen: Radius 1 000 km auf der Erde',
+         'Rot bei 70° N, orange am Äquator. Beide Gebiete haben auf der Erde 1 000 km Radius.',
          20, MUTED, align='CENTER')
 
 
 def build(workdir):
-    p=slide('Geodaten, Koordinaten und Projektionen', 'Unit 09',
-        'Koordinaten erhalten ihre Bedeutung durch dokumentierte Achsen, Einheiten und ein Bezugssystem.',
-        'GeoMOER · Universität Marburg, FB19 · Präsentationsvorlagen.', kind='title')
-    picture(p,FB19_IMAGE,44,350,539,539*135/394)
-    text(p,625,285,850,300,'Geodaten,\nKoordinaten und\nProjektionen',44,WHITE)
-    text(p,625,614,840,70,'Unit 09',28,WHITE)
-    text(p,625,744,840,100,'Fachbereich 19 · Geographie\nPhilipps-Universität Marburg',19,WHITE)
+    overview = COURSE + 'unit09-00_overview.html'
+    geodata = COURSE + 'unit09-01_geodaten.html'
+    coords = COURSE + 'unit09-02_koordinaten.html'
+    systems = COURSE + 'unit09-03_projektionen.html'
+    assignment = COURSE + 'unit09-04_assignment.html'
+    illustrations = ROOT / 'assets/images/unit09'
 
-    p=slide('JiTT · Rückblick auf Unit 08', 'Rückblick',
-        'Die Besprechung knüpft an die tatsächlichen Rückmeldungen zu Unit 08 an.')
-    placeholder=box(p,100,237,1400,545,PALE,GRID)
-    placeholder.Name='JiTT – vollständigen Block ersetzen'
-    text(p,180,430,1240,130,'[Hier den vollständigen\nJiTT-Block einfügen]',38,TEAL,False,'CENTER')
+    p = slide('Arbeiten mit Geodaten – Koordinaten und Projektionen', 'Unit 09',
+              'Von der Stationsangabe zur Karte. Grundlage sind die fünf Seiten der Unit 09.', overview, kind='title')
+    picture(p, FB19_IMAGE, 44, 350, 539, 539*135/394)
+    text(p, 625, 285, 850, 300, 'Arbeiten mit Geodaten\n- Koordinaten und Projektionen', 44, WHITE)
+    text(p, 625, 614, 840, 70, 'Unit 09', 28, WHITE)
+    text(p, 625, 744, 840, 100, 'Fachbereich 19 · Geographie\nPhilipps-Universität Marburg', 19, WHITE)
 
-    p=slide('Geodaten, Koordinaten und Projektionen', 'Unit 09 · Orientierung',
-        'Unit 07 dokumentiert Daten und kennzeichnet Lücken. Unit 08 unterscheidet Eingabe, Verarbeitungsschritte und Ausgabe. Hier wenden wir denselben prüfenden Blick auf Ortsangaben an.',
-        COURSE+'unit09-00_overview.html\nBild: assets/images/unit09/hero-unit09.jpg, KI-generierte Kursillustration.')
-    graphic=DOC.createInstance('com.sun.star.drawing.GraphicObjectShape')
-    p.add(graphic)
-    graphic.Position=Point(round(85*SCALE),round(215*SCALE))
-    graphic.Size=Size(round(1430*SCALE),round(238.333*SCALE))
-    graphic.GraphicURL=(ROOT/'assets/images/unit09/hero-unit09.jpg').as_uri()
-    text(p,85,466,1430,25,'Vorhandene KI-generierte Kursillustration',10,MUTED)
-    for x,num,title in [(85,'01','Raumbezug erkennen'),(575,'02','Koordinaten prüfen'),(1065,'03','Bezugssystem auswählen')]:
-        text(p,x,530,430,65,num,33,TEAL,True)
-        text(p,x,607,435,95,title,26,bold=True)
-    band(p,'Unit 08: −999 stand für einen Fehlwert. Was bedeuten die Zahlen bei Ortsangaben?',size=21)
+    p = slide('JiTT zu Unit 08', 'Rückblick und offene Fragen',
+              'Die Tabelle greift die drei Nachteinträge des zweiten Temperaturpakets aus der Vorwoche auf. Der Zahlenvergleich liefert −999, das Minimum der gültigen Messungen 22 °C. Die Folie kann durch die tatsächlichen Rückmeldungen zum JiTT ersetzt werden.',
+              COURSE + '../unit08/unit08-03_AutomatischeZaehlung.html')
+    text(p, 100, 220, 1390, 100, 'Beim Zählen der Tropennächte kam es darauf an, wie der Sensor einen Ausfall meldet. Das waren die drei Einträge für eine Nacht:', 24)
+    table(p, ['Nachtwert 1', 'Nachtwert 2', 'Nachtwert 3'], [['22 °C', '−999', '24 °C']],
+          [475, 475, 480], y=357, row_h=80, size=26)
+    text(p, 100, 560, 1390, 120, '−999 steht für einen Ausfall. Der niedrigste gemessene Wert war deshalb 22 °C. Die Temperatur während des Ausfalls bleibt unbekannt.', 24)
+    band(p, 'Welche Fragen aus dem JiTT zu Unit 08 sind noch offen?', size=23)
 
-    p=slide('Was verrät ein Zahlenpaar?', 'Einstieg · Ohne Beschriftung',
-        'Dieselben Zahlen können je nach Reihenfolge, Einheit und Bezugssystem unterschiedliche Positionen beschreiben.',
-        COURSE+'unit09-02_koordinaten.html')
-    text(p,140,290,1320,170,'50,81 / 8,77',78,TEAL,True,'CENTER')
-    text(p,160,509,1280,98,'Könnten Sie damit einen Punkt in eine Karte eintragen?',31,bold=True,align='CENTER')
-    band(p,'30 Sekunden allein: Nennen Sie eine Angabe, die Ihnen dafür fehlt.',size=23)
-
-    p=slide('Was wissen wir über die Station Wiesenweg?', 'Auflösung · Dokumentation aus Unit 07',
-        'Die Station ist fiktiv. Die Methodenbeschreibung in Unit 07 belegt die Achsen, Winkel und Richtungen. Zur Verwendung in Software fehlt das Quell-CRS. Ein Vorschlag der Software wäre kein Beleg.',
-        COURSE+'../unit07/unit07-02_Metadaten.html\n'+COURSE+'unit09-01_geodaten.html')
-    text(p,100,217,1400,65,'Fiktives Beispiel aus Unit 07 · Methodenbeschreibung',24,TEAL,True)
-    text(p,100,288,1400,90,'Station „Wiesenweg“ · 50,81° N, 8,77° O',37,bold=True)
-    text(p,103,389,1395,89,'Die Ortsangabe verbindet die Niederschlagsmessung mit dem Messort. Das ist ihr Raumbezug.',24)
-    text(p,103,497,1395,81,'Bekannt sind 50,81° nördliche Breite und 8,77° östliche Länge.',24)
-    text(p,103,586,1395,112,'Offen bleibt das Koordinatenreferenzsystem (CRS). Es legt fest, wie die Zahlen auf die Erde bezogen sind.',24)
-    band(p,'Wie in der README aus Unit 07: Lücke festhalten und die Quelle prüfen.',size=22)
-
-    p=slide('Wie bilden wir die Wirklichkeit ab?', '01 · Raumbezug',
-        'Eine Messstation kann ein Punkt sein, ein Straßenverlauf eine Linie und ein Stadtgebiet eine Fläche. Maßstab und Fragestellung bestimmen, welches Modell geeignet ist.',
-        COURSE+'unit09-01_geodaten.html')
-    for x,label,caption in [(85,'Punkt','Messstation'),(575,'Linie','Straßenverlauf'),(1065,'Fläche','Stadtgebiet')]:
-        box(p,x,235,450,395,WHITE)
-        text(p,x+25,260,400,55,label,28,TEAL,True)
-        text(p,x+25,545,400,70,caption,25)
-    box(p,280,395,48,48,ORANGE,ellipse=True)
-    poly(p,[(625,467),(693,390),(775,432),(850,356),(970,400)],TEAL,width=150)
-    poly(p,[(1140,373),(1300,338),(1430,433),(1330,500),(1154,478)],TEAL,PALE,60,True)
-    band(p,'Die Fragestellung und der Maßstab bestimmen das Modell.')
-
-    p=slide('Welche Angaben verorten die Daten?', 'Partnerarbeit · Raumbezug',
-        'Ein Ort kann durch Koordinaten, einen Gebietsnamen oder eine Beschreibung angegeben sein. Wie genau er bekannt sein muss, hängt von der Frage ab.',
-        COURSE+'unit09-01_geodaten.html')
-    cases = [
-        ('A', 'Eine Tabelle enthält Namen und Einwohnerzahlen aller hessischen Gemeinden.'),
-        ('B', 'Eine Temperaturmessung enthält Messwert und Datum, aber keinen Messort.'),
-        ('C', 'Ein Smartphone-Foto enthält GPS-Koordinaten des Aufnahmeorts.'),
-        ('D', 'Ein Bericht nennt als Fundort einer Pflanze nur „in der Nähe von Marburg“.'),
+    p = slide('Was können Sie am Ende dieser Sitzung?', 'Lernziele · Unit 09',
+              'Die fünf Aussagen entsprechen den verbindlichen Kernzielen der HTML-Übersicht. Die beiden Arbeitsphasen verbinden sie zu einer Prüfung von Ortsdaten und einer begründeten Entscheidung für die Karte.', overview + '#verbindliche-kernziele')
+    goals = [
+        'Sie erkennen, wie ein Messwert seinen Raumbezug erhält.',
+        'Sie prüfen Koordinaten anhand von Reihenfolge, Einheit, Wertebereich und erwarteter Lage.',
+        'Sie erklären, warum eine Karte das Koordinatenreferenzsystem (CRS) der Daten braucht.',
+        'Sie unterscheiden Grad- und Meterkoordinaten und erkennen Verzerrungen auf Karten.',
+        'Sie entscheiden, wann man ein CRS zuweist und wann man Koordinaten umrechnet.',
     ]
-    for i, (letter, case) in enumerate(cases):
-        x, y = 85 + (i % 2) * 725, 214 + (i // 2) * 156
-        box(p,x,y,702,145,PALE)
-        text(p,x+20,y+18,51,65,letter,27,TEAL,True)
-        text(p,x+77,y+19,605,122,case,22)
-    text(p,90,550,1420,64,'Zu zweit · 3 Minuten',24,TEAL,True)
-    text(p,90,617,1420,168,'Notieren Sie für A–D jeweils Ja oder Nein: Gibt es einen Raumbezug? Nennen Sie die Ortsangabe oder was fehlt. Wählen Sie einen Ja-Fall: Was brauchen Sie für eine Karte? Schreiben Sie dazu einen Satz.',23)
+    for i, goal in enumerate(goals):
+        y = 221 + i*119
+        text(p, 95, y, 85, 68, str(i+1), 27, TEAL, True)
+        text(p, 184, y, 1315, 107, goal, 25)
 
-    p=slide('Was lässt sich auf einer Karte zeigen?', 'Auflösung · Raumbezug',
-        'Gemeindenamen erfordern passende Gebietsgeometrien. Ein Fotostandort bezeichnet den Aufnahmeort. „In der Nähe von Marburg“ rechtfertigt weder einen exakten Punkt noch einen bestimmten Radius.',
-        COURSE+'unit09-01_geodaten.html')
-    table(p,['Fall','Raumbezug','Was braucht es für eine Karte?'],[
-        ['A · Gemeinde','Ja, über den Gemeindenamen.','Eindeutige Zuordnung zur Gemeindefläche.'],
-        ['B · Messung','Nein. Datum und Wert nennen keinen Ort.','Messort ergänzen.'],
-        ['C · Foto','Ja. GPS verortet den Aufnahmeort.','Koordinaten mit bekanntem CRS auslesen.'],
-        ['D · Fundort','Ja. Die Ortsangabe ist ungenau.','Für den Fundpunkt fehlt eine genauere Angabe.']],
-        [270,550,610],y=214,row_h=88,size=20)
-    text(p,98,660,1400,99,'Auch Daten ohne Koordinaten können Geodaten sein.\nOb der Raumbezug ausreicht, hängt von der Frage ab.',21,TEAL,True)
-    band(p,'Genügt D, um die einzelne Pflanze wiederzufinden? Begründen Sie.',y=761,size=22)
+    p = slide('So kommen wir von der Station zur Karte', 'Ablauf · Unit 09',
+              'Wiesenweg eröffnet die Sitzung und kehrt in der zweiten Arbeitsphase wieder. Die Klasse prüft zuerst Ortsdaten und erstellt anschließend eine Anleitung für einen konkreten Kartenauftrag.', overview)
+    steps(p, [('Am Beispiel Wiesenweg den Raumbezug klären',
+               'Wir lesen die Stationsangaben aus Unit 07 und übertragen Breite und Länge ins Gradnetz.'),
+              ('Gemeinsam die Datenqualität einer Ortsliste prüfen',
+               'Sie erstellen zu zweit ein Prüfprotokoll für fünf Einträge (12 Minuten). Danach vergleichen wir die Befunde.'),
+              ('Eine Entfernungsmessung bei Marburg vorbereiten',
+               'Nach dem Kartenvergleich schreiben Sie zu zweit eine Anleitung für drei Stationen (15 Minuten). Wir prüfen sie am Ergebnis.')], y=224, gap=193)
 
-    p=slide('Breite und Länge beschreiben Winkel', '02 · Koordinaten',
-        'Breitenkreise verlaufen parallel zum Äquator. Meridiane verbinden die Pole. Nord und Ost sind bei der üblichen Vorzeichenkonvention positiv, Süd und West negativ.',
-        COURSE+'unit09-02_koordinaten.html')
-    picture(p,ROOT/'assets/images/unit09/gradnetz.svg',85,225,930,484)
-    card(p,1055,235,460,205,'Breite · latitude','−90° bis +90°\nSüd bis Nord',size=23)
-    card(p,1055,475,460,205,'Länge · longitude','−180° bis +180°\nWest bis Ost',ORANGE,size=23)
-    band(p,'Nord und Ost: positiv   /   Süd und West: negativ')
+    p = slide('Wo wurde der Niederschlag gemessen?', 'Einstieg · Station Wiesenweg aus Unit 07',
+              'Die Stellen aus der Methodenbeschreibung sind als Metadaten-Tabelle neu gesetzt. Die Quelle nennt die Koordinaten, die Höhe, 2 952 Stundenwerte für Mai bis August 2026 und den Logger-Ausfallcode. Einzelne Niederschlagshöhen sind dort nicht angegeben.',
+              COURSE + '../unit07/unit07-02_Metadaten.html#die-methodenbeschreibung' + '\n' + overview)
+    text(p, 95, 217, 1410, 78, 'Aus der Methodenbeschreibung zum fiktiven Niederschlagsprojekt in Unit 07', 22, TEAL, True)
+    table(p, ['Station', 'Breite', 'Länge', 'Höhe'], [
+        ['Wiesenweg', '50,81° N', '8,77° O', '215 m ü. NN']],
+        [385, 335, 330, 380], y=312, row_h=77, size=25)
+    text(p, 100, 508, 1400, 112, 'Die Messreihe umfasst 2 952 Stundenwerte vom 1. Mai bis 31. August 2026. Zu jedem dieser Werte gehört derselbe Messort.', 24)
+    text(p, 100, 654, 1400, 145, 'Damit sind die Niederschlagsdaten Geodaten. Die Ortsangabe nennt zwei Winkel. Ob sie für einen verlässlichen Punkt auf der Karte reicht, klären wir an diesem Beispiel.', 25, TEAL, True)
 
-    p=slide('Welche Zahl steht für die Breite?', 'Übung · Beschriftungen lesen',
-        'Eine Beschriftung oder dokumentierte Konvention klärt die Reihenfolge. Die Position eines Werts in einem Zahlenpaar allein genügt dafür nicht.',
-        COURSE+'unit09-02_koordinaten.html\n'+PROJ+'faq.html')
-    table(p,['Fall','Eintrag in den Daten'],[
-        ['1','50.81, 8.77'],['2','8.77, 50.81'],
-        ['3','latitude = 50.81, longitude = 8.77'],['4','x = 8.77, y = 50.81']],
-        [195,1235],y=212,row_h=77,size=24)
-    text(p,97,617,1400,64,'Für Fall 4 gilt die Kurskonvention für geographische Tabellen: x = Länge, y = Breite.',21,MUTED)
-    text(p,97,698,1400,105,'Zu zweit · 1 Minute: Nennen Sie für 1–4 die Breite und Länge oder erklären Sie, welche Angabe fehlt.',25,TEAL,True)
+    p = slide('Was soll ein Punkt auf der Karte zeigen?', 'Raumbezug · Die Frage bestimmt die Darstellung',
+              'Ein Punkt kann einen Messort markieren. An derselben fiktiven Stadt zeigt die Kursabbildung, wie der Raumbezug je nach Frage als Punkt, Fläche oder Rasterzellen dargestellt wird.',
+              geodata + '#geodaten-beschreiben-nicht-die-realität-selbst')
+    picture(p, illustrations/'stadt-punkt-flaeche-raster.svg', 85, 211, 738, 547)
+    text(p, 867, 240, 635, 83, 'Wo steht der Regenmesser?', 27, TEAL, True)
+    text(p, 867, 330, 635, 144, 'Ein Punkt markiert den Messort. Eine Niederschlagsmenge an dieser Station gilt zunächst für diesen Ort.', 24)
+    text(p, 867, 510, 635, 85, 'Wie weit reicht die Stadt?', 27, TEAL, True)
+    text(p, 867, 603, 635, 170, 'Dafür brauchen wir ihren Umriss oder ein Raster, das die Bebauung Zelle für Zelle abbildet.', 24)
 
-    p=slide('Welche Beschriftung löst die Frage?', 'Auflösung · Achsenreihenfolge',
-        'Die Kurskonvention für geographische Tabellen lautet x = Länge und y = Breite. Andere Schnittstellen können eine andere Reihenfolge verlangen. Punkte mit vertauschten Achsen können beide in den globalen Wertebereichen liegen.',
-        COURSE+'unit09-02_koordinaten.html\nBild: assets/images/unit09/achsenreihenfolge.svg')
-    text(p,85,215,558,92,'Kartenbeispiel: Beide Paare als (Länge, Breite) eingetragen',20,TEAL,True)
-    picture(p,ROOT/'assets/images/unit09/achsenreihenfolge.svg',100,305,480,488)
-    text(p,690,223,820,70,'1 und 2 · unbeschriftet',27,TEAL,True)
-    text(p,690,299,820,116,'Die Zahlen allein legen die Reihenfolge nicht fest. Spaltennamen oder Metadaten fehlen.',23)
-    text(p,690,450,820,69,'3 und 4 · eindeutig',27,TEAL,True)
-    text(p,690,524,820,122,'Fall 3 nennt latitude und longitude. Für Fall 4 ist x = Länge und y = Breite vereinbart.',23)
-    text(p,690,675,820,107,'In beiden Fällen: 50,81° Breite und 8,77° Länge.',24,TEAL,True)
+    p = slide('Welchen Ort können wir tatsächlich zeigen?', 'Raumbezug · Vier Beispiele aus der Unit',
+              'Der Aufnahmeort kann vom Ort des fotografierten Gegenstands abweichen. Eine ungefähre Fundortangabe erlaubt keinen exakten Fundpunkt.', geodata + '#kurze-übung')
+    table(p, ['Fall', 'Raumbezug', 'Was lässt sich verorten?'], [
+        ['Gemeinde und Einwohnerzahl', 'Ja, über den Gemeindenamen.', 'Mit dem zugehörigen Umriss die Gemeinde.'],
+        ['Temperatur und Datum', 'Nein, der Ort fehlt.', 'Erst eine Stationsangabe verortet den Messwert.'],
+        ['Foto mit GPS', 'Ja, über die GPS-Koordinaten.', 'Mit bekanntem CRS den Aufnahmeort.'],
+        ['Pflanzenfund', 'Ja, „in der Nähe von Marburg“.', 'Die Gegend. Zum Wiederfinden fehlt die genaue Position.']],
+        [352, 462, 616], y=212, row_h=93, size=20)
+    text(p, 100, 699, 1400, 113, 'Bei Wiesenweg haben wir eine genauere Angabe. Wie liest man aus den beiden Gradwerten die Lage der Station ab?', 25, TEAL, True)
 
-    p=slide('Welche Koordinatenpaare müssen wir prüfen?', 'Übung · Koordinatendaten',
-        'Die fünf Beispielpaare verwenden Dezimalgrad und die Reihenfolge Länge, Breite. Die erwartete Region ist Deutschland.',
-        COURSE+'unit09-02_koordinaten.html')
-    table(p,['Nr.','longitude · x','latitude · y'],[
-        ['1','8.77','50.81'],['2','50.81','8.77'],['3','188.40','50.81'],
-        ['4','8.77','−50.81'],['5','0','0']],
-        [180,625,625],y=210,row_h=74,size=25)
-    text(p,100,660,1400,62,'Dezimalgrad · Erwartet: Deutschland (grob 5–16° O, 47–55° N).',22,MUTED)
-    text(p,100,724,1400,95,'1 Minute allein, 2 Minuten zu zweit: Markieren Sie auffällige Paare und notieren Sie zu jeder Markierung den Grund.',22,TEAL,True)
+    p = slide('Wie liest man 50,81° N und 8,77° O?', 'Koordinaten · Vom Ort zum Zahlenpaar',
+              'Die Breite zählt vom Äquator, die Länge vom Nullmeridian. Der Marburger Beispielpunkt liegt auf der Nordhalbkugel und östlich von Greenwich.', coords + '#das-gradnetz-der-erde')
+    picture(p, illustrations/'gradnetz.svg', 85, 231, 795, 414)
+    card(p, 912, 210, 603, 223, 'Breite · latitude', 'Vom Äquator nach Norden (+) oder Süden (−), bis 90°.', size=22)
+    card(p, 912, 463, 603, 223, 'Länge · longitude', 'Vom Nullmeridian nach Osten (+) oder Westen (−), bis 180°.', ORANGE, size=22)
+    band(p, 'Wiesenweg liegt nördlich des Äquators und östlich des Nullmeridians.', size=22)
 
-    p=slide('Plausibel ist noch nicht geprüft', 'Auflösung · Koordinatendaten',
-        'Paar 2 könnte vertauscht sein. Paar 5 ist weltweit möglich, liegt aber außerhalb Deutschlands. Erst ein Abgleich mit der Quelle rechtfertigt eine Korrektur oder den Ausschluss eines Datensatzes.',
-        COURSE+'unit09-02_koordinaten.html')
-    table(p,['Nr.','Befund'],[
-        ['1','Für Deutschland plausibel'],['2','Nicht in Deutschland; möglicherweise vertauscht'],
-        ['3','Länge über 180°: ungültig'],['4','Breite negativ: Südhalbkugel'],
-        ['5','Formal gültig, aber nicht in Deutschland']],
-        [180,1250],y=210,row_h=74,size=23)
-    band(p,'Auffälligkeit dokumentieren → Quelle prüfen → begründet korrigieren',size=23)
+    p = slide('Warum kann die Reihenfolge den Ort verändern?', 'Koordinaten · Vom Gradnetz zur Tabelle',
+              'Auf der Abbildung sind Länge und Breite ausdrücklich als x und y festgelegt. Beide vertauschten Zahlen bleiben gültige Winkel, bezeichnen aber verschiedene Punkte.', coords + '#welche-koordinate-steht-zuerst')
+    picture(p, illustrations/'achsenreihenfolge.svg', 85, 209, 565, 574)
+    text(p, 697, 220, 800, 81, 'Die Station im Text', 26, TEAL, True)
+    text(p, 697, 302, 800, 125, 'Bei 50,81° N und 8,77° O steht die Breite zuerst. N und O kennzeichnen die Achsen.', 24)
+    text(p, 697, 450, 800, 80, 'Die Reihenfolge in unserer Tabelle', 26, TEAL, True)
+    text(p, 697, 536, 800, 152, 'Die Spalten heißen Länge (x) und Breite (y). Punkt A hat x = 8,77 und y = 50,81. Vertauschen wir beides, landen wir bei B.', 23)
+    text(p, 697, 701, 800, 110, 'Beide Paare sind gültig. Nur A liegt bei Marburg.', 23, TEAL, True)
 
-    p=slide('Grad oder Meter?', 'Übung · Einheiten und Bezugssystem',
-        'Die zwei Datensätze enthalten je einen Punkt nahe Marburg. Ein Zahlenbereich liefert eine Vermutung über die Einheit. Das genaue Bezugssystem ist aus den Zahlen allein nicht abzulesen.',
-        COURSE+'unit09-03_projektionen.html')
-    text(p,100,217,1400,82,'Zwei Datensätze nennen je einen Punkt bei Marburg.',28,bold=True)
-    card(p,85,327,695,232,'A · Zahlenpaar','(8.77, 50.81)',size=34)
-    card(p,820,327,695,232,'B · Zahlenpaar','(483000, 5629000)',size=34)
-    text(p,100,598,1400,180,'Zu zweit · 1 Minute: Vermuten Sie für A und B die Einheit und die Art des Bezugssystems. Welche Angabe aus der Quelle würde Ihre Vermutung absichern?',26,TEAL,True)
+    p = slide('Welche Ortsangaben können wir übernehmen?', 'Aufgabe 1 · Partnerarbeit',
+              'Der Arbeitsauftrag verbindet die fünf Fälle der HTML-Fachseite zu einem gemeinsamen Prüfprotokoll. Ein zweistufiges Urteil über Wertebereich und erwartetes Gebiet verhindert, dass formal mögliche Zahlen automatisch akzeptiert werden.', coords + '#2-daten-prüfen')
+    text(p, 1100, 151, 406, 55, '12 Minuten', 24, TEAL, True, 'RIGHT')
+    text(p, 95, 218, 1410, 93, 'Prüfen Sie zu zweit diese fünf Ortsangaben für eine Deutschlandkarte. Ihr Prüfprotokoll soll beim Import helfen.', 24)
+    table(p, ['Nr.', 'Länge (x)', 'Breite (y)'], [
+        ['1', '8.77', '50.81'], ['2', '50.81', '8.77'], ['3', '188.40', '50.81'],
+        ['4', '8.77', '−50.81'], ['5', '0', '0']], [108, 210, 218], y=350, row_h=64, size=20)
+    text(p, 680, 350, 815, 103, 'Notieren Sie pro Zeile Ihr Urteil und den Grund.', 25, TEAL, True)
+    text(p, 680, 464, 815, 180, 'Prüfen Sie den gültigen Wertebereich und die erwartete Lage. Vermerken Sie, welche Einträge plausibel sind und was Sie bei auffälligen Zeilen in der Quelle nachsehen würden.', 23)
+    text(p, 680, 652, 815, 145, 'Schließen Sie mit einer Prüfregel, die auch einen Achsentausch entdeckt.', 23, bold=True)
+    text(p, 90, 749, 557, 91, 'Grenzen: −180° bis +180° (x), −90° bis +90° (y).\nDeutschland: etwa 5–16° O und 47–55° N.', 17)
 
-    p=slide('Wie lässt sich die Vermutung prüfen?', 'Auflösung · Einheiten und Bezugssystem',
-        'A könnte in Grad, B in Metern vorliegen. Für beide Datensätze müssen Quelle, Einheit, Achsen und Bezugssystem belegt sein. Beim dokumentierten Vergleichspunkt ergibt die Transformation von 8,77° E, 50,81° N nach EPSG:25832 rund 483 795 m E, 5 628 722 m N (auf ganze Meter gerundet).',
-        COURSE+'unit09-03_projektionen.html\n'+PROJ+'usage/quickstart.html')
-    text(p,90,215,775,68,'A · vermutlich Grad',27,TEAL,True)
-    text(p,90,286,755,114,'Länge und Breite sind Winkel in einem geographischen CRS.',24)
-    text(p,90,434,770,68,'B · vermutlich Meter',27,TEAL,True)
-    text(p,90,503,750,128,'Große Werte passen zu einem projizierten CRS. Die Zahlen verraten keine bestimmte UTM-Zone.',24)
-    box(p,867,214,648,473,PALE)
-    text(p,889,235,600,82,'Ein dokumentiertes Beispiel',23,TEAL,True)
-    text(p,889,329,600,60,'WGS 84',24,bold=True)
-    text(p,889,393,600,69,'8,77° O · 50,81° N',26)
-    text(p,889,482,600,70,'ETRS89 / UTM 32N',24,bold=True)
-    text(p,889,556,600,108,'483 795 m E\n5 628 722 m N',26)
-    band(p,'Für A und B in der Quelle prüfen: Quell-CRS, Einheit und Achsenreihenfolge.',size=22)
+    p = slide('Welcher Wert passt nicht zur erwarteten Lage?', 'Auflösung zu Aufgabe 1 · Prüfprotokoll',
+              '0/0 ist ein echter Ort. Ob ein Platzhalter oder ein Erfassungsfehler vorliegt, folgt nicht aus dem Zahlenpaar. Analog zu Unit 05 sollen Verdachtsfälle zuerst dokumentiert werden.', coords + '#2-daten-prüfen')
+    table(p, ['Zeile', 'Länge / Breite', 'Befund für die Deutschlandliste'], [
+        ['1', '8.77 / 50.81', 'Für Deutschland plausibel. Für den Import vormerken.'],
+        ['2', '50.81 / 8.77', 'Außerhalb Deutschlands. Spaltenfolge in der Quelle prüfen.'],
+        ['3', '188.40 / 50.81', 'Länge über 180°. Den Originalwert nachsehen.'],
+        ['4', '8.77 / −50.81', 'Südhalbkugel. Das Vorzeichen mit der Quelle abgleichen.'],
+        ['5', '0 / 0', 'Golf von Guinea. Dokumentation auf Fehlwertcode prüfen.']],
+        [135, 320, 975], y=209, row_h=79, size=21)
+    band(p, 'Erst die Wertebereiche prüfen, dann die Lage mit dem Zielgebiet vergleichen.', size=21)
 
-    p=slide('Von der gekrümmten Erde auf die Ebene', '03 · Kartenprojektionen',
-        'Eine Kartenprojektion bildet die gekrümmte Oberfläche mathematisch auf eine Ebene ab. Fläche, Winkel, Richtung und Entfernung können auf einer Weltkarte nicht zugleich überall unverzerrt bleiben.',
-        COURSE+'unit09-03_projektionen.html')
-    globe(p,325,423,145)
-    text(p,180,610,290,65,'gekrümmt',28,TEAL,True,'CENTER')
-    text(p,570,370,470,80,'Kartenprojektion',29,bold=True,align='CENTER')
-    line(p,630,480,940,480,TEAL,100)
-    poly(p,[(917,459),(943,480),(917,501)],TEAL,width=100)
-    box(p,1110,305,335,235,PALE,TEAL)
-    for i in range(1,4):
-        line(p,1110+i*335/4,305,1110+i*335/4,540,GRID)
-        line(p,1110,305+i*235/4,1445,305+i*235/4,GRID)
-    text(p,1110,610,335,65,'eben',28,TEAL,True,'CENTER')
-    band(p,'Jede ebene Weltkarte verzerrt bestimmte Eigenschaften.')
+    p = slide('Ein Ort kann zwei verschiedene Zahlenpaare haben', 'Bezugssysteme · Grad und Meter',
+              'Der Marburger Referenzpunkt ist ein eigenständiges, auf der Fachseite dokumentiertes Beispiel. Seine Meterkoordinaten sind auf ganze Meter gerundet. Das Quell-CRS der Station Wiesenweg lässt sich daraus nicht ableiten.', systems + '#dieselbe-position-andere-zahlen')
+    text(p, 100, 220, 1400, 137, 'Ein Koordinatenreferenzsystem (CRS) legt fest, wo Zahlen auf der Erde liegen. Für diesen Marburger Referenzpunkt ist das Ausgangssystem dokumentiert.', 25)
+    table(p, ['Bezugssystem', 'Koordinaten desselben Punkts'], [
+        ['WGS 84 · geographisch', '8,77° östliche Länge und 50,81° nördliche Breite'],
+        ['ETRS89 / UTM 32N · projiziert', '483 795 m Ost und 5 628 722 m Nord (gerundet)']],
+        [570, 860], y=372, row_h=95, size=22)
+    text(p, 100, 690, 1390, 120, 'Oben beschreiben Winkel die Lage auf der Erde. Unten lesen wir dieselbe Lage in einem ebenen Gitter in Metern ab. Wie entsteht dieses Gitter?', 23, TEAL, True)
 
-    p=slide('Was verändert sich auf der Karte?', 'Partnerarbeit · Projektionen vergleichen',
-        'Die Konstruktion verwendet geodätische Referenzflächen mit gleichem Radius auf WGS 84. Ihre Umrisse sind in World Mercator und Equal Earth dargestellt.',
-        COURSE+'unit09-03_projektionen.html\nBildgrundlage: assets/images/unit09/projektionsvergleich.svg')
+    p = slide('Wie wird aus der Erdoberfläche ein ebenes Gitter?', 'Kartenprojektionen',
+              'Eine Projektion bildet das gekrümmte Erdmodell auf eine Ebene ab. Beim Stauchen oder Dehnen einer Orangenschale wird anschaulich, warum nicht alle geometrischen Eigenschaften überall zugleich erhalten bleiben.', systems + '#die-erde-ist-nicht-flach')
+    globe(p, 294, 390, 142)
+    text(p, 85, 562, 430, 66, 'Erdmodell', 24, TEAL, True, 'CENTER')
+    text(p, 488, 300, 555, 77, 'Kartenprojektion', 29, bold=True, align='CENTER')
+    line(p, 590, 434, 962, 434, TEAL, 95)
+    poly(p, [(937, 412), (968, 434), (937, 456)], TEAL, width=95)
+    box(p, 1095, 283, 335, 220, PALE, TEAL)
+    for i in range(1, 4):
+        line(p, 1095+i*335/4, 283, 1095+i*335/4, 503, GRID)
+        line(p, 1095, 283+i*220/4, 1430, 283+i*220/4, GRID)
+    text(p, 1045, 562, 440, 66, 'Ebene Karte', 24, TEAL, True, 'CENTER')
+    text(p, 100, 663, 1400, 140, 'Eine Kartenprojektion überträgt Orte vom Erdmodell in die Ebene. Wie bei einer flach ausgebreiteten Orangenschale entstehen dabei Verzerrungen. Was geschieht mit der Größe von Flächen?', 24)
+
+
+
     maps = comparison_maps(workdir)
+    p = slide('Welche Weltkarte bewahrt die Größenverhältnisse?', 'Kartenprojektionen · Dieselben Gebiete auf zwei Weltkarten',
+              'World Mercator vergrößert hohe Breiten stärker. Equal Earth erhält Flächenverhältnisse und verändert die Form. Der Vergleich der Referenzflächen ist innerhalb derselben Karte zu lesen.',
+              systems + '#3-projektionen-vergleichen')
     show_comparison(p, maps)
-    text(p,95,662,1410,154,'Zu zweit · 2 Minuten: Vergleichen Sie Größe und Form der Referenzflächen. Warum bleibt die Fläche auf der Erde gleich? Schreiben Sie einen Satz, der beim Vergleich von Länderflächen eine Fehlinterpretation verhindert.',21,TEAL,True)
+    text(p, 105, 656, 674, 170, 'A · Die nördliche Fläche erscheint viel größer als die am Äquator. Wer so Länder vergleicht, überschätzt ihre Größe in hohen Breiten.', 21)
+    text(p, 822, 656, 678, 170, 'B · Beide Flächen behalten ihr Größenverhältnis. Ihre Umrisse verändern sich. Die Projektion heißt deshalb flächentreu.', 21, TEAL, True)
 
-    p=slide('Welche Karte wählen Sie für Länderflächen?', 'Plenum · Ergebnisse vergleichen',
-        'Die dargestellten Regionen sind geodätische Referenzflächen. Der Vergleich ihrer relativen Größen hilft bei der Wahl einer Karte für Länderflächen.',
-        COURSE+'unit09-03_projektionen.html')
-    show_comparison(p, maps)
-    text(p,95,662,1410,154,'Zeigen Sie per Handzeichen A oder B. Begründen Sie Ihre Wahl an den beiden Referenzflächen und lesen Sie Ihren Satz zum Vergleich von Länderflächen vor.',23,TEAL,True)
+    p = slide('Wie messen wir Entfernungen um Marburg?', 'Von der Weltkarte zur regionalen Karte',
+              'Die Frage wechselt vom weltweiten Größenvergleich zur regionalen Strecke. Ein Grad Länge umfasst je nach Breite eine andere Strecke. Eine regional geeignete Projektion erlaubt eine ebene Messung in Metern bei kleiner lokaler Verzerrung.',
+              systems + '#welches-crs-ist-geeignet')
+    globe(p, 320, 427, 179)
+    # Highlight the same interval of longitude along two parallels in the sketch.
+    for latitude in (0, 60):
+        yy = 427 - 179*math.sin(math.radians(latitude))
+        dx = 179*math.cos(math.radians(latitude))*math.sin(math.radians(30))
+        line(p, 320-dx, yy, 320+dx, yy, ORANGE, 135)
+    text(p, 100, 655, 470, 110, 'Rot ist derselbe Längenunterschied am Äquator und bei 60° N.', 20, MUTED, align='CENTER')
+    text(p, 642, 241, 837, 82, 'Ein Grad Länge ist keine feste Strecke.', 27, TEAL, True)
+    text(p, 642, 340, 837, 137, 'Die Meridiane laufen zu den Polen hin zusammen. Ein Grad Länge ist bei Marburg kürzer als am Äquator.', 25)
+    text(p, 642, 511, 837, 242, 'Für eine Strecke zwischen zwei Messorten suchen wir deshalb ein Gitter in Metern, das Entfernungen rund um Marburg nur wenig verzerrt. Woran erkennen wir das passende CRS?', 25)
 
-    p=slide('Equal Earth erhält Flächenverhältnisse', 'Auflösung · Projektionen vergleichen',
-        'World Mercator ist winkeltreu und vergrößert polnahe Gebiete stärker als äquatornahe. Equal Earth erhält Flächenverhältnisse und verändert die Formen. Die Projektion verändert die Darstellung, nicht die Fläche auf der Erde.',
-        COURSE+'unit09-03_projektionen.html\n'+PROJ+'operations/projections/merc.html')
-    text(p,100,217,1400,65,'A · World Mercator',26,TEAL,True)
-    text(p,100,291,1400,112,'Die Fläche bei 70° N erscheint gegenüber der am Äquator stark vergrößert. Die Verzerrung wächst in Richtung der Pole.',25)
-    text(p,100,440,1400,65,'B · Equal Earth',26,TEAL,True)
-    text(p,100,511,1400,134,'Gleiche Flächen bleiben auf der Karte gleich groß, ihre Formen verändern sich. Beide Karten zeigen dieselben Gebiete auf der Erde.',25)
-    band(p,'Für Länderflächen zählt das Größenverhältnis. Equal Earth erhält es.',size=23)
+    p = slide('Ein EPSG-Code benennt das Bezugssystem eindeutig', 'CRS auswählen · Drei Beispiele aus dem Kurs',
+              'Der Code identifiziert die Definition des CRS. Der Zweck entscheidet über die Eignung. Web Mercator verwendet ebenfalls Meter, verzerrt für regionale Messaufgaben aber stärker als das hier geeignete UTM-System.',
+              systems + '#epsg-codes')
+    table(p, ['Kennung', 'Name und Einheit', 'Wofür im Kurs?'], [
+        ['EPSG:4326', 'WGS 84\nGrad', 'GPS-Positionen weltweit als Länge und Breite austauschen.'],
+        ['EPSG:25832', 'ETRS89 / UTM Zone 32N\nMeter', 'Strecken im Raum Marburg mit geringer Verzerrung messen.'],
+        ['EPSG:3857', 'WGS 84 / Pseudo-Mercator\nMeter', 'Webkarten aus Kartenkacheln anzeigen.']],
+        [277, 546, 607], y=217, row_h=112, size=22)
+    band(p, 'Zwei Systeme haben Meter als Einheit. Weshalb passt Zone 32N zu Marburg?', size=21)
 
-    p=slide('Drei CRS, die uns im Kurs begegnen', '03 · EPSG-Codes',
-        'EPSG-Codes identifizieren Bezugssysteme. 4326 ist geographisch, 25832 und 3857 sind projiziert. Bei 3857 ist die Einheit Meter, die Verzerrung bleibt für die Messung relevant.',
-        COURSE+'unit09-03_projektionen.html\n'+PROJ+'usage/quickstart.html\n'+PROJ+'operations/projections/webmerc.html')
-    card(p,85,235,450,470,'EPSG:4326','WGS 84\n\nGrad\n\nWeltweite Positionen',size=26)
-    card(p,575,235,450,470,'EPSG:25832','ETRS89 /\nUTM Zone 32N\n\nMeter\nRegional um Marburg',size=26)
-    card(p,1065,235,450,470,'EPSG:3857','WGS 84 /\nPseudo-Mercator\n\nMeter\nViele Webkarten',size=26)
-    band(p,'Ein EPSG-Code identifiziert ein CRS. Er bewertet nicht seine Eignung.',size=23)
+    p = slide('Weshalb liegt Marburg in UTM-Zone 32N?', 'CRS auswählen · Ein regionales Metergitter',
+              'UTM steht für Universal Transverse Mercator. Für Marburg gelten die regulären Längengradgrenzen dieser Zone. Das N steht hier für die Nordhalbkugel. ETRS89 benennt den geodätischen Bezug.',
+              systems + '#utm')
+    text(p, 100, 210, 1400, 93, 'UTM teilt die Erde in Zonen. Jede Zone hat ein eigenes Gitter, damit die Verzerrung in ihrem Gebiet klein bleibt.', 24)
+    for x, label, tint in [(160, 'Zone 31', WHITE), (590, 'Zone 32', PALE), (1020, 'Zone 33', WHITE)]:
+        box(p, x, 342, 430, 208, tint, GRID)
+        text(p, x+20, 360, 390, 65, label, 28, TEAL, True, 'CENTER')
+    for x, label in [(160, '0°'), (590, '6° O'), (1020, '12° O'), (1450, '18° O')]:
+        text(p, x-70, 574, 140, 55, label, 23, MUTED, align='CENTER')
+    mx = 590 + (8.77-6)/6*430
+    box(p, mx-10, 438, 20, 20, ORANGE, ellipse=True)
+    text(p, 608, 475, 390, 52, 'Marburg · 8,77° O', 22, ORANGE, True, 'CENTER')
+    text(p, 110, 648, 1380, 142, '8,77° O liegt zwischen 6° und 12° O, also in Zone 32. Marburg liegt auf der Nordhalbkugel (N). Das regionale Kursgitter heißt ETRS89 / UTM Zone 32N (EPSG:25832).', 24)
 
-    p=slide('UTM: Die Zone muss zum Gebiet passen', '03 · Regionale Koordinaten',
-        'Bei Marburg reicht Zone 32 von 6° bis 12° Ost. 32N bezeichnet hier die Zone auf der Nordhalbkugel. UTM benötigt zusätzlich ein Referenzsystem; im Kurs verwenden wir ETRS89 / UTM 32N.',
-        COURSE+'unit09-03_projektionen.html')
-    for x,label,tint in [(160,'Zone 31',WHITE),(590,'Zone 32',PALE),(1020,'Zone 33',WHITE)]:
-        box(p,x,295,430,270,tint,GRID)
-        text(p,x+20,320,390,65,label,31,TEAL,True,'CENTER')
-    for x,label in [(160,'0° E'),(590,'6° E'),(1020,'12° E'),(1450,'18° E')]:
-        text(p,x-70,585,140,55,label,24,MUTED,align='CENTER')
-    mx=590+(8.77-6)/6*430
-    box(p,mx-13,450,26,26,ORANGE,ellipse=True)
-    text(p,610,488,390,50,'Marburg · 8,77° E',23,ORANGE,True)
-    text(p,110,670,1380,40,'Längengradintervalle · schematisch · Nordhalbkugel',20,MUTED)
-    band(p,'Vollständig: ETRS89 / UTM Zone 32N · EPSG:25832')
+    p = slide('Zuweisen und Transformieren am selben Punkt', 'Mit einem bekannten Quell-CRS arbeiten',
+              'Für diesen Vergleichspunkt belegt die Datenquelle WGS 84 und die Reihenfolge Länge, Breite. Die Datei enthält anfangs nur die Zahlen. Meterwerte sind auf ganze Meter gerundet.',
+              systems + '#crs-zuweisen-oder-daten-transformieren')
+    text(p, 100, 215, 1400, 100, 'In der Datei des Referenzpunkts fehlt das CRS. Das Datenblatt nennt WGS 84 in Grad und die Reihenfolge Länge, Breite.', 24)
+    table(p, ['Vorgang', 'Koordinaten', 'Was passiert?'], [
+        ['WGS 84 zuweisen', '8.77 / 50.81\n(Grad)', 'Die Zahlen bleiben. WGS 84 gibt ihnen den Raumbezug.'],
+        ['Nach EPSG:25832 transformieren', '483 795 / 5 628 722\n(Meter, gerundet)', 'Die Software berechnet neue Werte für denselben Ort.']],
+        [390, 422, 618], y=354, row_h=122, size=22)
+    band(p, 'Quell-CRS erkennen, Ziel-CRS für die Aufgabe wählen.', size=20)
 
-    p=slide('Welches CRS passt zum Zweck?', 'Partnerarbeit · CRS auswählen',
-        'Einheit, Gebiet und Verwendungszweck helfen bei der Auswahl eines Ziel-CRS. Das ursprüngliche Bezugssystem eines Datensatzes muss aus seiner Quelle bekannt sein.',
-        COURSE+'unit09-03_projektionen.html')
-    text(p,95,212,1410,95,'Zur Wahl: EPSG:4326 (WGS 84) · EPSG:25832 (ETRS89 / UTM 32N) · EPSG:3857 (Pseudo-Mercator)',22,TEAL,True)
-    steps(p,[('A · Artenbeobachtungen weltweit speichern','Positionen liegen als Länge und Breite vor.'),
-             ('B · Entfernungen rund um Marburg berechnen','Regionale Untersuchungsflächen sollen verglichen werden.'),
-             ('C · Daten mit üblichen Webkartenkacheln anzeigen','Ziel ist die gemeinsame Darstellung im Browser.')],y=316,gap=123)
-    text(p,96,709,1410,100,'45 Sekunden allein, 90 Sekunden zu zweit: Wählen Sie für jeden Fall ein CRS. Begründen Sie Ihre Wahl mit Einheit, Gebiet oder Zweck.',22,TEAL,True)
+    p = slide('Welche Stationsabstände lassen sich bestimmen?', 'Aufgabe 2 · Partnerarbeit',
+              'Cappel und Marbach mit WGS 84 stammen aus der Stationstabelle und der Abbildung zur relativen Lage in Unit 09. Wiesenwegs Lage stammt aus Unit 07. Die falsche Kennung beim Testexport überträgt den Fehlerfall der CRS-Seite auf Cappel.',
+              geodata + '#absolute-und-relative-lage' + '\n' + overview + '\n' + systems + '#crs-zuweisen-oder-daten-transformieren')
+    text(p, 1100, 151, 406, 55, '15 Minuten', 24, TEAL, True, 'RIGHT')
+    text(p, 95, 215, 1410, 80, 'Ein Kartenteam möchte die Luftlinien zwischen diesen drei Stationen bei Marburg messen.', 23)
+    table(p, ['Station', 'Länge (O)', 'Breite (N)', 'CRS laut Quelle'], [
+        ['Cappel', '8,77°', '50,78°', 'WGS 84 (EPSG:4326)'],
+        ['Marbach', '8,73°', '50,82°', 'WGS 84 (EPSG:4326)'],
+        ['Wiesenweg', '8,77°', '50,81°', 'keine Angabe']],
+        [325, 280, 280, 545], y=312, row_h=62, size=21)
+    text(p, 95, 582, 1410, 100, 'Ein erster Export für Cappel zeigt 8,77 m Ost und 50,78 m Nord in UTM 32N (EPSG:25832). Das Team bittet um eine Arbeitsanweisung.', 23)
+    text(p, 95, 673, 1410, 158, 'Schreiben Sie zu zweit eine begründete Anleitung: Welche Strecke kann das Team messen, wie korrigiert es den Export, und was muss es für die übrigen Strecken erfragen? Sie brauchen keine Entfernungen auszurechnen.', 21, TEAL, True)
 
-    p=slide('Gebiet, Einheit und Zweck zusammen prüfen', 'Auflösung · CRS auswählen',
-        'WGS 84 eignet sich im Beispiel für weltweite Winkelkoordinaten. ETRS89 / UTM 32N passt für die regionale Analyse um Marburg. EPSG:3857 passt zu den hier gemeinten Webkartenkacheln.',
-        COURSE+'unit09-03_projektionen.html')
-    table(p,['Zweck','CRS','Begründung'],[
-        ['A · Speichern','EPSG:4326','Weltweite Winkelkoordinaten'],
-        ['B · Messen','EPSG:25832','Passende Zone, Meter'],
-        ['C · Webkarte','EPSG:3857','Passend zu den Kartenkacheln']],
-        [360,390,680],row_h=108,size=24)
-    text(p,110,690,1390,95,'Webkarte und ausgegebene Positionskoordinaten\nkönnen unterschiedliche CRS verwenden.',25,TEAL,True)
+    p = slide('Von Cappel nach Marbach sind es rund 5 km', 'Auflösung zu Aufgabe 2 · Die belegte Strecke',
+              'Kontrollrechnung aus den gerundeten Gradangaben der HTML-Tabelle, mit PROJ von EPSG:4326 nach EPSG:25832 in der Eingabereihenfolge Länge, Breite. Cappel (483 784,8 / 5 625 385,7 m), Marbach (480 981,0 / 5 629 843,3 m). Die ebene Strecke beträgt rund 5,27 km. Die Anzeige bleibt der groben Eingabegenauigkeit angemessen.',
+              geodata + '#absolute-und-relative-lage' + '\n' + systems + '#crs-zuweisen-oder-daten-transformieren')
+    picture(p, illustrations/'wetterstationen-lage.svg', 85, 231, 617, 617*378/640)
+    text(p, 90, 617, 605, 174, 'Aus den gerundeten Kurskoordinaten ergibt sich eine Luftlinie von rund 5 km nach Nordwesten.', 24, TEAL, True)
+    text(p, 752, 231, 747, 92, 'Was ist beim Export passiert?', 26, TEAL, True)
+    text(p, 752, 329, 747, 144, '8,77 und 50,78 wurden als Meter beschriftet. Beim Umrechnen hätten sich die Zahlen geändert.', 24)
+    text(p, 752, 486, 747, 280, 'Von den Originalwerten ausgehen. Für beide Stationen ist WGS 84 belegt. Fehlt die Kennung in der Datei, EPSG:4326 zuweisen. Dann nach EPSG:25832 transformieren und im regionalen Metergitter messen.', 23)
 
-    p=slide('Zuweisen und Transformieren unterscheiden', '03 · Typische Fehler vermeiden',
-        'Zuweisen kennzeichnet vorhandene Zahlen mit ihrem bekannten Bezugssystem. Eine Transformation rechnet die Werte zwischen zwei bekannten Systemen um und beschreibt weiterhin denselben Ort.',
-        COURSE+'unit09-03_projektionen.html\nBild: assets/images/unit09/zuweisen-transformieren.svg')
-    card(p,85,235,830,205,'CRS zuweisen','Koordinaten bleiben gleich.\nDie bekannte Interpretation wird ergänzt.',size=25)
-    card(p,85,475,830,205,'Daten transformieren','Koordinaten werden umgerechnet.\nDer reale Ort bleibt derselbe.',size=25)
-    picture(p,ROOT/'assets/images/unit09/zuweisen-transformieren.svg',1040,210,450,591)
+    p = slide('Was antworten wir zu Wiesenweg?', 'Auflösung zu Aufgabe 2 · Die beiden offenen Strecken',
+              'Die zwei möglichen Strecken von Wiesenweg nach Cappel oder Marbach bleiben ohne dokumentiertes Quell-CRS offen. Die fehlende Information kann der Stationsbetreiber liefern.', overview)
+    text(p, 100, 228, 1400, 140, '„Wir kennen die Breite und die Länge von Wiesenweg in Grad. In welchem Koordinatenreferenzsystem haben Sie die Station erfasst?“', 29, TEAL, True)
+    text(p, 100, 427, 1400, 144, 'Diese Rückfrage geht an den Stationsbetreiber. Bis zur Antwort bleiben die Strecken Wiesenweg–Cappel und Wiesenweg–Marbach offen.', 25)
+    text(p, 100, 617, 1400, 159, 'Sobald das Quell-CRS belegt ist, lässt sich auch Wiesenweg ins regionale Metergitter umrechnen. Alle drei Punkte können dann gemeinsam auf die Karte.', 25)
 
-    p=slide('Was wäre hier der richtige nächste Schritt?', 'Abstimmung · CRS-Fehler',
-        'Die Datenquelle belegt in diesem Fall das Quell-CRS und die Achsenreihenfolge. Für regionale Entfernungsmessungen ist ein dafür geeignetes Ziel-CRS nötig.',
-        COURSE+'unit09-03_projektionen.html')
-    text(p,100,220,1400,172,'Die Quelle nennt WGS 84 und die Reihenfolge (Länge, Breite). Die Datei enthält (8.77, 50.81) ohne CRS-Angabe. Sie möchten Entfernungen rund um Marburg berechnen.',25,bold=True)
-    steps(p,[('A · Sofort EPSG:25832 zuweisen',''),
-             ('B · WGS 84 zuweisen, dann nach EPSG:25832 transformieren',''),
-             ('C · Verschiedene CRS nach Augenmaß ausprobieren','')],y=412,gap=104)
-    band(p,'30 Sekunden allein: Stimmen Sie für A, B oder C und begründen Sie.',size=23)
+    p = slide('Nachbereitung und Ausblick auf QGIS', 'Abschluss',
+              'Die einzige Übungsaufgabe sind die JiTT-Fragen zu Unit 09. In Unit 10 beginnt die praktische Arbeit mit einem QGIS-Projekt für Marburg. Der Anhang dient zum Nachschlagen.',
+              assignment + '\n' + COURSE + '../unit10/unit10-00_overview.html', kind='closing')
+    box(p, 44, 44, 809, 807, 0xF7DEED)
+    text(p, 99, 125, 700, 100, 'Nach der Sitzung', 35, bold=True)
+    text(p, 99, 275, 700, 61, 'JiTT zu Unit 09', 25, TEAL, True)
+    text(p, 99, 352, 690, 157, 'Beantworten Sie die Fragen im ILIAS-Kurs. Die Frist steht dort. Das ist Ihre einzige Übungsaufgabe.', 23)
+    text(p, 99, 536, 700, 61, 'Nächste Sitzung', 25, TEAL, True)
+    text(p, 99, 612, 690, 151, 'Im Kartenprogramm QGIS legen wir Gewässer und Geländehöhen für Marburg übereinander.', 23)
+    picture(p, FB19_IMAGE, 915, 316, 640, 640*135/394)
+    link = text(p, 99, 759, 690, 61, 'Zur Übungsaufgabe auf der Kursseite', 19, TEAL, True)
+    hyperlink(link, assignment)
 
-    p=slide('Erst richtig zuweisen, dann umrechnen', 'Auflösung · CRS-Fehler',
-        'Ein bekanntes Quell-CRS zuweisen verändert keine Koordinaten. Direkt UTM zuzuweisen würde Gradwerte fälschlich als Meter interpretieren. Die eigentliche Umrechnung erfolgt bei der Transformation.',
-        COURSE+'unit09-03_projektionen.html')
-    steps(p,[('Quelle prüfen','WGS 84 und Reihenfolge sind dokumentiert.'),
-             ('EPSG:4326 zuweisen','Die vorhandenen Gradwerte bleiben unverändert.'),
-             ('Nach EPSG:25832 transformieren','Neue Meterwerte, derselbe Ort bei Marburg.')],gap=150)
-    band(p,'B ist richtig: Zuweisen ersetzt keine Transformation.')
+    p = slide('Wie schreibt man 50° 48′ 36″ N in Dezimalgrad?', 'Anhang · Freiwillige Vertiefung',
+              'In Unit 03 wurden Koordinaten als Text zerlegt. Hier geht es um die Bedeutung der Teile. Für Süd und West erhält der gesamte Betrag ein negatives Vorzeichen.', coords + '#dezimalgrad-und-grad-minuten-sekunden')
+    picture(p, illustrations/'grad-minuten-sekunden.svg', 85, 235, 695, 695*431/640)
+    text(p, 825, 229, 680, 125, 'Ein Grad hat 60 Bogenminuten, eine Bogenminute 60 Bogensekunden.', 24)
+    text(p, 825, 384, 680, 81, '50° 48′ 36″ N', 30, TEAL, True)
+    text(p, 825, 473, 680, 131, '50 + 48/60 + 36/3600\n= 50 + 0,8 + 0,01 = 50,81° N', 25)
+    text(p, 825, 625, 680, 161, 'Die Schreibweise ändert sich. Der Winkel bleibt gleich. Für West oder Süd bekommt der Betrag in einer Zahlenspalte ein Minuszeichen.', 22)
 
-    p=slide('Exit-Ticket: Was ändert sich beim Transformieren?', 'Abschluss · Ohne Nachschlagen',
-        'Eine Transformation rechnet Koordinaten aus einem bekannten Bezugssystem in ein anderes um.',
-        COURSE+'unit09-00_overview.html')
-    text(p,100,244,1400,90,'Ein Punkt bei Marburg ist in WGS 84 dokumentiert.',29,bold=True)
-    text(p,100,354,1400,132,'Sie transformieren ihn für eine Entfernungsmessung in ETRS89 / UTM 32N.',29)
-    text(p,100,530,1400,140,'Was ändert sich beim Transformieren des Punktes, und was bleibt gleich?',33,TEAL,True)
-    band(p,'1 Minute zu zweit: Formulieren Sie ohne Nachschlagen einen Antwortsatz.',size=22)
-
-    p=slide('Was bleibt am selben Ort?', 'Auflösung · Nachbereitung',
-        'Beim Transformieren ändern sich die Koordinatenwerte und in diesem Beispiel die Einheit. Der Punkt bezeichnet weiterhin denselben Ort. Die JiTT-Fragen zu Unit 09 und die Bearbeitungsfrist stehen in ILIAS.',
-        COURSE+'unit09-04_assignment.html')
-    text(p,100,223,1400,67,'Eine mögliche Antwort',26,TEAL,True)
-    text(p,100,300,1400,144,'Die Software rechnet die Gradwerte in Meterkoordinaten um. Der Punkt beschreibt weiterhin denselben Ort bei Marburg.',29,bold=True)
-    card(p,85,490,695,225,'Nachbereitung · JiTT','Beantworten Sie die JiTT-Fragen zu Unit 09. Die Frist steht in ILIAS.',size=23)
-    card(p,820,490,695,225,'Ausblick · Unit 10','Wir öffnen räumliche Daten in QGIS. Das Onlinematerial steht zur freiwilligen Vorbereitung bereit.',size=22)
-    link=text(p,110,753,1380,50,'Zur Übungsaufgabe auf der Kursseite',23,TEAL,True)
-    hyperlink(link,COURSE+'unit09-04_assignment.html')
-
-    p=slide('Dezimalgrad selbst berechnen', 'Freiwillige Vertiefung · Koordinatenformate',
-        'Bogenminuten werden durch 60 geteilt, Bogensekunden durch 3 600. Für Süd und West erhält der gesamte Betrag ein negatives Vorzeichen.',
-        COURSE+'unit09-02_koordinaten.html')
-    text(p,100,224,1400,88,'Dezimalgrad = Grad + Bogenminuten / 60 + Bogensekunden / 3 600',25,TEAL,True)
-    card(p,85,346,695,320,'Breitengrad','50° 48′ 36″ N\n50 + 48/60 + 36/3600\n= 50,81° N',size=26)
-    card(p,820,346,695,320,'Längengrad','8° 46′ 12″ O\n8 + 46/60 + 12/3600\n= 8,77° O',size=26)
-    band(p,'Beide Schreibweisen beschreiben dieselbe Winkelangabe.',size=24)
-
-    p=slide('Materialien und fachliche Quellen', 'Zum Nachschlagen',
-        'Die Kursabbildungen zeigen berechnete Referenzflächen. Layout und Master stammen aus der universitären Präsentationsvorlage. Externe PROJ-Dokumentation wurde am 07.09.2026 geprüft.',
-        COURSE+'unit09-00_overview.html\n'+PROJ+'faq.html')
-    links=[('GeoMOER · Kursmaterial und JiTT-Hinweis',COURSE+'unit09-00_overview.html'),
-           ('PROJ · Achsenreihenfolge / FAQ',PROJ+'faq.html'),
-           ('PROJ · WGS 84 und UTM / Quick start',PROJ+'usage/quickstart.html'),
-           ('PROJ · Mercator',PROJ+'operations/projections/merc.html'),
-           ('PROJ · Flächentreue Zylinderprojektion',PROJ+'operations/projections/cea.html'),
-           ('PROJ · Web Mercator',PROJ+'operations/projections/webmerc.html')]
-    for i,(label,url) in enumerate(links):
-        sh=text(p,110,222+i*71,1380,60,label,25,TEAL,True)
-        hyperlink(sh,url)
-    text(p,110,676,1390,124,'Layout: Uni-Marburg-Vorlage · Titel-/Abschlussbild: FB19-Vorlage\nDiagramme: eigene Vektordarstellungen · Kursillustration: KI-generiert\nFachliche Prüfung: 07.09.2026',17,MUTED)
-
-    p=slide('Vielen Dank für Ihre Aufmerksamkeit', 'Abschluss',
-        'Geodaten · Unit 09 · Fachbereich 19, Philipps-Universität Marburg.',
-        'GeoMOER · Universität Marburg, FB19 · Präsentationsvorlagen.', kind='closing')
-    box(p,44,44,809,807,0xF7DEED)
-    picture(p,FB19_IMAGE,915,350,640,640*135/394)
-    text(p,100,380,700,250,'Vielen Dank für Ihre Aufmerksamkeit',41,INK)
-    text(p,165,710,620,110,'Geodaten · Unit 09\nFachbereich 19 · Geographie',18,INK)
-
+    p = slide('Wo finde ich die Beispiele wieder?', 'Anhang · Material zur Sitzung',
+              'Die fünf HTML-Seiten enthalten den vollständigen Lernweg, die Abbildungen und den Hinweis zur Nachbereitung. Die fachlichen Grafiken stammen aus dem Kursmaterial. Gestaltung und Bild auf Titel und Abschluss stammen aus den Marburger Vorlagen.',
+              overview + '\n' + geodata + '\n' + coords + '\n' + systems + '\n' + assignment)
+    links = [('Station Wiesenweg und Lernziele', overview),
+             ('Raumbezug der vier Beispieldatensätze', geodata + '#kurze-übung'),
+             ('Fünf Zahlenpaare prüfen', coords + '#2-daten-prüfen'),
+             ('Kartenprojektionen im Bild vergleichen', systems + '#jede-kartenprojektion-verzerrt'),
+             ('Ein CRS zuweisen und Koordinaten transformieren', systems + '#crs-zuweisen-oder-daten-transformieren'),
+             ('JiTT zu Unit 09', assignment)]
+    for i, (label, url) in enumerate(links):
+        sh = text(p, 110, 225+i*90, 1380, 70, label, 25, TEAL, True)
+        hyperlink(sh, url)
 
 def main():
     global DOC, MASTERS
@@ -582,6 +530,7 @@ def main():
             DOC.storeToURL((OUT/'unit09_praesenz.pdf').as_uri(),(prop('FilterName','impress_pdf_Export'),prop('Overwrite',True),
                 prop('FilterData',(prop('ExportNotesPages',False),prop('ExportHiddenSlides',True),prop('UseTaggedPDF',True)))))
             DOC.close(True)
+            copyfile(OUT/'unit09_praesenz.pdf', ROOT/'assets/pdfs/Geodaten_Slides_Unit09.pdf')
             with (OUT/'moderation.md').open('w') as fp:
                 fp.write('# Unit 09 – Erläuterungen und Quellen zu den Folien\n\n')
                 for r in RECORDS:

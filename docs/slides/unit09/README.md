@@ -1,39 +1,27 @@
 # Unit 09 – Folien für die Präsenzsitzung
 
-Die Folien führen durch die gemeinsame Sitzung für Bachelor und Lehramt. Alle für die Übungen benötigten Angaben stehen auf den Aufgabenfolien. Die Kursseiten erläutern die Beispiele zum Nachlesen.
+Wie kommt die Niederschlagsstation Wiesenweg auf die Karte? Die fiktive Station aus Unit 07 führt durch die Präsenzsitzung für Bachelor und Lehramt.
 
 - [PowerPoint bearbeiten und präsentieren](unit09_praesenz.pptx)
 - [PDF der Folien](unit09_praesenz.pdf)
 - [Fachliche Erläuterungen und Quellen zu den Folien](moderation.md)
 
-Die 31 Folien enthalten die Aufgaben, die anschließenden Auflösungen und ein freiwilliges Rechenbeispiel. Die PowerPoint-Notizen enthalten fachliche Erläuterungen und Quellen. Die PDF zeigt die sichtbaren Folien.
+## Für die Sitzung
 
-Die Besprechung der JiTT-Antworten aus Unit 08 ist auf Folie 2 vorgesehen. Die einzige Übungsaufgabe zur Nachbereitung von Unit 09 ist die Beantwortung der JiTT-Fragen im ILIAS-Kurs. Die Fragen und die Bearbeitungsfrist stehen in ILIAS.
+Nach dem Titel folgt eine austauschbare JiTT-Folie zu Unit 08. Folie 3 nennt die fünf Lernziele, Folie 4 den Ablauf. Der fachliche Einstieg auf Folie 5 zeigt die Angaben zur Station Wiesenweg aus der Methodenbeschreibung von Unit 07 als Tabelle.
+
+Es gibt zwei zusammenhängende Arbeitsphasen. Auf Folie 10 erstellen die Studierenden zu zweit ein Prüfprotokoll für fünf Ortsangaben (12 Minuten). Auf Folie 19 schreiben sie eine Arbeitsanweisung für eine Entfernungsmessung zwischen drei Stationen und klären einen fehlerhaften Export (15 Minuten). Während jeder Arbeitsphase bleibt die vollständige Aufgabe mit den nötigen Daten sichtbar. Die anschließenden Folien zeigen die begründeten Ergebnisse.
+
+Die Sitzung endet auf Folie 22 mit dem JiTT-Hinweis und dem Ausblick auf QGIS. Folien 23 und 24 dienen zum Nachlesen. Die Notizen verweisen auf die [HTML-Einheit](https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html).
 
 ## Bearbeitung und Export
 
-Die Gestaltung und die nativen Folienmaster stammen aus [präs_ms02_powerpoint_de.pptx](../Vorlagen/präs_ms02_powerpoint_de.pptx): Noto Sans, Marburger Farben sowie Titel-, Inhalts- und Abschlusslayout. Das Foto-/Kartenmotiv auf der Titel- und Abschlussfolie wurde unverändert und mit seinem ursprünglichen Seitenverhältnis aus der Titelseite von [fb19-praesentationsvorlage_16-9-format.pot](../Vorlagen/fb19-praesentationsvorlage_16-9-format.pot) übernommen. Das Universitätslogo erscheint nur auf Titel und Abschluss. Foliennummern stehen ohne Umrandung in der Fußzeile. Die Originalvorlagen bleiben unverändert.
+Die Gestaltung und die nativen Folienmaster stammen aus der [Marburger PowerPoint-Vorlage](../Vorlagen/präs_ms02_powerpoint_de.pptx). Das Foto-/Kartenmotiv auf Titel und Abschluss stammt aus der [FB19-Vorlage](../Vorlagen/fb19-praesentationsvorlage_16-9-format.pot). Text, Tabellenzellen und die schematischen Gitter sind bearbeitbare PowerPoint-Formen. Die Kursgrafiken sind eingebettet.
 
-Texte und Tabellen bestehen aus bearbeitbaren PowerPoint-Formen. Passende Abbildungen der aktuellen Unit-9-Seiten sind als Vektorgrafiken eingebettet, darunter Gradnetz, Achsenreihenfolge, Projektionsvergleich sowie Zuweisen/Transformieren. Die vorhandene Kursillustration auf Folie 3 und das Foto-/Kartenmotiv auf Titel und Abschluss sind Rasterbilder. Der Projektionsvergleich zeigt berechnete Abbildungen gleich großer geodätischer Referenzflächen, keine realen Länderflächen.
-
-Die Dateien wurden mit LibreOffice erstellt. Für die PDF wurde die exportierte PowerPoint erneut geöffnet und gerendert. Nach Änderungen die PDF erneut aus der gespeicherten PowerPoint exportieren und dieselbe Datei als `docs/assets/pdfs/Geodaten_Slides_Unit09.pdf` für die Kursseite übernehmen. Eine Prüfung in Microsoft PowerPoint selbst erfolgte nicht.
-
-Die Präsentation wird erzeugt mit [build_slides.py](build_slides.py). Voraussetzungen: LibreOffice und dessen Python-UNO-Anbindung, hier über `/usr/bin/python3` verfügbar.
+Der [Builder](build_slides.py) benötigt LibreOffice und dessen Python-UNO-Anbindung. Aus dem Verzeichnis `docs/` starten.
 
 ```bash
 /usr/bin/python3 slides/unit09/build_slides.py
 ```
 
-Das Skript benötigt beide Originalvorlagen, übernimmt das Foto-/Kartenmotiv unter `assets/fb19-marburg-europa.png` und erzeugt PowerPoint, PDF und die fachlichen Foliennotizen neu. Vorhandene Ausgaben werden überschrieben. Direkte Änderungen an der PowerPoint werden dabei nicht übernommen; solche Änderungen entweder dort behalten oder in das Skript übertragen.
-
-## Quellen
-
-Grundlage sind die aktuellen fünf Kursseiten unter `units/_unit09/`. Die externen Quellen sind auf Folie 30 sowie in den Notizen verlinkt.
-
-- [PROJ: Achsenreihenfolge](https://proj.org/en/stable/faq.html)
-- [PROJ: WGS 84 und UTM](https://proj.org/en/stable/usage/quickstart.html)
-- [PROJ: Mercator](https://proj.org/en/stable/operations/projections/merc.html)
-- [PROJ: flächentreue Zylinderprojektion](https://proj.org/en/stable/operations/projections/cea.html)
-- [PROJ: Web Mercator](https://proj.org/en/stable/operations/projections/webmerc.html)
-
-Die fachliche Quellenprüfung stammt vom 07.09.2026. Einstieg und Übungen wurden am 02.12.2026 mit den Kursseiten und den neuen Folien zu Units 07/08 abgeglichen. Die Kursillustration auf der Orientierungsfolie ist die vorhandene KI-generierte Illustration `assets/images/unit09/hero-unit09.jpg`.
+Der Builder erzeugt PowerPoint und fachliche Notizen neu. Er öffnet die gespeicherte PowerPoint für den PDF-Export erneut und legt dieselbe Datei als [PDF für die Kursseite](../../assets/pdfs/Geodaten_Slides_Unit09.pdf) ab. Direkte PowerPoint-Änderungen vor einem erneuten Lauf in den Builder übertragen oder separat sichern.
