@@ -247,14 +247,49 @@ def build(workdir):
     text(p, 625, 614, 840, 70, 'Unit 09', 28, WHITE)
     text(p, 625, 744, 840, 100, 'Fachbereich 19 · Geographie\nPhilipps-Universität Marburg', 19, WHITE)
 
-    p = slide('JiTT zu Unit 08', 'Rückblick und offene Fragen',
-              'Die Tabelle greift die drei Nachteinträge des zweiten Temperaturpakets aus der Vorwoche auf. Der Zahlenvergleich liefert −999, das Minimum der gültigen Messungen 22 °C. Die Folie kann durch die tatsächlichen Rückmeldungen zum JiTT ersetzt werden.',
-              COURSE + '../unit08/unit08-03_AutomatischeZaehlung.html')
-    text(p, 100, 220, 1390, 100, 'Beim Zählen der Tropennächte kam es darauf an, wie der Sensor einen Ausfall meldet. Das waren die drei Einträge für eine Nacht:', 24)
-    table(p, ['Nachtwert 1', 'Nachtwert 2', 'Nachtwert 3'], [['22 °C', '−999', '24 °C']],
-          [475, 475, 480], y=357, row_h=80, size=26)
-    text(p, 100, 560, 1390, 120, '−999 steht für einen Ausfall. Der niedrigste gemessene Wert war deshalb 22 °C. Die Temperatur während des Ausfalls bleibt unbekannt.', 24)
-    band(p, 'Welche Fragen aus dem JiTT zu Unit 08 sind noch offen?', size=23)
+    test = 'https://ilias.uni-marburg.de/goto.php/tst/4905728'
+    p = slide('JiTT zu Unit 08', 'Ergebnisse und Auswahl',
+              'Die Statistik basiert auf 45 abgeschlossenen Einzelversuchen am 8. Dezember 2026. Jede Frage zählt maximal einen Punkt zur Testsumme von zehn Punkten. Die Tabelle skaliert den Mittelwert je Frage auf zehn mögliche Fragepunkte. Für den Rückblick gilt strikt weniger als 80 Prozent des erreichbaren Punktwerts.', test)
+    for x, value, label in [(100, '45', 'Abgeschlossene Versuche'), (610, '9,37 von 10', 'Mittlere Punktzahl'), (1090, '8:01 min', 'Mittlere Bearbeitungsdauer')]:
+        text(p, x, 207, 475, 46, value, 24, TEAL, True)
+        text(p, x, 254, 475, 38, label, 15, MUTED)
+    table(p, ['Frage', 'Ø von 10 Punkten (skaliert)'], [
+        ['Q11 · Reihenfolge der Warnregeln', '6,67'],
+        ['Q05 · Skript und seine Arbeitsschritte', '9,33'],
+        ['Q09 · Fehlwert markieren und Position erhalten', '9,33'],
+        ['Q16 · Git, GitHub und GitLab', '9,33'],
+        ['Q08 · Kontrollen nach dem Bereinigen', '9,56'],
+        ['Q02 · Wann lohnt sich Automatisierung?', '9,70'],
+        ['Q01 · Aussagen zur Automatisierung', '9,78'],
+        ['Q04 · Rohdaten unverändert lassen', '10,00'],
+        ['Q07 · Wintertemperaturen plausibel prüfen', '10,00'],
+        ['Q15 · Nutzen von Versionskontrolle', '10,00'],
+    ], [950, 475], y=307, row_h=45, size=17, colors={0: ORANGE})
+
+    q11 = (
+        'Trifft nichts davon zu? → „keine Warnung“',
+        'Waren gestern und heute Tropennächte? → „Warnstufe 1“',
+        'Fehlt einer der letzten drei Werte? → „unbekannt“',
+        'Waren alle drei letzten Nächte Tropennächte? → „Warnstufe 2“',
+    )
+    p = slide('U08-Q11', 'Anordnungsfrage · JiTT zu Unit 08',
+              'Wortlaut und Ausgangsreihenfolge aus der ILIAS-Vorschau des Semesterkurstests. Die Reihenfolge entscheidet, welche Warnstufe bei mehreren gleichzeitig erfüllten Bedingungen gilt.', test)
+    text(p, 100, 224, 1400, 190,
+         'Eine Warnung wird in vier Prüfungen entschieden. Der Computer geht sie von oben nach unten durch und nimmt die erste, die zutrifft; danach prüft er nicht weiter. Bringen Sie die Prüfungen in die richtige Reihenfolge, damit jede Lage das passende Ergebnis bekommt.', 24)
+    for index, option in enumerate(q11):
+        y = 432 + index * 88
+        box(p, 100, y, 1400, 75, PALE, GRID)
+        text(p, 131, y + 15, 1340, 52, option, 25)
+
+    p = slide('Musterlösung zu U08-Q11', 'JiTT zu Unit 08 · Reihenfolge der Warnregeln',
+              'Im JiTT erhielten 30 der 45 Versuche für diese Reihenfolge den vollen Punkt. Bei drei Tropennächten sind beide Warnbedingungen erfüllt. Die strengere Bedingung muss deshalb zuerst geprüft werden.', test)
+    for index, item in enumerate((q11[2], q11[3], q11[1], q11[0])):
+        y = 215 + index * 95
+        box(p, 100, y, 1400, 73, PALE)
+        text(p, 125, y + 13, 61, 50, str(index + 1), 25, TEAL, True)
+        text(p, 190, y + 13, 1270, 50, item, 25)
+    text(p, 101, 613, 1385, 170,
+         'Fehlt ein Wert, bleibt die Warnstufe unbekannt. Drei Tropennächte erfüllen auch die Bedingung für Stufe 1. Darum steht Stufe 2 vor Stufe 1. „Keine Warnung“ greift erst, wenn keine der vorherigen Regeln zutrifft.', 26)
 
     p = slide('Wo stehen wir heute im Kurs?', 'Kursfahrplan · Raumdaten',
               'Im farbig hervorgehobenen Kursblock liegt diese Sitzung vor der praktischen Arbeit mit QGIS.', overview)

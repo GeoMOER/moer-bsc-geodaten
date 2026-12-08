@@ -12,7 +12,7 @@ header:
 
 ## Rückblick & Fragen
 
-In Unit 08 stand beim Zählen von Tropennächten der Wert `−999` für eine fehlende Temperaturmessung. Erst mit dieser Information konnte das Programm den Wert richtig behandeln. Auch bei einer Ortsangabe müssen wir wissen, was die Zahlen bedeuten. Zu Beginn besprechen wir die JiTT-Antworten zu Unit 08 und klären offene Fragen.
+In Unit 08 stand beim Zählen von Tropennächten der Wert `−999` für eine fehlende Temperaturmessung. Erst mit dieser Information konnte das Programm den Wert richtig behandeln. Auch bei einer Ortsangabe müssen wir wissen, was die Zahlen bedeuten. Die Kursfolien zeigen die Ergebnisse des JiTT zu Unit 08. Auf die Frage zur Reihenfolge der Warnregeln folgt die begründete Musterlösung. [JiTT-Rückblick auf den Folien 2–4]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=2)
 
 ## Einführung in Lernabschnitt 09
 
@@ -29,7 +29,7 @@ Die Messwerte stammen aus der Rohdatei `Firmaneiplatz_Temperatur_20260916_v1.csv
 
 Durch den Bezug zur Station werden die Temperaturmessungen zu **Geodaten**. Die erste Koordinate bezeichnet die nördliche Breite, die zweite die östliche Länge. Das **Koordinatenreferenzsystem (CRS)** legt fest, wie diese Zahlen einer Position auf der Erde entsprechen. Im Stationsverzeichnis ist dafür **WGS 84** angegeben. [Dokumentierten Stationspunkt auf OpenStreetMap ansehen](https://www.openstreetmap.org/?mlat=50.814287&mlon=8.772181#map=17/50.814287/8.772181).
 
-Die beiden Winkel sind auf Hundertstel-Bogensekunden angegeben. Der vergrößerte Ausschnitt in den Folien zeigt den Rundungsbereich von etwa **31 cm Nord–Süd und 20 cm Ost–West**. Wie genau der Stationsstandort ursprünglich bestimmt wurde, geht aus dem Stationsverzeichnis nicht hervor. [Karte und Ausschnitt in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=8)
+Die beiden Winkel sind auf Hundertstel-Bogensekunden angegeben. Der vergrößerte Ausschnitt in den Folien zeigt den Rundungsbereich von etwa **31 cm Nord–Süd und 20 cm Ost–West**. Wie genau der Stationsstandort ursprünglich bestimmt wurde, geht aus dem Stationsverzeichnis nicht hervor. [Karte und Ausschnitt in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=10)
 
 In diesem Lernabschnitt untersuchen wir, wie wir solche Ortsangaben lesen und prüfen. Anschließend betrachten wir, was mit Flächen und Formen geschieht, wenn wir die gekrümmte Erdoberfläche auf einer ebenen Karte darstellen.
 

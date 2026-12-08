@@ -228,7 +228,7 @@ In den Kartendaten der Folien ist Afrika rund **14-mal so groß wie Grönland**.
 ### 4. Stationsabstand Firmaneiplatz–Neuhöfe
 {: id="stationsabstand-firmaneiplatz-neuhöfe"}
 
-Liegen die beiden Temperaturstationen **weniger als 4 km Luftlinie** auseinander? Aus denselben dokumentierten Stationskoordinaten ergeben sich je nach Projektion unterschiedliche Abstände in der Kartenebene. [Stationen auf der Aufgabenfolie]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=26)
+Liegen die beiden Temperaturstationen **weniger als 4 km Luftlinie** auseinander? Aus denselben dokumentierten Stationskoordinaten ergeben sich je nach Projektion unterschiedliche Abstände in der Kartenebene. [Stationen auf der Aufgabenfolie]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=28)
 
 | Karten-CRS | Abstandsberechnung im jeweiligen Kartengitter |
 |---|---:|
@@ -240,7 +240,7 @@ Prüfen Sie in den beiden EPSG-Einträgen den Verwendungszweck unter „Scope“
 <details markdown="block">
 <summary>Entscheidung und Kontrollwert anzeigen</summary>
 
-Die Stationen liegen innerhalb der 4-km-Grenze. **Rund 3,75 km** aus UTM 32N passen zur Frage nach dem lokalen Stationsabstand. Der unabhängig berechnete Abstand auf dem WGS-84-Erdellipsoid beträgt **3,752 km**. Web Mercator verwendet ebenfalls Meter und streckt hier den ebenen Abstand. Unter „Scope“ finden Sie für UTM 32N Vermessung und topographische Kartierung („Engineering survey, topographic mapping“), für Web Mercator die Darstellung von Webkarten („Web mapping and visualisation“). [Vergleich der Abstände in den Folien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=27)
+Die Stationen liegen innerhalb der 4-km-Grenze. **Rund 3,75 km** aus UTM 32N passen zur Frage nach dem lokalen Stationsabstand. Der unabhängig berechnete Abstand auf dem WGS-84-Erdellipsoid beträgt **3,752 km**. Web Mercator verwendet ebenfalls Meter und streckt hier den ebenen Abstand. Unter „Scope“ finden Sie für UTM 32N Vermessung und topographische Kartierung („Engineering survey, topographic mapping“), für Web Mercator die Darstellung von Webkarten („Web mapping and visualisation“). [Vergleich der Abstände in den Folien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=29)
 
 </details>
 

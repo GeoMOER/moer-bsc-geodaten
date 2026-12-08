@@ -96,7 +96,7 @@ In der Abbildung gilt **x = Länge und y = Breite**. Punkt **A** beschreibt den 
 
 [![Im WGS-84-Gradgitter liegt A am Firmaneiplatz. Bei B haben die beiden Winkel ihre Plätze getauscht. Beide Winkelpaare liegen im erlaubten Wertebereich.]({{ '/assets/images/unit09/achsenreihenfolge.svg' | relative_url }})]({{ '/assets/images/unit09/achsenreihenfolge.svg' | relative_url }})
 
-Die Winkel allein lassen den Fehler bei B nicht erkennen. Beide liegen in den erlaubten Bereichen. Die erwartete Lage bei Marburg liefert die Gegenprobe. [Karten A und B in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=13)
+Die Winkel allein lassen den Fehler bei B nicht erkennen. Beide liegen in den erlaubten Bereichen. Die erwartete Lage bei Marburg liefert die Gegenprobe. [Karten A und B in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=15)
 
 ## Dezimalgrad und Grad-Minuten-Sekunden
 
@@ -135,7 +135,7 @@ Die Angabe `−23.55° S` wäre daher doppeldeutig beziehungsweise unnötig dopp
 
 Runden wir die dokumentierten Stationskoordinaten auf zwei Nachkommastellen, erhalten wir **50,81° N und 8,77° O**. Die Rundung kann den Wert je Achse um bis zu 0,005° verschieben. Die möglichen Ausgangswerte liegen im Rechteck zwischen **50,805° und 50,815° N** sowie **8,765° und 8,775° O**. In Marburg ist dieses Rechteck ungefähr **1,11 km Nord–Süd und 0,70 km Ost–West** groß. Der gerundete Kartenpunkt liegt rund **500 m** vom dokumentierten Stationspunkt entfernt.
 
-Der Rundungsbereich ergibt sich aus der Schreibweise. Wie genau der Standort bei der Erfassung bestimmt wurde, bleibt offen. Beim 100-m-Umkreis für die Versiegelung können durch die Rundung ganz andere Flächen in die Auswertung fallen. [Rundungsrechteck in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=15) · [Versiegelung in Unit 06]({{ '/unit06/unit06-05_assignment.html' | relative_url }})
+Der Rundungsbereich ergibt sich aus der Schreibweise. Wie genau der Standort bei der Erfassung bestimmt wurde, bleibt offen. Beim 100-m-Umkreis für die Versiegelung können durch die Rundung ganz andere Flächen in die Auswertung fallen. [Rundungsrechteck in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=17) · [Versiegelung in Unit 06]({{ '/unit06/unit06-05_assignment.html' | relative_url }})
 
 ## Koordinaten benötigen ein Bezugssystem
 
