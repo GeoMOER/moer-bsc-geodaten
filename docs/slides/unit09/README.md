@@ -1,6 +1,6 @@
 # Unit 09 – Folien für die Präsenzsitzung
 
-Wie kommt die Niederschlagsstation Wiesenweg auf die Karte? Die fiktive Station aus Unit 07 führt durch die Präsenzsitzung für Bachelor und Lehramt.
+Wie kommt die Temperaturstation Firmaneiplatz auf die Karte? Die Messreihe aus dem Marburger Sensorprojekt verbindet die Units 03–06 mit der Präsenzsitzung für Bachelor und Lehramt.
 
 - [PowerPoint bearbeiten und präsentieren](unit09_praesenz.pptx)
 - [PDF der Folien](unit09_praesenz.pdf)
@@ -8,11 +8,13 @@ Wie kommt die Niederschlagsstation Wiesenweg auf die Karte? Die fiktive Station 
 
 ## Für die Sitzung
 
-Nach dem Titel folgt eine austauschbare JiTT-Folie zu Unit 08. Folie 3 nennt die fünf Lernziele, Folie 4 den Ablauf. Der fachliche Einstieg auf Folie 5 zeigt die Angaben zur Station Wiesenweg aus der Methodenbeschreibung von Unit 07 als Tabelle.
+Auf den Titel und die austauschbare JiTT-Folie zu Unit 08 folgt auf Folie 3 der Kursfahrplan. Die drei [Leitfragen aus der HTML-Unit](https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html#in-dieser-lerneinheit-) stehen auf Folie 4 direkt vor den Lernzielen mit Ablauf. Den Einstieg bilden vier Temperaturmessungen vom 9.–12. Juli 2026 mit WGS-84-Koordinaten aus dem Stationsverzeichnis. Die Temperaturtabelle, die Stationskarte in OpenStreetMap, das Gradnetz und die beiden Karten zum Achsentausch verwenden Grad, Bogenminuten und Bogensekunden. Auf der Stationskarte sind der dokumentierte Messort und der vergrößerte Rundungsbereich der Angabe auf 0,01 Bogensekunden eingezeichnet. Für den Vergleich des Achsentauschs ist A der Firmaneiplatz und B der Punkt mit vertauschten Winkelwerten. Danach führt Folie 14 Dezimalgrad ein. Folie 15 zeigt das Rundungsrechteck zur Angabe auf zwei Nachkommastellen und beide Kartenpunkte.
 
-Es gibt zwei zusammenhängende Arbeitsphasen. Auf Folie 10 erstellen die Studierenden zu zweit ein Prüfprotokoll für fünf Ortsangaben (12 Minuten). Auf Folie 19 schreiben sie eine Arbeitsanweisung für eine Entfernungsmessung zwischen drei Stationen und klären einen fehlerhaften Export (15 Minuten). Während jeder Arbeitsphase bleibt die vollständige Aufgabe mit den nötigen Daten sichtbar. Die anschließenden Folien zeigen die begründeten Ergebnisse.
+Für die erste Partnerphase genügen Papier und die projizierte Folie. Auf Folien 16–18 erstellen die Paare in zwölf Minuten ein Prüfprotokoll für fünf Ortsangaben. Zeigen Sie die leere Zieltabelle vorab und lassen Sie während der Arbeit die Ausgangsdaten und Prüfkriterien stehen. Zwei Paare erläutern unterschiedliche Fehlerfälle. Anschließend prüfen alle ihre fünf Zeilen an der Lösung.
 
-Die Sitzung endet auf Folie 22 mit dem JiTT-Hinweis und dem Ausblick auf QGIS. Folien 23 und 24 dienen zum Nachlesen. Die Notizen verweisen auf die [HTML-Einheit](https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html).
+Auf Folien 26–27 recherchieren die Paare in zehn Minuten im Browser. Eine Karte zeigt Firmaneiplatz und Neuhöfe. Zwei Werte für denselben Stationsabstand führen zu unterschiedlichen Entscheidungen an der 4-km-Grenze. Die Paare prüfen den Verwendungszweck von UTM 32N und Web Mercator in den EPSG-Einträgen und halten ihre Empfehlung in zwei Sätzen fest. Im Plenum nennt ein Paar die Entscheidung, ein zweites den Beleg. Das Balkendiagramm und der geodätische Kontrollwert erklären die Auflösung. Die Links stehen auf der Folie und in der [Kursübersicht](https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html#organisatorisches).
+
+Folie 28 zeigt in einer Grafik den Weg von der Datei über das zugewiesene CRS zu den umgerechneten Meterkoordinaten. Auf Folie 29 fasst die Take-home-Message zusammen, wie Raumbezug, Koordinatenprüfung und Kartenwahl zusammenwirken. Mit Folie 30 endet die Sitzung. Folie 31 dient zum Nachlesen.
 
 ## Bearbeitung und Export
 
@@ -25,3 +27,9 @@ Der [Builder](build_slides.py) benötigt LibreOffice und dessen Python-UNO-Anbin
 ```
 
 Der Builder erzeugt PowerPoint und fachliche Notizen neu. Er öffnet die gespeicherte PowerPoint für den PDF-Export erneut und legt dieselbe Datei als [PDF für die Kursseite](../../assets/pdfs/Geodaten_Slides_Unit09.pdf) ab. Direkte PowerPoint-Änderungen vor einem erneuten Lauf in den Builder übertragen oder separat sichern.
+
+Die drei ergänzenden Karten sind als PNG eingebettet. Für eine Neuzeichnung erwartet [build_maps.py](build_maps.py) in einem als Argument übergebenen Ordner die Original-ZIP-Dateien von Natural Earth mit den Verwaltungseinheiten (1:50 Mio.) sowie Orten und Flüssen (1:10 Mio.). Verwendet werden GeoPandas, Matplotlib, PyProj und Shapely. [Natural Earth – Kartendaten](https://www.naturalearthdata.com/downloads/)
+
+Die Karte zum Firmaneiplatz ist ein statischer OpenStreetMap-Export (8,751°–8,790° O und 50,8025°–50,817° N, Exportmaßstab 1:9 000). Die Markierungen und das Rundungsrechteck sind bearbeitbare PowerPoint-Formen. [Stationspunkt](https://www.openstreetmap.org/?mlat=50.814287&mlon=8.772181#map=17/50.814287/8.772181) · [Lizenz und Quellen](https://www.openstreetmap.org/copyright)
+
+Die Karte zur Abstandsaufgabe verwendet einen statischen OpenStreetMap-Export (8,719°–8,806° O und 50,788°–50,820° N, Exportmaßstab 1:21 500). Die beiden Markierungen stammen aus den dokumentierten WGS-84-Koordinaten des Sensorprojekts. [Lizenz und Quellen](https://www.openstreetmap.org/copyright)

@@ -377,7 +377,7 @@ def build():
              ('Ergebnis festhalten','Lesen Sie die quell_id der markierten Zeile ab. Ein Beispiel ist 23608 beim Mühlgraben.')],y=348,gap=151)
 
     p=slide('Was steht in den Layereigenschaften?', 'Praxis · Eigenschaften vergleichen',
-        'Die Ausdehnung nennt die Grenzen des Datenbestands im Koordinatenraum des Layers. Die vollständigen Gewässerlinien können über den Rasterausschnitt hinausreichen.',
+        'Zuerst die beiden Layer prüfen. Fragen Sie dann, welches CRS für die Kartenanzeige in Grad zu ändern ist. Stellen Sie in der Demo das Projekt kurz auf EPSG:4326. Vergleichen Sie die Statusleiste mit den Eigenschaften von gewaesser: Layer-CRS EPSG:25832 und Ausdehnung in Metern bleiben erhalten. Die Gewässer bleiben über dem Gelände ausgerichtet. Für die Zuweisung eines Layer-CRS wäre eine gesicherte Angabe zur Quelldatei nötig. Stellen Sie vor dem Speichern wieder EPSG:25832 als Projekt-CRS ein.',
         qgis+'\n'+core)
     text(p,95,217,1410,83,'Rechtsklick auf den Layer → Eigenschaften → Information',24,TEAL,True)
     table(p,['Für jeden Layer','Woran erkennen Sie das Ergebnis?'],[
@@ -385,8 +385,9 @@ def build():
         ['Datenmodell','Vektorgeometrie oder Raster mit Zellgröße.'],
         ['Layer-CRS','Name des Bezugssystems und EPSG-Code.'],
         ['Ausdehnung','Kleinste und größte x- und y-Koordinate.']],
-        [460,970],y=311,row_h=84,size=21)
-    text(p,95,747,1405,74,'Vergleichen Sie beide Ausdehnungen. Die Gewässerlinien reichen über das Raster hinaus.',20,TEAL,True)
+        [460,970],y=300,row_h=70,size=20)
+    text(p,95,678,1405,59,'Vergleichen Sie beide Ausdehnungen. Die Gewässer reichen über das Raster hinaus.',18)
+    text(p,95,748,1405,83,'Die Karte soll in Grad angezeigt werden. Welches CRS ändern Sie: das des Gewässerlayers oder das des Projekts?',19,TEAL,True)
 
     p=slide('Kontrollen dokumentieren', 'Praxis · processing_notes.md',
         'Projekt, Datenquelle, Modell, Layer-CRS und räumliche Ausdehnung werden für den späteren Wiedergebrauch im Paketprotokoll dokumentiert.',

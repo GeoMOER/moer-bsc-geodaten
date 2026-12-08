@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="650" viewBox="0 0 640 650" role="img" aria-labelledby="title description">
 <title id="title">Gleiche Zahlen, anderer Ort</title>
-<desc id="description">Im gleichen lon/lat-Gitter liegt A bei 8,77 Grad Ost und 50,81 Grad Nord. Nach Vertauschen liegt B bei 50,81 Grad Ost und 8,77 Grad Nord. Beide Paare sind formal gültig.</desc>
+<desc id="description">A liegt bei 8° 46′ 19,85″ Ost und 50° 48′ 51,43″ Nord am Firmaneiplatz. B liegt nach dem Achsentausch bei 50° 48′ 51,43″ Ost und 8° 46′ 19,85″ Nord. Beide Paare sind formal gültig.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#263238"/></marker></defs>
 <rect width="640" height="100%" fill="#f7f8fa"/>
 <g font-family="sans-serif" fill="#263238">
@@ -36,16 +36,16 @@
 <text x="68" y="158" font-size="22" font-weight="400" fill="#263238" text-anchor="end">60°</text>
 <text x="80" y="125" font-size="24" font-weight="700" fill="#263238" text-anchor="start">Breite (Nord)</text>
 <text x="370" y="520" font-size="24" font-weight="700" fill="#263238" text-anchor="start">Länge (Ost)</text>
-<path d="M150.16 450L150.16 195.95" fill="none" stroke="#1565a7" stroke-width="2" stroke-dasharray="8 6"/>
-<path d="M80 195.95L150.16 195.95" fill="none" stroke="#1565a7" stroke-width="2" stroke-dasharray="8 6"/>
-<circle cx="150.16" cy="195.95" r="9" fill="#1565a7" stroke="white" stroke-width="2"/>
-<text x="166.16" y="183.95" font-size="27" font-weight="700" fill="#1565a7" text-anchor="start">A</text>
-<path d="M486.48 450L486.48 406.15" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="8 6"/>
-<path d="M80 406.15L486.48 406.15" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="8 6"/>
-<circle cx="486.48" cy="406.15" r="9" fill="#b45309" stroke="white" stroke-width="2"/>
-<text x="502.48" y="394.15" font-size="27" font-weight="700" fill="#b45309" text-anchor="start">B</text>
-<text x="24" y="561" font-size="24" font-weight="400" fill="#263238" text-anchor="start">A: (8,77; 50,81) → bei Marburg</text>
-<text x="24" y="593" font-size="24" font-weight="400" fill="#263238" text-anchor="start">B: (50,81; 8,77) → weit entfernt</text>
+<path d="M150.177448 450L150.177448 195.928565" fill="none" stroke="#1565a7" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M80 195.928565L150.177448 195.928565" fill="none" stroke="#1565a7" stroke-width="2" stroke-dasharray="8 6"/>
+<circle cx="150.177448" cy="195.928565" r="9" fill="#1565a7" stroke="white" stroke-width="2"/>
+<text x="166.177448" y="183.928565" font-size="27" font-weight="700" fill="#1565a7" text-anchor="start">A</text>
+<path d="M486.514296 450L486.514296 406.139095" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M80 406.139095L486.514296 406.139095" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="8 6"/>
+<circle cx="486.514296" cy="406.139095" r="9" fill="#b45309" stroke="white" stroke-width="2"/>
+<text x="502.514296" y="394.139095" font-size="27" font-weight="700" fill="#b45309" text-anchor="start">B</text>
+<text x="24" y="561" font-size="24" font-weight="400" fill="#263238" text-anchor="start">A: (8° 46′ 19,85″; 50° 48′ 51,43″) → Firmaneiplatz</text>
+<text x="24" y="593" font-size="24" font-weight="400" fill="#263238" text-anchor="start">B: (50° 48′ 51,43″; 8° 46′ 19,85″) → weit entfernt</text>
 <text x="24" y="625" font-size="24" font-weight="400" fill="#263238" text-anchor="start">Achsen prüfen, nicht nur Wertebereiche.</text>
 </g>
 </svg>

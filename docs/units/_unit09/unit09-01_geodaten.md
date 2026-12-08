@@ -4,8 +4,8 @@ published: true
 toc: true
 header:
   image: assets/images/unit09/DataSwamp_Stage09.png
-  image_description: "Breiter Blick auf Europa auf einer gekrümmten Erde mit feinem Koordinatengitter und markiertem Ort"
-  caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
+  image_description: "Gezeichnetes Gewässer zwischen zwei Ufern. Auf dem Wasser treiben verschiedene Dateisymbole."
+  caption: "Vom Datensumpf zum Datensee."
 ---
 
 <!-- Introtext: Verbindung zu den zuvor behandelten Tabellen und Dateien herstellen. -->
@@ -15,6 +15,8 @@ header:
 In den bisherigen Lerneinheiten haben wir Daten vor allem als Einträge in Tabellen kennengelernt. Eine Tabelle kann beispielsweise den Namen einer Messstation, das Datum einer Messung und die gemessene Temperatur enthalten. Für viele geographische Fragestellungen benötigen wir jedoch noch eine weitere Information: **Wo wurde die Temperatur gemessen?**
 
 Enthalten Daten einen Bezug zu einem Ort oder einem räumlichen Objekt, sprechen wir von **Geodaten**. Dieser Raumbezug ermöglicht es uns, die Daten auf einer Karte darzustellen und räumliche Fragen zu beantworten.
+
+Das Beispiel aus der Sitzung ist die Temperaturreihe am Firmaneiplatz. Der Stationsname verknüpft die Messungen mit den Koordinaten dieses einen Standorts. Sie finden die Originalzeilen und die Karte in der [Einführung zu Unit 09](unit09-00_overview.html#einführung-in-lernabschnitt-09). Die folgende Skizze zeigt das Prinzip an drei vereinfachten Beobachtungen.
 
 > **Merksatz:** Geodaten sind Daten, die Informationen über die Lage, Form oder räumliche Ausdehnung von Objekten und Phänomenen enthalten.
 
@@ -47,7 +49,7 @@ Geodaten verbinden in der Regel zwei Arten von Informationen:
 1. **räumliche Informationen** beschreiben, wo sich etwas befindet oder welche Form es besitzt,
 2. **Sachdaten** beschreiben die Eigenschaften dieses Ortes oder Objektes.
 
-Betrachten wir eine Wetterstation als Beispiel. Ihre Koordinaten beschreiben die Lage. Der Name der Station, die Höhe über dem Meeresspiegel und die gemessene Temperatur sind Sachdaten. In einem Geoinformationssystem können beide Informationsarten miteinander verknüpft werden.
+Am Firmaneiplatz beschreiben die Stationskoordinaten die Lage. Stationsname, Höhe und Temperatur sind Sachdaten. In einem Geoinformationssystem können wir beide Informationsarten verknüpfen. Die folgende Beispieltabelle zeigt zusätzlich, wie sich Messwerte zweier Standorte unterscheiden lassen.
 
 | station_id | name | temperatur | breite | länge |
 |---|---|---:|---:|---:|

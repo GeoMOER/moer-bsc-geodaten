@@ -142,7 +142,7 @@ https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
 
 ## 20 · Was steht in den Layereigenschaften?
 
-Die Ausdehnung nennt die Grenzen des Datenbestands im Koordinatenraum des Layers. Die vollständigen Gewässerlinien können über den Rasterausschnitt hinausreichen.
+Zuerst die beiden Layer prüfen. Fragen Sie dann, welches CRS für die Kartenanzeige in Grad zu ändern ist. Stellen Sie in der Demo das Projekt kurz auf EPSG:4326. Vergleichen Sie die Statusleiste mit den Eigenschaften von gewaesser: Layer-CRS EPSG:25832 und Ausdehnung in Metern bleiben erhalten. Die Gewässer bleiben über dem Gelände ausgerichtet. Für die Zuweisung eines Layer-CRS wäre eine gesicherte Angabe zur Quelldatei nötig. Stellen Sie vor dem Speichern wieder EPSG:25832 als Projekt-CRS ein.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html

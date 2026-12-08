@@ -4,15 +4,15 @@ published: true
 toc: true
 header:
   image: assets/images/unit09/DataSwamp_Stage09.png
-  image_description: "Breiter Blick auf Europa auf einer gekrümmten Erde mit feinem Koordinatengitter und markiertem Ort"
-  caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
+  image_description: "Gezeichnetes Gewässer zwischen zwei Ufern. Auf dem Wasser treiben verschiedene Dateisymbole."
+  caption: "Vom Datensumpf zum Datensee."
 ---
 
 <!-- Introtext: An die vorherige Unterseite zu geographischen Koordinaten anknüpfen. -->
 
 ## Dieselbe Position, andere Zahlen
 
-Auf der vorherigen Seite haben wir die Position Marburgs ungefähr durch das Koordinatenpaar `(8.77, 50.81)` beschrieben. In einem anderen Datensatz kann derselbe Ort jedoch Koordinatenwerte besitzen, die aus sechs oder sieben Ziffern bestehen. Beide Angaben können richtig sein – sie verwenden lediglich unterschiedliche **Koordinatenreferenzsysteme**.
+Auf der vorherigen Seite führte die Rundung der Stationskoordinaten zum Kartenpunkt `(8.77, 50.81)` in der Reihenfolge Länge, Breite. In einem anderen Datensatz kann derselbe **gerundete Kartenpunkt** in Metern beschrieben sein. Die Zahlen unterscheiden sich, weil sie sich auf unterschiedliche **Koordinatenreferenzsysteme** beziehen.
 
 Ein Koordinatenpaar ist daher nur dann eindeutig interpretierbar, wenn bekannt ist, auf welches räumliche Bezugssystem es sich bezieht.
 
@@ -107,11 +107,11 @@ WGS 84 eignet sich gut für die Speicherung und den Austausch weltweiter Positio
 
 ## UTM
 
-Das **Universal Transverse Mercator System**, kurz **UTM**, teilt die Erde in 60 jeweils 6 Längengrade breite Zonen. Für jede Zone wird eine passende Projektion verwendet. Dadurch bleiben die Verzerrungen innerhalb einer Zone vergleichsweise klein.
+Das **Universal Transverse Mercator System**, kurz **UTM**, gliedert das Gebiet zwischen 80° Süd und 84° Nord in 60 Zonen. Eine Zone ist in der Regel 6 Längengrade breit. Für jede Zone wird eine passende Projektion verwendet. Dadurch bleiben die Verzerrungen innerhalb einer Zone vergleichsweise klein.
 
 Deutschland liegt überwiegend in den UTM-Zonen 32 und 33. Marburg befindet sich in **Zone 32N**.
 
-UTM-Koordinaten werden in Metern angegeben. Dadurch können Entfernungen innerhalb der geeigneten Zone anschaulich interpretiert und berechnet werden. Für amtliche Geodaten in Deutschland wird häufig **ETRS89 / UTM** verwendet.
+Eine Koordinateneinheit im UTM-Gitter entspricht einem **Meter**. Bei gleichem Nordwert liegen die Ostwerte 483 795 und 483 895 im Gitter **100 m** auseinander. Innerhalb der passenden Zone sind lokale Strecken nur wenig verzerrt. Für amtliche Geodaten in Deutschland wird häufig **ETRS89 / UTM** verwendet.
 
 > **Achtung:** „UTM“ allein reicht als Angabe nicht aus. Auch Zone, Nord- oder Südhalbkugel und geodätisches Referenzsystem müssen bekannt sein.
 
@@ -155,7 +155,7 @@ Als einfache Orientierung für diesen Kurs gilt:
 
 ## CRS zuweisen oder Daten transformieren?
 
-Bei der Arbeit mit Geodaten sind zwei Vorgänge zu unterscheiden:
+Die Beispieldatei aus den Folien enthält nur die Winkelwerte des gerundeten Kartenpunkts `(8.77, 50.81)`. Das Datenblatt nennt WGS 84 und gibt die Reihenfolge Länge, Breite an.
 
 ### CRS zuweisen
 
@@ -169,7 +169,7 @@ Beim **Transformieren** oder **Reprojizieren** werden die Koordinaten von einem 
 
 | Vorgang | Koordinatenwerte | räumliche Position | Zweck |
 |---|---|---|---|
-| CRS zuweisen | bleiben gleich | wird neu interpretiert | vorhandenes CRS korrekt angeben |
+| CRS zuweisen | bleiben gleich | lässt sich mit dem belegten CRS bestimmen | vorhandenes CRS korrekt angeben |
 | transformieren | ändern sich | bleibt gleich | Daten in ein anderes CRS überführen |
 
 > **Häufiger Fehler:** Ein falsches CRS lässt sich nicht dadurch reparieren, dass nacheinander verschiedene Systeme ausprobiert werden. Zuerst muss anhand der Datenquelle, der Metadaten und der Werte ermittelt werden, welches CRS die Koordinaten tatsächlich besitzen.
@@ -177,6 +177,8 @@ Beim **Transformieren** oder **Reprojizieren** werden die Koordinaten von einem 
 [![Zuweisen ergänzt bei unveränderten Zahlen das aus Metadaten bekannte EPSG:4326. Transformieren nach EPSG:25832 rechnet 8,77 und 50,81 Grad in gerundet 483 795 und 5 628 722 Meter um. Gradwerte nur als Meter zu etikettieren ist falsch.]({{ '/assets/images/unit09/zuweisen-transformieren.svg' | relative_url }})]({{ '/assets/images/unit09/zuweisen-transformieren.svg' | relative_url }})
 
 *Verfolgen Sie Zahlen und CRS-Angabe getrennt: Beim korrekten Zuweisen bleibt das Zahlenpaar erhalten; beim Transformieren bleibt der Ort erhalten. Das Zahlenbeispiel verwendet x, y und ist auf ganze Meter gerundet.*
+
+In Unit 10 legen wir in QGIS Gewässer und Geländehöhen für Marburg übereinander. Beim Gewässerlayer prüfen Sie, wie QGIS die Karte nach einem Wechsel des Projekt-CRS anzeigt. Unter den Layereigenschaften steht weiterhin das CRS der gespeicherten Gewässerdaten. [Projekt- und Layer-CRS in Unit 10 vergleichen]({{ '/unit10/unit10-02_qgigs.html' | relative_url }}#eigenschaften-und-crs-eines-layers-prüfen)
 
 ## Typische CRS-Probleme erkennen
 
@@ -220,6 +222,27 @@ Für eine verlässliche Kartendarstellung brauchen wir für jeden Datensatz die 
 ### 3. Projektionen vergleichen
 
 Im [Vergleich der Kartenprojektionen](#jede-kartenprojektion-verzerrt) vergrößert World Mercator die eingezeichnete Referenzfläche bei 70° Nord gegenüber der am Äquator. Equal Earth erhält das Flächenverhältnis, dabei verändern sich die Formen der Umrisse. Wer die Größen verschiedener Länder vergleichen möchte, kann daher eine flächentreue Karte verwenden. Aus den gezeichneten Flächen auf einer Mercator-Karte lässt sich dieser Vergleich nicht zuverlässig ablesen.
+
+In den Kartendaten der Folien ist Afrika rund **14-mal so groß wie Grönland**. In World Mercator erscheinen beide auf der Karte ähnlich groß. Equal Earth gibt das Flächenverhältnis wieder. [Kartenvergleich aus den Folien]({{ '/slides/unit09/assets/afrika-groenland-projektionen.png' | relative_url }})
+
+### 4. Stationsabstand Firmaneiplatz–Neuhöfe
+{: id="stationsabstand-firmaneiplatz-neuhöfe"}
+
+Liegen die beiden Temperaturstationen **weniger als 4 km Luftlinie** auseinander? Aus denselben dokumentierten Stationskoordinaten ergeben sich je nach Projektion unterschiedliche Abstände in der Kartenebene. [Stationen auf der Aufgabenfolie]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=26)
+
+| Karten-CRS | Abstandsberechnung im jeweiligen Kartengitter |
+|---|---:|
+| [ETRS89 / UTM 32N (EPSG:25832)](https://epsg.io/25832) | 3,75 km |
+| [Web Mercator (EPSG:3857)](https://epsg.io/3857) | 5,93 km |
+
+Prüfen Sie in den beiden EPSG-Einträgen den Verwendungszweck unter „Scope“. Welcher Abstand gehört in den Bericht?
+
+<details markdown="block">
+<summary>Entscheidung und Kontrollwert anzeigen</summary>
+
+Die Stationen liegen innerhalb der 4-km-Grenze. **Rund 3,75 km** aus UTM 32N passen zur Frage nach dem lokalen Stationsabstand. Der unabhängig berechnete Abstand auf dem WGS-84-Erdellipsoid beträgt **3,752 km**. Web Mercator verwendet ebenfalls Meter und streckt hier den ebenen Abstand. Unter „Scope“ finden Sie für UTM 32N Vermessung und topographische Kartierung („Engineering survey, topographic mapping“), für Web Mercator die Darstellung von Webkarten („Web mapping and visualisation“). [Vergleich der Abstände in den Folien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=27)
+
+</details>
 
 ## Zusammenfassung
 

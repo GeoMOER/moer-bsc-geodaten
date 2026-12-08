@@ -165,10 +165,10 @@ def unit09():
     f.text(point_x + 17, point_y - 13, '(3, 5)', 29, True)
     f.save()
 
-    f = Figure(9, 'grad-minuten-sekunden', 431, 'Wo liegt 50° 48′ 36″ N?',
+    f = Figure(9, 'grad-minuten-sekunden', 431, 'Wo liegt 50° 48′ 51,43″ N?',
                'Die obere Skala reicht von 50 bis 51 Grad Nord. Der Ausschnitt zwischen '
                '50 Grad 48 Minuten und 50 Grad 49 Minuten ist darunter vergrößert. '
-               'Die Markierung bei 36 von 60 Bogensekunden entspricht 50,81 Grad Nord.')
+               'Die Markierung bei 51,43 von 60 Bogensekunden entspricht ungefähr 50,81429 Grad Nord.')
     left, right = 60, 580
     span = right - left
     minute_start = left + span * 48 / 60
@@ -186,20 +186,20 @@ def unit09():
             length = 13 if tick % 10 == 0 else 6
             f.line(x, y_axis, x, y_axis - length)
     f.line(minute_start, 157, minute_end, 157, BLUE, 7)
-    marker = left + span * 36 / 60
+    marker = left + span * 51.43 / 60
     f.line(marker, 209, marker, 243, ORANGE, 4)
     f.circle(marker, 226, 7, ORANGE)
     f.text(left, 260, '50° 48′ N', 23, anchor='start')
     f.text(right, 260, '50° 49′ N', 23, anchor='end')
-    f.text(marker, 293, '36″', 27, True, ORANGE, anchor='middle')
+    f.text(marker, 293, '51,43″', 27, True, ORANGE, anchor='middle')
     f.text(24, 343, '48′ = (48 / 60)° = 0,80°', 24)
-    f.text(24, 377, '36″ = (36 / 3600)° = 0,01°', 24)
-    f.text(24, 415, '50° + 0,80° + 0,01° = 50,81° N', 27, True, BLUE)
+    f.text(24, 377, '51,43″ = (51,43 / 3600)° ≈ 0,01429°', 24)
+    f.text(24, 415, '50° + (48 / 60)° + (51,43 / 3600)° ≈ 50,81429° N', 23, True, BLUE)
     f.save()
 
     f=Figure(9,'achsenreihenfolge',650,'Gleiche Zahlen, anderer Ort',
-             'Im gleichen lon/lat-Gitter liegt A bei 8,77 Grad Ost und 50,81 Grad Nord. '
-             'Nach Vertauschen liegt B bei 50,81 Grad Ost und 8,77 Grad Nord. Beide Paare sind formal gültig.')
+             'A liegt bei 8° 46′ 19,85″ Ost und 50° 48′ 51,43″ Nord am Firmaneiplatz. '
+             'B liegt nach dem Achsentausch bei 50° 48′ 51,43″ Ost und 8° 46′ 19,85″ Nord. Beide Paare sind formal gültig.')
     f.text(24,80,'WGS 84 · x = Länge, y = Breite',24)
     for value in range(0,61,10):
         x=80+value*8; y=450-value*5
@@ -209,12 +209,12 @@ def unit09():
         f.text(68,y+8,f'{value}°',22,anchor='end')
     f.text(80,125,'Breite (Nord)',24,True)
     f.text(370,520,'Länge (Ost)',24,True)
-    for lon,lat,label,col in [(8.77,50.81,'A',BLUE),(50.81,8.77,'B',ORANGE)]:
+    for lon,lat,label,col in [(8.772181,50.814287,'A',BLUE),(50.814287,8.772181,'B',ORANGE)]:
         x=80+lon*8; y=450-lat*5
         f.line(x,450,x,y,col,2,True); f.line(80,y,x,y,col,2,True)
         f.circle(x,y,9,col); f.text(x+16,y-12,label,27,True,fill=col)
-    f.lines(24,561,['A: (8,77; 50,81) → bei Marburg',
-                     'B: (50,81; 8,77) → weit entfernt',
+    f.lines(24,561,['A: (8° 46′ 19,85″; 50° 48′ 51,43″) → Firmaneiplatz',
+                     'B: (50° 48′ 51,43″; 8° 46′ 19,85″) → weit entfernt',
                      'Achsen prüfen, nicht nur Wertebereiche.'])
     f.save()
 

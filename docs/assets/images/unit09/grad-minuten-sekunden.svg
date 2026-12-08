@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="431" viewBox="0 0 640 431" role="img" aria-labelledby="title description">
-<title id="title">Wo liegt 50° 48′ 36″ N?</title>
-<desc id="description">Die obere Skala reicht von 50 bis 51 Grad Nord. Der Ausschnitt zwischen 50 Grad 48 Minuten und 50 Grad 49 Minuten ist darunter vergrößert. Die Markierung bei 36 von 60 Bogensekunden entspricht 50,81 Grad Nord.</desc>
+<title id="title">Wo liegt 50° 48′ 51,43″ N?</title>
+<desc id="description">Die obere Skala reicht von 50 bis 51 Grad Nord. Der Ausschnitt zwischen 50 Grad 48 Minuten und 50 Grad 49 Minuten ist darunter vergrößert. Die Markierung bei 51,43 von 60 Bogensekunden entspricht ungefähr 50,81429 Grad Nord.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#263238"/></marker></defs>
 <rect width="640" height="100%" fill="#f7f8fa"/>
 <g font-family="sans-serif" fill="#263238">
-<text x="24" y="42" font-size="28" font-weight="700" fill="#263238" text-anchor="start">Wo liegt 50° 48′ 36″ N?</text>
+<text x="24" y="42" font-size="28" font-weight="700" fill="#263238" text-anchor="start">Wo liegt 50° 48′ 51,43″ N?</text>
 <text x="24" y="87" font-size="24" font-weight="400" fill="#263238" text-anchor="start">Ein Grad enthält 60 Bogenminuten.</text>
 <text x="60" y="132" font-size="23" font-weight="400" fill="#263238" text-anchor="start">50° N</text>
 <text x="320.0" y="132" font-size="23" font-weight="400" fill="#263238" text-anchor="middle">50° 30′ N</text>
@@ -135,13 +135,13 @@
 <path d="M571.3333333333333 226L571.3333333333333 220" fill="none" stroke="#263238" stroke-width="2"/>
 <path d="M580.0 226L580.0 213" fill="none" stroke="#263238" stroke-width="2"/>
 <path d="M476.0 157L484.6666666666667 157" fill="none" stroke="#1565a7" stroke-width="7"/>
-<path d="M372.0 209L372.0 243" fill="none" stroke="#b45309" stroke-width="4"/>
-<circle cx="372.0" cy="226" r="7" fill="#b45309" stroke="white" stroke-width="2"/>
+<path d="M505.72666666666663 209L505.72666666666663 243" fill="none" stroke="#b45309" stroke-width="4"/>
+<circle cx="505.72666666666663" cy="226" r="7" fill="#b45309" stroke="white" stroke-width="2"/>
 <text x="60" y="260" font-size="23" font-weight="400" fill="#263238" text-anchor="start">50° 48′ N</text>
 <text x="580" y="260" font-size="23" font-weight="400" fill="#263238" text-anchor="end">50° 49′ N</text>
-<text x="372.0" y="293" font-size="27" font-weight="700" fill="#b45309" text-anchor="middle">36″</text>
+<text x="505.72666666666663" y="293" font-size="27" font-weight="700" fill="#b45309" text-anchor="middle">51,43″</text>
 <text x="24" y="343" font-size="24" font-weight="400" fill="#263238" text-anchor="start">48′ = (48 / 60)° = 0,80°</text>
-<text x="24" y="377" font-size="24" font-weight="400" fill="#263238" text-anchor="start">36″ = (36 / 3600)° = 0,01°</text>
-<text x="24" y="415" font-size="27" font-weight="700" fill="#1565a7" text-anchor="start">50° + 0,80° + 0,01° = 50,81° N</text>
+<text x="24" y="377" font-size="24" font-weight="400" fill="#263238" text-anchor="start">51,43″ = (51,43 / 3600)° ≈ 0,01429°</text>
+<text x="24" y="415" font-size="23" font-weight="700" fill="#1565a7" text-anchor="start">50° + (48 / 60)° + (51,43 / 3600)° ≈ 50,81429° N</text>
 </g>
 </svg>

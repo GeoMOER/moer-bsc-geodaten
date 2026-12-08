@@ -4,8 +4,8 @@ published: true
 toc: true
 header:
   image: assets/images/unit09/DataSwamp_Stage09.png
-  image_description: "Breiter Blick auf Europa auf einer gekrümmten Erde mit feinem Koordinatengitter und markiertem Ort"
-  caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
+  image_description: "Gezeichnetes Gewässer zwischen zwei Ufern. Auf dem Wasser treiben verschiedene Dateisymbole."
+  caption: "Vom Datensumpf zum Datensee."
 ---
 
 <!-- Rückblick: Welche Themeninhalte wurden in der letzten Kurssitzung bearbeitet? Sind Fragen zur letzten Kurssitzung offen geblieben? -->
@@ -16,9 +16,20 @@ In Unit 08 stand beim Zählen von Tropennächten der Wert `−999` für eine feh
 
 ## Einführung in Lernabschnitt 09
 
-Die fiktive Niederschlagsstation „Wiesenweg“ aus der [Methodenbeschreibung in Unit 07]({{ '/unit07/unit07-02_Metadaten.html' | relative_url }}#die-methodenbeschreibung) hat die Ortsangabe **50,81° N, 8,77° O**. Die Beschriftung gibt Auskunft über beide Zahlen. Die erste bezeichnet die nördliche Breite, die zweite die östliche Länge, beide in Grad. Das unbeschriftete Zahlenpaar `50,81 / 8,77` allein verrät das noch nicht.
+Im Marburger Sensorprojekt haben Sie mit Temperaturen der **Station Firmaneiplatz** gearbeitet. In Unit 03 haben Sie die Breitenangabe `50°48'51.43"N` zerlegt. Wir verwenden am Anfang der Sitzung wieder Grad (°), Bogenminuten (′) und Bogensekunden (″). Die beiden Winkel ordnen jeder Temperaturmessung denselben Ort zu. [Textbearbeitung in Unit 03]({{ '/unit03/unit03-02_Textbearbeitung.html' | relative_url }})
 
-Die Niederschlagswerte der Station sind **Geodaten**, weil wir wissen, auf welchen Ort sie sich beziehen. Auch eine Adresse oder ein eindeutig bezeichnetes Gebiet kann diesen Raumbezug herstellen. Um Koordinaten in einer Kartensoftware zuverlässig zu verwenden, brauchen wir außerdem das **Koordinatenreferenzsystem (CRS)**. Es legt fest, wie die Koordinaten einer Position auf der Erde entsprechen. Welches CRS für „Wiesenweg“ gilt, geht aus der Methodenbeschreibung nicht hervor. Diese Angabe müssten wir bei der Datenquelle erfragen.
+| Zeitpunkt | Temperatur | Station | Breite (WGS 84) | Länge (WGS 84) |
+|---|---:|---|---:|---:|
+| 09.07.2026, 02:00 | 23,65 °C | Firmaneiplatz | 50° 48′ 51,43″ N | 8° 46′ 19,85″ O |
+| 10.07.2026, 02:00 | 22,98 °C | Firmaneiplatz | 50° 48′ 51,43″ N | 8° 46′ 19,85″ O |
+| 11.07.2026, 02:00 | 24,57 °C | Firmaneiplatz | 50° 48′ 51,43″ N | 8° 46′ 19,85″ O |
+| 12.07.2026, 02:00 | 25,43 °C | Firmaneiplatz | 50° 48′ 51,43″ N | 8° 46′ 19,85″ O |
+
+Die Messwerte stammen aus der Rohdatei `Firmaneiplatz_Temperatur_20260916_v1.csv`. Die Koordinaten und die Höhe von 187 m ü. NN stammen aus dem Stationsverzeichnis des Sensorprojekts (Nr. 24, Deutschhausstraße 10).
+
+Durch den Bezug zur Station werden die Temperaturmessungen zu **Geodaten**. Die erste Koordinate bezeichnet die nördliche Breite, die zweite die östliche Länge. Das **Koordinatenreferenzsystem (CRS)** legt fest, wie diese Zahlen einer Position auf der Erde entsprechen. Im Stationsverzeichnis ist dafür **WGS 84** angegeben. [Dokumentierten Stationspunkt auf OpenStreetMap ansehen](https://www.openstreetmap.org/?mlat=50.814287&mlon=8.772181#map=17/50.814287/8.772181).
+
+Die beiden Winkel sind auf Hundertstel-Bogensekunden angegeben. Der vergrößerte Ausschnitt in den Folien zeigt den Rundungsbereich von etwa **31 cm Nord–Süd und 20 cm Ost–West**. Wie genau der Stationsstandort ursprünglich bestimmt wurde, geht aus dem Stationsverzeichnis nicht hervor. [Karte und Ausschnitt in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=8)
 
 In diesem Lernabschnitt untersuchen wir, wie wir solche Ortsangaben lesen und prüfen. Anschließend betrachten wir, was mit Flächen und Formen geschieht, wenn wir die gekrümmte Erdoberfläche auf einer ebenen Karte darstellen.
 
@@ -71,21 +82,23 @@ Die ausführlichen Unterseiten ermöglichen außerdem, ...
 
 ## Organisatorisches
 
-Für die Sitzung genügen die Beispiele und Abbildungen auf den Folien. Die praktische Arbeit mit QGIS beginnt in Unit 10.
+Für die erste Partneraufgabe brauchen Sie Papier und Stift für Ihr Prüfprotokoll. Für die Kartenrecherche in der zweiten Partneraufgabe genügen pro Paar ein Gerät mit Browser und eine digitale Notiz. Die praktische Arbeit mit QGIS beginnt in Unit 10.
+
+Für die Aufgabe zum Abstand der Stationen Firmaneiplatz und Neuhöfe vergleichen Sie den Verwendungszweck („Scope“) in den EPSG-Einträgen zu [UTM 32N](https://epsg.io/25832) und [Web Mercator](https://epsg.io/3857). Die Stationen, die 4-km-Grenze und die beiden berechneten Kartenabstände stehen auf der Aufgabenfolie.
 
 Für die freiwillige Vertiefung können Sie im Browser einen öffentlich bekannten Ort in [OpenStreetMap](https://www.openstreetmap.org/){:target="_blank"} suchen oder in [EPSG.io](https://epsg.io/){:target="_blank"} ein Koordinatenreferenzsystem nachschlagen. Ein Dienst kann die Webkarte in einem anderen Koordinatenreferenzsystem darstellen als dem, in dem er die Position eines ausgewählten Ortes ausgibt.
 
 ## Ablauf der Sitzung
 
-Nach dem Rückblick auf Unit 08 beginnen wir mit dem Raumbezug der Station „Wiesenweg“. Wir lesen Koordinatenpaare, prüfen ihre Plausibilität und vergleichen zwei Kartenprojektionen. Zum Schluss wählen wir ein CRS für unterschiedliche Zwecke und klären, was beim Zuweisen und beim Transformieren mit den Koordinaten geschieht. Alle Beispiele werden in der Sitzung eingeführt.
+Nach dem Rückblick auf Unit 08 beginnen wir mit den Temperaturdaten am Firmaneiplatz. Wir lesen Breite und Länge, sehen auf zwei Karten die Folgen eines Achsentauschs und rechnen die Winkel in Dezimalgrad um. Danach prüfen wir die Folgen der Rundung und die Plausibilität von fünf Ortsangaben. Beim Vergleich von Weltkarten und beim Stationsabstand Firmaneiplatz–Neuhöfe entscheiden wir, welche Projektion zur jeweiligen Frage passt. Zum Schluss verfolgen wir an demselben Punkt, was sich beim Zuweisen und beim Transformieren ändert.
 
 ### Schwerpunkt und Umfang
 
 * **Raumbezug erkennen:** Die [vier Fälle aus der Sitzung](unit09-01_geodaten.html#kurze-übung) zeigen, wie unterschiedlich genau eine Ortsangabe sein kann.
-* **Koordinaten prüfen:** An [fünf Zahlenpaaren](unit09-02_koordinaten.html#2-daten-prüfen) können Sie nachvollziehen, wie Achsenreihenfolge, Einheit, Wertebereiche und erwartete Lage zusammenspielen.
-* **CRS auswählen:** Die [drei Verwendungszwecke](unit09-03_projektionen.html#2-ein-crs-auswählen) erklären, wann Winkelkoordinaten, eine regionale Projektion oder eine Webkartenprojektion sinnvoll sind.
+* **Koordinaten lesen und prüfen:** Am Firmaneiplatz verfolgen Sie [Umrechnung und Rundung](unit09-02_koordinaten.html#dezimalgrad-und-grad-minuten-sekunden). An [fünf Zahlenpaaren](unit09-02_koordinaten.html#2-daten-prüfen) prüfen Sie Winkelgrenzen, erwartete Lage und mögliche Datenfehler.
+* **CRS passend zur Frage auswählen:** Der [Vergleich von Afrika und Grönland](unit09-03_projektionen.html#3-projektionen-vergleichen) zeigt Flächenverzerrungen. Am [Stationsabstand](unit09-03_projektionen.html#stationsabstand-firmaneiplatz-neuhöfe) prüfen Sie, wie die Projektion eine Entfernungsangabe beeinflusst.
 
-Die eigenständige Ortsrecherche, das Nachschlagen weiterer CRS und die Umrechnung von Grad-Minuten-Sekunden sind freiwillige Vertiefungen. Zwischen den Terminen beantworten Sie die [JiTT-Fragen zu Unit 09](unit09-04_assignment.html). Weitere Aufgaben aus der Sitzung müssen Sie zu Hause nicht nachholen.
+Eine eigene Ortsrecherche, das Nachschlagen zusätzlicher CRS und weitere Umrechnungen sind freiwillige Vertiefungen. Zwischen den Terminen beantworten Sie die [JiTT-Fragen zu Unit 09](unit09-04_assignment.html). Weitere Aufgaben aus der Sitzung müssen Sie zu Hause nicht nachholen.
 
 
 ## Folien zu dieser Unit

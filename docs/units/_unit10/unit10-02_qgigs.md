@@ -225,6 +225,8 @@ Die Auswahl ist miteinander verknüpft: Ein in der Karte ausgewähltes Feature k
 
 Notieren Sie den EPSG-Code des Layers und vergleichen Sie ihn mit dem Projekt-CRS. Unterschiedliche CRS sind nicht automatisch ein Fehler, solange sie korrekt definiert sind und QGIS sie für die Darstellung transformieren kann.
 
+**Demonstration mit dem Marburger Projekt:** Für eine Kartenanzeige in Grad lässt sich unten rechts das Projekt-CRS auf `EPSG:4326` umstellen. Unter **Eigenschaften → Information** zeigt der Layer `gewaesser` weiterhin `EPSG:25832` und dieselbe Ausdehnung in Metern. QGIS rechnet die Positionen für die Anzeige um. Das Zuweisen eines Layer-CRS ist ein anderer Vorgang: Bei fehlender oder falscher Kennung wird das aus der Quelle belegte CRS angegeben. Für den weiteren Kursweg steht das Projekt wieder auf `EPSG:25832`.
+
 ## Praktische Übung
 
 Sie können den Praxisweg aus der Sitzung in QGIS 3.44.15 mit dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) nachvollziehen. Das Ergebnis ist ein gespeichertes Projekt mit Gewässerlinien und Geländehöhen.

@@ -4,8 +4,8 @@ published: true
 toc: true
 header:
   image: assets/images/unit09/DataSwamp_Stage09.png
-  image_description: "Breiter Blick auf Europa auf einer gekrümmten Erde mit feinem Koordinatengitter und markiertem Ort"
-  caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
+  image_description: "Gezeichnetes Gewässer zwischen zwei Ufern. Auf dem Wasser treiben verschiedene Dateisymbole."
+  caption: "Vom Datensumpf zum Datensee."
 ---
 
 <!-- Introtext: An die vorherige Unterseite zum Raumbezug anknüpfen. -->
@@ -72,43 +72,49 @@ Breiten- und Längengrade bilden gemeinsam ein gedachtes **Gradnetz** um die Erd
 
 An jedem Ort kreuzen sich ein Breitenkreis und ein Meridian. Dadurch lässt sich seine Position durch ein Koordinatenpaar beschreiben.
 
-Marburg liegt ungefähr bei:
+Der **Firmaneiplatz** in Marburg liegt bei **50° 48′ 51,43″ N und 8° 46′ 19,85″ O**. Er liegt nördlich des Äquators und östlich des Nullmeridians.
 
-> **50,81° nördlicher Breite und 8,77° östlicher Länge**
+[![Die schematische Erdkugel markiert den Firmaneiplatz nördlich des Äquators und östlich des Nullmeridians. Seine WGS-84-Koordinaten stehen in Grad, Bogenminuten und Bogensekunden.]({{ '/assets/images/unit09/gradnetz.svg' | relative_url }})]({{ '/assets/images/unit09/gradnetz.svg' | relative_url }})
 
-[![Äquator und Nullmeridian sind im Gradnetz beschriftet. Der Punkt für Marburg liegt nördlich des Äquators und östlich des Nullmeridians.]({{ '/assets/images/unit09/gradnetz.svg' | relative_url }})]({{ '/assets/images/unit09/gradnetz.svg' | relative_url }})
+## Welche Koordinate steht zuerst?
 
-In einer Datentabelle könnte dieselbe Position so gespeichert werden:
+Bei geographischen Koordinaten begegnen uns zwei verbreitete Reihenfolgen:
 
-| ort | latitude | longitude |
-|---|---:|---:|
-| Marburg | 50.81 | 8.77 |
+* in Texten häufig **Breitengrad, Längengrad** beziehungsweise `(lat, lon)`,
+* in vielen GIS-Anwendungen **x, y** beziehungsweise `(Längengrad, Breitengrad)`.
+
+Bei der Station Firmaneiplatz lassen sich die beiden Winkel in beiden Reihenfolgen angeben, solange die Beschriftung dazu passt.
+
+| Reihenfolge | Koordinaten des Firmaneiplatzes |
+|---|---|
+| Breite, Länge `(lat, lon)` | 50° 48′ 51,43″ N und 8° 46′ 19,85″ O |
+| Länge, Breite `(x, y)` | 8° 46′ 19,85″ O und 50° 48′ 51,43″ N |
+
+In der Abbildung gilt **x = Länge und y = Breite**. Punkt **A** beschreibt den Firmaneiplatz. Für Punkt **B** wird der größere Winkel als östliche Länge und der kleinere als nördliche Breite gelesen. B liegt damit im Indischen Ozean vor der Küste Somalias.
+
+> **Kurskonvention:** In Datentabellen und beim späteren GIS-Import schreiben wir geographische Koordinaten als `(longitude, latitude)`, entsprechend `(x, y)`. Diese Reihenfolge ist nicht in allen Standards, Diensten und Programmdialogen identisch. Prüfen Sie daher immer Spaltennamen, Metadaten und die erwartete Achsenreihenfolge der jeweiligen Schnittstelle. Verlassen Sie sich nicht allein auf die Position der Werte.
+
+[![Im WGS-84-Gradgitter liegt A am Firmaneiplatz. Bei B haben die beiden Winkel ihre Plätze getauscht. Beide Winkelpaare liegen im erlaubten Wertebereich.]({{ '/assets/images/unit09/achsenreihenfolge.svg' | relative_url }})]({{ '/assets/images/unit09/achsenreihenfolge.svg' | relative_url }})
+
+Die Winkel allein lassen den Fehler bei B nicht erkennen. Beide liegen in den erlaubten Bereichen. Die erwartete Lage bei Marburg liefert die Gegenprobe. [Karten A und B in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=13)
 
 ## Dezimalgrad und Grad-Minuten-Sekunden
 
 Geographische Koordinaten können unterschiedlich notiert werden. Zwei häufige Schreibweisen sind:
 
-1. **Grad, Minuten und Sekunden**, zum Beispiel `50° 48′ 36″ N`
-2. **Dezimalgrad**, zum Beispiel `50.8100°`
+1. **Grad, Bogenminuten und Bogensekunden**, zum Beispiel `50° 48′ 51,43″ N`
+2. **Dezimalgrad**, zum Beispiel `50,81429° N` mit fünf Nachkommastellen
 
-Dabei gilt:
+Ein Grad enthält 60 Bogenminuten. Eine Bogenminute enthält 60 Bogensekunden. In einem Grad sind also 3 600 Bogensekunden. In Dezimalgrad können wir jeden Winkel als eine Zahl speichern. Für den Betrag rechnen wir **Grad + Minuten / 60 + Sekunden / 3 600**.
 
-* `1 Grad = 60 Minuten`
-* `1 Minute = 60 Sekunden`
+| Anzeige am Firmaneiplatz | Rechnung | Dezimalgrad |
+|---|---|---|
+| 50° 48′ 51,43″ N | 50 + 48/60 + 51,43/3 600 | ca. 50,81429° N |
+| 8° 46′ 19,85″ O | 8 + 46/60 + 19,85/3 600 | ca. 8,77218° O |
 
-Digitale Geodatensätze verwenden meist **Dezimalgrad**, weil sich diese Schreibweise einfacher in Tabellen speichern und mit Software verarbeiten lässt.
+[![Die vergrößerte Skala von 50° 48′ N bis 50° 49′ N markiert 51,43 von 60 Bogensekunden. Die Summe entspricht ungefähr 50,81429 Grad Nord.]({{ '/assets/images/unit09/grad-minuten-sekunden.svg' | relative_url }})]({{ '/assets/images/unit09/grad-minuten-sekunden.svg' | relative_url }})
 
-Für den Betrag des Winkels gilt:
-
-> Dezimalgrad = Grad + Minuten / 60 + Sekunden / 3600
-
-Beispiel:
-
-> `50° 48′ 36″ = 50 + 48/60 + 36/3600 = 50,81°`
-
-[![Ein Grad auf der oberen Skala wird in 60 Bogenminuten geteilt. Die untere Skala vergrößert das Intervall von 50° 48′ N bis 50° 49′ N. Die Markierung bei 36 Bogensekunden liegt auf 50,81° N.]({{ '/assets/images/unit09/grad-minuten-sekunden.svg' | relative_url }})]({{ '/assets/images/unit09/grad-minuten-sekunden.svg' | relative_url }})
-
-*Auf der unteren Skala entspricht jeder kleine Teilstrich einer Bogensekunde. Die 36″ liegen etwas hinter der Mitte dieser einen Bogenminute.*
+Bei der Umrechnung bleibt der Winkel gleich. Die gezeigten Bogensekunden wurden bereits für die erste Darstellung gerundet. Das Stationsverzeichnis speichert **50,814287° N und 8,772181° O**. Auf fünf Nachkommastellen stimmen diese Werte mit dem Rechenbeispiel überein.
 
 Vor der Verarbeitung sollte geprüft werden, in welcher Schreibweise die Koordinaten vorliegen. Die Zeichen `°`, `′`, `″`, `N`, `S`, `E` und `W` in einer Tabellenspalte können dazu führen, dass ein Programm die Einträge als Text statt als Zahlen interpretiert.
 
@@ -125,31 +131,11 @@ In Dezimalgrad werden die Himmelsrichtungen meist durch positive und negative Vo
 
 Die Angabe `−23.55° S` wäre daher doppeldeutig beziehungsweise unnötig doppelt gekennzeichnet, weil sowohl das Minuszeichen als auch das `S` bereits die südliche Richtung ausdrücken. Für tabellarische Daten sollte eine einheitliche Schreibweise verwendet werden.
 
-## Welche Koordinate steht zuerst?
+## Rundungsbereich in Dezimalgrad
 
-Bei geographischen Koordinaten begegnen uns zwei verbreitete Reihenfolgen:
+Runden wir die dokumentierten Stationskoordinaten auf zwei Nachkommastellen, erhalten wir **50,81° N und 8,77° O**. Die Rundung kann den Wert je Achse um bis zu 0,005° verschieben. Die möglichen Ausgangswerte liegen im Rechteck zwischen **50,805° und 50,815° N** sowie **8,765° und 8,775° O**. In Marburg ist dieses Rechteck ungefähr **1,11 km Nord–Süd und 0,70 km Ost–West** groß. Der gerundete Kartenpunkt liegt rund **500 m** vom dokumentierten Stationspunkt entfernt.
 
-* in Texten häufig **Breitengrad, Längengrad** beziehungsweise `(lat, lon)`,
-* in vielen GIS-Anwendungen **x, y** beziehungsweise `(Längengrad, Breitengrad)`.
-
-Für Marburg wären dies:
-
-| Schreibweise | Koordinatenpaar |
-|---|---|
-| `(lat, lon)` | `(50.81, 8.77)` |
-| `(x, y)` beziehungsweise `(lon, lat)` | `(8.77, 50.81)` |
-
-Vertauschte Koordinaten sind eine häufige Fehlerquelle. Ein Datensatz mit Marburger Punktdaten kann dadurch an einer vollkommen anderen Stelle erscheinen.
-
-> **Kurskonvention:** In Datentabellen und beim späteren GIS-Import schreiben wir geographische Koordinaten als `(longitude, latitude)`, entsprechend `(x, y)`. Diese Reihenfolge ist nicht in allen Standards, Diensten und Programmdialogen identisch. Prüfen Sie daher immer Spaltennamen, Metadaten und die erwartete Achsenreihenfolge der jeweiligen Schnittstelle. Verlassen Sie sich nicht allein auf die Position der Werte.
-
-> **Prüffrage:** Stehen die Werte für Deutschland ungefähr bei einem Breitengrad zwischen 47 und 55 sowie einem Längengrad zwischen 5 und 16?
-
-Diese grobe Plausibilitätsprüfung ersetzt keine genaue Kontrolle, hilft aber dabei, vertauschte oder fehlerhafte Werte schnell zu erkennen.
-
-[![Im selben WGS-84-Gradgitter liegt A bei Länge 8,77 und Breite 50,81 Grad nahe Marburg; das vertauschte Paar B liegt bei Länge 50,81 und Breite 8,77 Grad weit entfernt.]({{ '/assets/images/unit09/achsenreihenfolge.svg' | relative_url }})]({{ '/assets/images/unit09/achsenreihenfolge.svg' | relative_url }})
-
-*Beide Paare liegen in den erlaubten Wertebereichen. Erst die Zuordnung zu den Achsen und die erwartete Lage zeigen den Fehler. Die Abbildung verwendet die Kursreihenfolge Länge, Breite; die Abstände im Gradgitter sind keine Entfernungen in Metern.*
+Der Rundungsbereich ergibt sich aus der Schreibweise. Wie genau der Standort bei der Erfassung bestimmt wurde, bleibt offen. Beim 100-m-Umkreis für die Versiegelung können durch die Rundung ganz andere Flächen in die Auswertung fallen. [Rundungsrechteck in den Kursfolien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=15) · [Versiegelung in Unit 06]({{ '/unit06/unit06-05_assignment.html' | relative_url }})
 
 ## Koordinaten benötigen ein Bezugssystem
 
@@ -192,15 +178,30 @@ Mit demselben CRS und der Einheit Grad beschreiben die beiden beschrifteten Anga
 
 ### 2. Daten prüfen
 
-Für diese fünf Beispiele gilt: Die erste Zahl ist der Längengrad, die zweite der Breitengrad, beide in Dezimalgrad. Erwartet wird jeweils ein Ort in Deutschland.
+Für diese fünf Beispiele gilt die Reihenfolge **Länge (x), Breite (y)**. Beide Werte stehen in Dezimalgrad. Erwartet wird jeweils ein Ort in Deutschland. Als grobe Hilfe für die Lageprüfung gilt **5°–16° O, 47°–55° N**.
 
-| Nr. | Zahlenpaar | Was ergibt die Prüfung? |
-|---|---|---|
-| 1 | `(8.77, 50.81)` | Die Werte passen zu einem Ort in Deutschland. Ob sie zur gesuchten Position gehören, lässt sich an der Datenquelle prüfen. |
-| 2 | `(50.81, 8.77)` | Beide Zahlen liegen in den erlaubten Wertebereichen, der Punkt liegt aber weit außerhalb Deutschlands. Ob die Spalten vertauscht wurden, lässt sich an der Datenquelle prüfen. |
-| 3 | `(188.40, 50.81)` | Die Länge liegt außerhalb des vereinbarten Bereichs von −180° bis +180°. |
-| 4 | `(8.77, −50.81)` | Die negative Breite verortet den Punkt auf der Südhalbkugel. |
-| 5 | `(0, 0)` | Diese Koordinate liegt im Golf von Guinea. Ob sie im Datensatz für einen fehlenden Ort steht, muss aus der Dokumentation hervorgehen. |
+| Nr. | Länge (x) | Breite (y) |
+|---|---:|---:|
+| 1 | 8,77° | 50,81° |
+| 2 | 50,81° | 8,77° |
+| 3 | 188,40° | 50,81° |
+| 4 | 8,77° | −50,81° |
+| 5 | 0° | 0° |
+
+Prüfen Sie zuerst die Winkelgrenzen, dann die Lage. Legen Sie ein Prüfprotokoll mit fünf Spalten an: **Nr. | Winkel gültig? | In Deutschland? | Entscheidung | In der Quelle prüfen**. Merken Sie plausible Einträge vor. Halten Sie bei zurückgestellten Einträgen fest, welche Angabe Sie in der Quelle prüfen würden.
+
+<details markdown="block">
+<summary>Ergebnisse des Prüfprotokolls anzeigen</summary>
+
+| Nr. | Winkel gültig? | In Deutschland? | Entscheidung | In der Quelle prüfen |
+|---|---|---|---|---|
+| 1 | Ja | Plausibel | Vormerken | — |
+| 2 | Ja | Nein | Zurückstellen | Reihenfolge der Spalten |
+| 3 | Nein | Unbestimmbar | Zurückstellen | Originalwert der Länge |
+| 4 | Ja | Nein | Zurückstellen | Vorzeichen der Breite |
+| 5 | Ja | Nein | Zurückstellen | Ist 0/0 als Fehlwert dokumentiert? |
+
+</details>
 
 ### 3. Schreibweisen umrechnen – freiwillige Vertiefung
 
