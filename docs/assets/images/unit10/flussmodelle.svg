@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="435" viewBox="0 0 1180 435" role="img" aria-labelledby="name description">
+<title id="name">Ein Fluss, zwei Fragestellungen</title><desc id="description">Schematischer Vergleich. Links der Verlauf als Linie, rechts die Fläche zwischen den Ufern als Polygon.</desc>
+<metadata>GeoMOER · schematische Darstellung, keine Vermessung</metadata>
+<rect x="0" y="0" width="1180" height="435" fill="#f3f6f9" stroke="none" stroke-width="1"/>
+<rect x="24" y="22" width="552" height="388" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="49" y="76" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="34" fill="#004899" font-weight="700">Linie</text>
+<g transform="translate(48 100)">
+<rect x="0" y="0" width="504" height="209" fill="#e1eedf" stroke="none" stroke-width="1"/>
+<path d="M0 115C105 112 101 5 192 14S303 164 368 128S419 33 504 27V92C443 92 449 175 372 189S237 84 194 76S102 188 0 170Z" fill="#c1d9e2" stroke="none" stroke-width="4"/>
+<path d="M0 143C106 150 106 40 193 45S287 182 370 158S429 62 504 59" fill="none" stroke="#004899" stroke-width="7"/>
+</g>
+<text x="46" y="369" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="25" fill="#123557" font-weight="700">Wo verläuft der Fluss?</text>
+<rect x="604" y="22" width="552" height="388" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="629" y="76" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="34" fill="#004899" font-weight="700">Polygon</text>
+<g transform="translate(628 100)">
+<rect x="0" y="0" width="504" height="209" fill="#e1eedf" stroke="none" stroke-width="1"/>
+<path d="M0 115C105 112 101 5 192 14S303 164 368 128S419 33 504 27V92C443 92 449 175 372 189S237 84 194 76S102 188 0 170Z" fill="#8dc6eb" stroke="#004899" stroke-width="4"/>
+</g>
+<text x="626" y="369" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="25" fill="#123557" font-weight="700">Welche Fläche bedeckt das Wasser?</text>
+</svg>

@@ -1,0 +1,52 @@
+<div class="u10-lahn" id="u10-lahn">
+  <img src="{{ '/assets/images/unit10/lahn-27251.svg' | relative_url }}" width="500" height="600"
+       alt="Zwei Abschnitte der Lahn. Die breite rotbraune Linie 27251 reicht vom gemeinsamen Endpunkt nach Süden.">
+  <div>
+    <strong>Ein Fluss, zwei Tabellenzeilen</strong>
+    <p class="u10-auswahl">Wählen Sie eine Kennung. Welche Linie wird hervorgehoben?</p>
+    <table aria-label="Zwei Einträge aus dem Layer gewaesser">
+      <thead><tr><th scope="col">quell_id</th><th scope="col">Name</th><th scope="col">Geometrie</th></tr></thead>
+      <tbody>
+        <tr data-linie="27251" class="u10-aktiv">
+          <td><label><input type="radio" name="lahn" value="27251" checked
+              data-map="{{ '/assets/images/unit10/lahn-27251.svg' | relative_url }}"
+              data-richtung="Süden">27251</label></td><td>Lahn</td><td>Linie</td>
+        </tr>
+        <tr data-linie="28315">
+          <td><label><input type="radio" name="lahn" value="28315"
+              data-map="{{ '/assets/images/unit10/lahn-28315.svg' | relative_url }}"
+              data-richtung="Nordwesten">28315</label></td><td>Lahn</td><td>Linie</td>
+        </tr>
+      </tbody>
+    </table>
+    <output aria-live="polite">Abschnitt 27251 reicht vom gemeinsamen Endpunkt nach Süden.</output>
+    <noscript><p>Beide Ansichten im Vergleich
+      <a href="{{ '/assets/images/unit10/lahn-27251.svg' | relative_url }}">27251</a> und
+      <a href="{{ '/assets/images/unit10/lahn-28315.svg' | relative_url }}">28315</a>.</p></noscript>
+  </div>
+</div>
+<script>
+(function () {
+  const block = document.getElementById('u10-lahn');
+  const map = block.querySelector('img');
+  function selectLine() {
+    const option = block.querySelector('input:checked');
+    block.querySelectorAll('tr[data-linie]').forEach(row =>
+      row.classList.toggle('u10-aktiv', row.dataset.linie === option.value));
+    const message = 'Abschnitt ' + option.value + ' reicht vom gemeinsamen Endpunkt nach ' + option.dataset.richtung + '.';
+    map.src = option.dataset.map;
+    map.alt = 'Zwei Abschnitte der Lahn. ' + message + ' Die ausgewählte Linie ist breiter und rotbraun.';
+    block.querySelector('output').textContent = message;
+  }
+  block.querySelectorAll('tr[data-linie]').forEach(row => row.addEventListener('click', event => {
+    if (!event.target.closest('label')) row.querySelector('input').click();
+  }));
+  block.addEventListener('change', selectLine);
+  block.dataset.ready = 'true';
+  selectLine();
+})();
+</script>
+<small>Die Karte zeigt die beiden vollständigen Lahnabschnitte aus dem Kurspaket, für die Anzeige vereinfacht.
+Darstellung auf der Grundlage von Daten des Hessischen Landesamtes für Naturschutz, Umwelt und Geologie (HLNUG),
+<a href="https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/wasser">Gewässernetz 1:25.000</a>,
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small>

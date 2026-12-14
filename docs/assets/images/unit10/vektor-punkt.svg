@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="270" viewBox="0 0 376 270" role="img" aria-labelledby="name description">
+<title id="name">Punkt im Koordinatengitter</title><desc id="description">Ein Messort bei x = 2 und y = 3.</desc>
+<metadata>GeoMOER · schematisches Lehrbeispiel, keine Messdaten</metadata>
+<rect x="0" y="0" width="376" height="270" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="40" y="30" width="2" height="192" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="40" y="251" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">0</text>
+<rect x="88" y="30" width="2" height="192" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="88" y="251" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">1</text>
+<rect x="136" y="30" width="2" height="192" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="136" y="251" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">2</text>
+<rect x="184" y="30" width="2" height="192" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="184" y="251" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">3</text>
+<rect x="232" y="30" width="2" height="192" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="232" y="251" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">4</text>
+<rect x="280" y="30" width="2" height="192" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="280" y="251" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">5</text>
+<rect x="328" y="30" width="2" height="192" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="328" y="251" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">6</text>
+<rect x="40" y="222" width="288" height="2" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="21" y="229" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">0</text>
+<rect x="40" y="174" width="288" height="2" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="21" y="181" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">1</text>
+<rect x="40" y="126" width="288" height="2" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="21" y="133" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">2</text>
+<rect x="40" y="78" width="288" height="2" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="21" y="85" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">3</text>
+<rect x="40" y="30" width="288" height="2" fill="#d9e3ea" stroke="none" stroke-width="1"/>
+<text x="21" y="37" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="400">4</text>
+<path d="M40 23V222H339" fill="none" stroke="#123557" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="52" y="18" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="700">y</text>
+<text x="345" y="231" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="21" fill="#123557" font-weight="700">x</text>
+<path d="M40 78H136V222" fill="none" stroke="#b43e1d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="157" y="51" width="101" height="42" fill="#fff0e8" stroke="none" stroke-width="1"/>
+<text x="207" y="80" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="25" fill="#b43e1d" font-weight="700">(2 | 3)</text>
+<circle cx="136" cy="78" r="13" fill="#b43e1d" stroke="#ffffff" stroke-width="3"/>
+</svg>

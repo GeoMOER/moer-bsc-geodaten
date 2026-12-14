@@ -5,7 +5,7 @@ Run with /usr/bin/python3, which provides the distro's python3-uno package.
 Text, tables and diagrams remain editable PowerPoint shapes.
 """
 from pathlib import Path
-import math
+from shutil import copyfile
 import subprocess
 import tempfile
 import time
@@ -172,44 +172,43 @@ def steps(page, items, y=230, gap=150):
             text(page, 180, yy + 62, 1280, 80, body, 24, MUTED)
 
 
-def table(page, headers, rows, widths, y=235, row_h=86, size=24, colors=None, x0=85):
+def table(page, headers, rows, widths, y=235, row_h=86, size=24, colors=None, x0=85, pad=13):
     for r, values in enumerate([headers] + rows):
         x = x0
         for j, (value, width) in enumerate(zip(values, widths)):
-            fill = INK if r == 0 else (WHITE if r % 2 else PALE)
+            fill = TEAL if r == 0 else (WHITE if r % 2 else PALE)
             box(page, x, y + r * row_h, width - 3, row_h - 3, fill)
             color = WHITE if r == 0 else (colors.get(r - 1, INK) if colors else INK)
-            text(page, x + 18, y + r * row_h + 17, width - 36, row_h - 20,
+            text(page, x + 18, y + r * row_h + pad, width - 36, row_h - pad,
                  value, size, color, r == 0)
             x += width
-
-
-def river(page, x, as_area):
-    """Show the same river reach as a centreline or as a water surface."""
-    box(page,x,292,690,275,PALE,GRID)
-    middle=[(30,492),(152,430),(246,408),(375,445),(496,370),(654,340)]
-    if as_area:
-        widths=[9,16,19,23,11,8]
-        upper=[(x+px,py-half) for (px,py),half in zip(middle,widths)]
-        lower=[(x+px,py+half) for (px,py),half in zip(middle,widths)]
-        poly(page,upper+lower[::-1],TEAL,0x83C6D9,55,True)
-    else:
-        poly(page,[(x+px,py) for px,py in middle],TEAL,width=115)
 
 
 def raster(page,x,y,cell=64,classes=False,color_by_value=False):
     heights=[[210,214,219,224],[205,211,217,221],[201,207,213,218],[198,203,209,215]]
     landcover=['WWAS','WWAA','WAAS','WASS'] if color_by_value else ['WWAS']*4
     height_colors=[0xEAF5F7,0xC8E8E3,0xA0D1C0,0x70B29C]
-    class_colors={'W':0xB8DBBF,'A':0xF5DFAB,'S':0xE7C7CA}
+    # Unit 10 follows the two HTML examples. Keep the unmarked grid for Unit 13.
+    if color_by_value:
+        height_colors=[0xEFF8FB,0xCCEAE9,0x8CD2CE,0x47B0B2,0x187380,0x0B4B68]
+        class_colors={'W':0x9ED0AF,'A':0xF4D184,'S':0xD4C4E7}
     for r,row in enumerate(heights):
         for c,height in enumerate(row):
             label=landcover[r][c] if classes else str(height)
-            color=height_colors[c]
             if color_by_value:
-                color=class_colors[label] if classes else height_colors[(height-198)//7]
-            box(page,x+c*cell,y+r*cell,cell-2,cell-2,color,GRID)
-            text(page,x+c*cell,y+r*cell+cell*.25,cell-2,cell*.65,label,17,INK,False,'CENTER')
+                # Same 198–224 m scale as scripts/figures/unit10_marburg.py.
+                idx=round((height-198)/26*5)
+                color=class_colors[label] if classes else height_colors[idx]
+                fg=WHITE if not classes and idx>=4 else 0x123557
+                box(page,x+c*cell,y+r*cell,cell-2,cell-2,color)
+                text(page,x+c*cell,y+r*cell+cell*.20,cell-2,cell*.70,label,20,fg,True,'CENTER')
+            else:
+                box(page,x+c*cell,y+r*cell,cell-2,cell-2,height_colors[c],GRID)
+                text(page,x+c*cell,y+r*cell+cell*.25,cell-2,cell*.65,label,17,INK,False,'CENTER')
+    if color_by_value:
+        for stroke, width in [(WHITE,155),(0xB43E1D,95)]:
+            outline=box(page,x+2*cell+3,y+cell+3,cell-8,cell-8,None,stroke)
+            outline.LineWidth=width
 
 
 def build():
@@ -220,161 +219,168 @@ def build():
     overview=COURSE+'unit10-00_overview.html'
     core='https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10'
 
-    p=slide('Geodatenmodelle, QGIS und Datenquellen', 'Unit 10',
-        'Die Sitzung verbindet Vektor- und Rastermodelle mit einem lokalen Projekt in QGIS 3.44.15 „Solothurn“. Der Arbeitsordner enthält Projektdatei, Geodaten und Dokumentation.',
-        'GeoMOER · Universität Marburg, FB19 · Präsentationsvorlagen.',
-        kind='title')
+    media=ROOT/'assets/images/unit10'
+    package='https://geomoer.github.io/moer-bsc-geodaten/assets/data/marburg/marburg_geodaten.zip'
+    materials='https://geomoer.github.io/moer-bsc-geodaten/material/marburg.html'
+    credits=('Darstellung auf der Grundlage von Daten des Hessischen Landesamtes für Naturschutz, Umwelt und Geologie (HLNUG). Gewässernetz 1:25.000, CC BY 4.0, Kursausschnitt. Gelände aus ATKIS DGM1, Hessen Geodatenmanagement, dl-de/zero-2-0.\n'+materials)
+    def link(p, x, y, w, label, url, size=19):
+        hyperlink(text(p,x,y,w,54,label,size,TEAL,True),url)
+
+    p=slide('Arbeiten mit Geodaten – Geodatenmodelle und QGIS', 'Unit 10',
+        'Die Sitzung führt vom Stationspunkt über Gewässer und Gelände zum ersten eigenen QGIS-Projekt. Die Klasse vergleicht lokale Daten mit einem Kartenbild aus einem Webdienst.',overview,kind='title')
     picture(p,FB19_IMAGE,44,350,539,539*135/394)
-    text(p,625,285,850,300,'Geodatenmodelle,\nQGIS und\nDatenquellen',44,WHITE)
+    text(p,625,285,850,300,'Arbeiten mit Geodaten\n– Geodatenmodelle und QGIS',36,WHITE)
     text(p,625,614,840,70,'Unit 10',28,WHITE)
     text(p,625,744,840,100,'Fachbereich 19 · Geographie\nPhilipps-Universität Marburg',19,WHITE)
 
-    p=slide('JiTT · Rückblick auf Unit 09', 'Rückblick',
-        'Die Besprechung knüpft an die tatsächlichen Rückmeldungen zu Unit 09 an.')
-    sh=box(p,100,237,1400,545,PALE,GRID)
-    sh.Name='JiTT Unit 09'
-    text(p,180,430,1240,130,'[JiTT-Frage und Antwortverteilung\naus Unit 09]',38,TEAL,False,'CENTER')
+    p=slide('JiTT zu Unit 09','Ergebnisse · Geodaten, Koordinaten und Projektionen',
+        '47 abgeschlossene Versuche vom 9. bis 13. Dezember 2026. Insgesamt wurden 449,5 von 470 Punkten erreicht. Für jede Frage wurde der Mittelwert einschließlich Teilpunkten auf zehn Punkte umgerechnet. Das niedrigste Ergebnis beträgt 42 von 47 Punkten. Alle Werte liegen über 80 Prozent.', 'https://ilias.uni-marburg.de/goto.php/tst/4908151')
+    for x,value,label in [(100,'47','Abgeschlossene Versuche'),(610,'9,56 von 10','Mittlere Punktzahl'),(1090,'8:45 min','Mittlere Bearbeitungsdauer')]:
+        text(p,x,207,475,46,value,24,TEAL,True)
+        text(p,x,254,475,38,label,15,MUTED)
+    table(p,['Frage','Ø von 10 Punkten (skaliert)'],[
+        ['Q08 · Luftlinie zwischen zwei Stationen messen','8,94'],
+        ['Q05 · Quell-CRS am Firmaneiplatz belegen','9,15'],
+        ['Q09 · Falsche CRS-Kennung in Cappel korrigieren','9,36'],
+        ['Q07 · Gleich große Flächen auf der Weltkarte','9,57'],
+        ['Q11 · Einwohnerzahlen als Flächenkarte','9,57'],
+        ['Q01 · Raumbezug von Messreihen erkennen','9,68'],
+        ['Q10 · Zuweisen und Transformieren unterscheiden','9,79'],
+        ['Q12 · Vertauschte Koordinaten in Marburg erkennen','9,79'],
+        ['Q13 · CRS der Stationsdatei in den Metadaten','9,79'],
+        ['Q04 · Zwei Auffälligkeiten in der Ortsliste prüfen','10,00']],
+        [950,475],y=307,row_h=46,size=17,pad=5)
 
-    p=slide('Von Datenmodellen zum ersten QGIS-Projekt', 'Unit 10 · Orientierung',
-        'Das Ergebnis ist ein gespeichertes Projekt, das beide lokalen Datenquellen beim erneuten Öffnen wiederfindet.',
-        overview)
-    picture(p,ROOT/'assets/images/unit10/hero-unit10.jpg',85,225,1430,1430/6)
-    for x,label,body in [(85,'Modell wählen','Vektor und Raster\nunterscheiden'),(570,'Projekt aufbauen','Layer und Datenquellen\nprüfen'),(1055,'Ergebnis sichern','Speichern, schließen\nund erneut öffnen')]:
-        card(p,x,495,460,205,label,body,size=23)
-    band(p,'Verbindliches Ergebnis: unit10_einstieg.qgz öffnet beide lokalen Layer.',size=22)
+    p=slide('Wo stehen wir heute im Kurs?', 'Kursfahrplan · Geodatenmodelle und QGIS',
+        'Die Koordinaten und Bezugssysteme aus Unit 09 werden im ersten Projekt wieder aufgegriffen. Nach der Winterpause arbeiten wir im selben Ordner weiter.', overview)
+    picture(p,media/'Overview_Unit10.png',85,215,1040,585)
+    box(p,1167,265,8,213,ORANGE)
+    text(p,1195,264,325,60,'Heute · Unit 10',24,ORANGE,True)
+    text(p,1195,330,325,149,'Geodatenmodelle und Einstieg in QGIS',20,bold=True)
+    text(p,1195,555,325,55,'Danach · Unit 11',19,MUTED,True)
+    text(p,1195,616,325,142,'Beobachtungen als Punkte laden',20,MUTED)
 
-    p=slide('Zwei Modelle räumlicher Wirklichkeit', 'Datenmodelle · Vergleichen',
-        'Ein Vektorfeature beschreibt ein einzelnes Objekt mit Geometrie und Attributen. In einem Raster steht jeder Zelle ein Wert zu. Das Modell hängt von der Frage, dem Maßstab und den verfügbaren Daten ab.',
-        model+'\nBild: assets/images/unit10/datenmodelle.svg')
-    picture(p,ROOT/'assets/images/unit10/datenmodelle.svg',200,215,1200,600)
+    p=slide('Drei Leitfragen für Unit 10','Orientierung · Vom Messort zur eigenen Karte',
+        'Die Fragen verbinden die Wahl des Datenmodells mit der Arbeit in QGIS und der Herkunft der Daten.',overview+'#in-dieser-lerneinheit-')
+    for i,question in enumerate([
+        'Wie wird die räumliche Wirklichkeit zu einem Datenmodell?',
+        'Wie lassen sich Geodaten in einem GIS untersuchen?',
+        'Woher kommen Geodaten und wie können sie eingebunden werden?']):
+        y=234+183*i
+        box(p,85,y,1430,151,PALE)
+        text(p,119,y+38,69,63,str(i+1),30,TEAL,True)
+        text(p,225,y+29,1245,116,question,26,bold=True)
 
-    p=slide('Wie lässt sich ein Fluss darstellen?', 'Datenmodelle · Begründung',
-        'Ein Fluss kann als Linie seinen Verlauf beschreiben. Erfasst man seine Ufer als Grenze einer Fläche, lässt sich die Wasserfläche darstellen.',
-        model)
-    for x,as_area,label in [(85,False,'Linie'),(820,True,'Polygon')]:
-        text(p,x+15,218,650,55,label,27,TEAL,True)
-        river(p,x,as_area)
-    text(p,100,586,1390,75,'Dasselbe Gewässer soll einmal als Linie und einmal als Fläche dargestellt werden.',24)
-    text(p,100,684,1390,129,'Zu zweit · 1 Minute: Nennen Sie für jede Darstellung eine Frage, die sich mit ihr beantworten lässt.',25,TEAL,True)
+    p=slide('Was können Sie am Ende dieser Sitzung?', 'Lernziele und Ablauf · Unit 10',
+        'Die fünf Kernziele entsprechen der Kursübersicht. Die beiden Arbeitsphasen bauen aufeinander auf. Der WMS ist eine gemeinsame Vorführung.',overview+'#verbindliche-kernziele')
+    for i,goal in enumerate([
+            'Sie wählen je nach Frage Punkt, Linie, Polygon oder Raster.',
+            'Sie unterscheiden Projekt, Kartenebene (Layer) und Datenquelle.',
+            'Sie laden zwei Layer und prüfen Attribute und Koordinatensysteme.',
+            'Sie speichern die Karte und prüfen sie nach dem Neustart von QGIS.',
+            'Sie erklären, wie ein Kartenbild aus einem Webdienst ins Projekt kommt.']):
+        y=215+i*82
+        text(p,95,y,65,56,str(i+1),24,TEAL,True)
+        text(p,168,y,1340,79,goal,22)
+    text(p,95,651,1380,54,'Unser Weg',22,TEAL,True)
+    text(p,95,715,1420,110,'Modell wählen → Karte aufbauen (15 Min.) → Projekt prüfen und sichern (15 Min.) → Schutzgebiete aus einem Webdienst anzeigen',21)
 
-    p=slide('Vom Fluss zur Rasterzelle', 'Auflösung · Vektor und Raster',
-        'Die Flusslinie gibt den Verlauf an. Ein Polygon zeigt die Ausdehnung zwischen den Ufern. In einem Raster kann ein Zellwert beispielsweise eine Höhe in Metern oder eine Landbedeckungsklasse bezeichnen.',
-        model)
-    text(p,90,213,1420,87,'Die Linie zeigt, wo der Fluss verläuft. Das Polygon zeigt, welche Fläche zwischen den Ufern vom Wasser bedeckt ist.',24,TEAL,True)
-    text(p,110,334,660,57,'Geländehöhe in Metern',25,bold=True)
-    raster(p,150,410,67,color_by_value=True)
-    text(p,820,334,660,57,'Landbedeckung je Zelle',25,bold=True)
-    raster(p,870,410,67,classes=True,color_by_value=True)
-    text(p,820,695,670,84,'W = Wald · A = Acker · S = Siedlung',20)
-    text(p,110,695,670,84,'Beispielwerte in einem regelmäßigen Gitter',20)
+    p=slide('Vier Messungen – wie viele Orte?', 'Leitfrage 1 · Vom Messwert zum Punkt',
+        'Die vier Werte vom Firmaneiplatz stammen aus der Messreihe des Marburger Sensorprojekts. Das Stationsverzeichnis ordnet allen vier Zeilen denselben Standort zu.',model+'\n'+COURSE+'../unit09/unit09-00_overview.html')
+    text(p,95,221,1410,66,'Temperaturmessungen am Firmaneiplatz aus Unit 09',25,TEAL,True)
+    table(p,['Zeitpunkt','Temperatur','Station'],[
+        [f'{day:02d}.07.2026 · 02:00 Uhr',t+' °C','Firmaneiplatz']
+        for day,t in enumerate(['23,65','22,98','24,57','25,43'],9)],
+        [580,370,480],y=312,row_h=72,size=21)
+    text(p,95,704,1400,112,'Ein Punkt genügt für den Messort. Wie zeigen wir den Verlauf der Lahn und die Höhe des Geländes in der Umgebung?',22,TEAL,True)
 
-    p=slide('Welches Modell passt zu welcher Frage?', 'Partnerarbeit · Datenmodelle',
-        'Die Modellauswahl folgt der Information, die die jeweilige Frage verlangt.',
-        model)
-    table(p,['Fall','Was möchten Sie darstellen?'],[
-        ['A','Die Fundorte einzelner Feuersalamander.'],['B','Den Verlauf der Radwege in Marburg.'],
-        ['C','Die Fläche eines Schutzgebiets mit ihrer Grenze.'],['D','Die Geländehöhe überall im Ausschnitt.'],
-        ['E','Die Landbedeckungsklasse für jede Zelle eines Satellitenbildes.']],
-        [205,1225],y=214,row_h=70,size=21)
-    text(p,90,661,1420,150,'Zu zweit · 2 Minuten: Ordnen Sie A–E Punkt, Linie, Polygon oder Raster zu. Begründen Sie C und D in je einem Satz.',24,TEAL,True)
+    p=slide('Wie verläuft die Lahn im Marburger Gelände?', 'Leitfrage 1 · Punkt, Linie und Höhenraster',
+        'Der Punkt markiert die Station aus Unit 09. Die kräftige blaue Linie zeigt den Fluss. In der Übersicht wurden je 4 × 4 Rasterzellen für die Darstellung gemittelt. Rechts misst der ganze Ausschnitt 50 × 50 m. Jede der 25 Zellen misst 10 × 10 m. Die markierte Zelle enthält die Geländehöhe von 183,1 m. Die vier Temperaturen gehören zur Station. Vor dem Wechsel eine begründete Modellwahl im Plenum einholen.', model+'\n'+credits)
+    picture(p,media/'marburg-modelle.svg',322,195,956,956*720/1330)
+    text(p,95,721,1410,64,'Welche Geometrie brauchen wir für die Wasserfläche der Lahn? Warum?',21,TEAL,True,'CENTER')
+    text(p,95,797,1410,40,'Station 24 · Marburger Sensorprojekt      Gewässer · HLNUG      Geländehöhen · Hessen Geodatenmanagement',13,MUTED,False,'CENTER')
 
-    p=slide('Welche Information liefert das Modell?', 'Auflösung · Datenmodelle',
-        'Einzelbeobachtungen haben Positionen, Radwege einen Verlauf, Schutzgebiete eine Fläche und Grenze. Höhenwerte und Landbedeckungsklassen können als Zellwerte vorliegen.',
-        model)
-    table(p,['Fall','Modell','Was bleibt erhalten?'],[
-        ['A · Fundort','Punkt','Position einer Beobachtung'],
-        ['B · Radweg','Linie','Verlauf des Wegs'],
-        ['C · Schutzgebiet','Polygon','Die Grenze umschließt die geschützte Fläche.'],
-        ['D · Höhe','Raster','Jede belegte Zelle trägt einen Höhenwert.'],
-        ['E · Landbedeckung','Raster','Jede Zelle trägt eine Klasse, etwa Wald.']],
-        [330,265,835],y=212,row_h=78,size=20)
-    band(p,'Eine Linie zeigt den Grenzverlauf. Das Polygon erfasst auch die geschützte Fläche.',y=720,size=20)
+    p=slide('Welche Information brauchen wir vom Fluss?', 'Leitfrage 1 · Vektorgeometrien · Punkt, Linie und Polygon',
+        'Punkt, Linie und Polygon beschreiben den Ort der Station, den Verlauf des Flusses und die Wasserfläche. Links ist nur die dunkelblaue Linie gespeichert. Die Strichstärke sagt nichts über die Flussbreite aus. Rechts führt die Grenze zum Ausgangspunkt zurück und umschließt die Wasserfläche.',model+'#beispiel-fluss')
+    picture(p,media/'flussmodelle.svg',145,213,1310,1310*435/1180)
+    text(p,145,708,646,125,'Das helle Band dient zur Orientierung. Die Strichstärke der dunkelblauen Linie sagt nichts über die Flussbreite aus.',18,TEAL,True)
+    text(p,835,708,633,125,'Das Polygon umfasst die Fläche zwischen den Ufern. So lässt sich ihre Größe bestimmen.',19,TEAL,True)
 
-    p=slide('Projekt, Layer und Datenquelle', 'QGIS · Begriffe unterscheiden',
-        'Die QGZ-Datei speichert unter anderem Projekt-CRS, Layerreihenfolge, Darstellungsregeln, Kartenausschnitt und Verweise auf Datenquellen.',
-        qgis+'\nBild: assets/images/unit10/projekt-layer-datei.svg\n'+QDOC+'introduction/project_files.html')
-    picture(p,ROOT/'assets/images/unit10/projekt-layer-datei.svg',210,215,1180,507)
-    band(p,'Projektdatei und Geodatendateien gehören zusammen – sind aber nicht dasselbe.',size=21)
+    p=slide('Was steht in einer Rasterzelle?', 'Leitfrage 1 · Rasterdaten · schematisches Beispiel',
+        'Die Rahmen zeigen dieselbe Zelle in Zeile 2, Spalte 3. Im digitalen Geländemodell (DGM) stehen dort 217 m. Der Höhenunterschied zur Zelle links beträgt 6 m. Bei der Landbedeckung wechseln wir von Wald zu Acker. Die Buchstaben bezeichnen Klassen. Auch bei Zahlencodes für Klassen wäre eine Differenz hier nicht sinnvoll.',
+        model+'#kontinuierliche-und-kategoriale-raster')
+    text(p,95,206,1410,62,'Beide Rahmen markieren denselben Ort. Was erfahren wir über ihn?',23,TEAL,True,'CENTER')
+    for x,classes,title,legend,result in [
+            (437,False,'Digitales Geländemodell (DGM)','Höhe in Metern · je dunkler, desto höher',
+             'Die markierte Zelle liegt 6 m höher als die Zelle links (217 m − 211 m).'),
+            (1163,True,'Landbedeckung','W = Wald · A = Acker · S = Siedlung',
+             'Links steht W für Wald. Die markierte Zelle gehört zur Klasse Acker.')]:
+        text(p,x-350,278,700,60,title,23,INK,True,'CENTER')
+        raster(p,x-154,349,77,classes=classes,color_by_value=True)
+        text(p,x-350,665,700,52,legend,17,MUTED,False,'CENTER')
+        text(p,x-350,723,700,108,result,20,TEAL,True,'CENTER')
 
-    p=slide('Warum fehlen die Layer?', 'Abstimmung · Projekt weitergeben',
-        'Im Beispiel liegen die beiden lokalen Geodatendateien außerhalb der QGZ-Datei.',
-        qgis)
-    text(p,110,220,1380,110,'Sie kopieren nur unit10_einstieg.qgz.\nAuf dem anderen Rechner fehlen die Layer.',29,bold=True)
-    steps(p,[('A · Die qgz-Datei enthält automatisch alle Daten.',''),
-             ('B · Die gespeicherten Datenpfade sind nicht erreichbar.',''),
-             ('C · QGIS hat beim Kopieren die Geometrien gelöscht.','')],y=385,gap=100)
-    band(p,'30 Sekunden allein: Wählen Sie A, B oder C und begründen Sie.',size=24)
+    p=slide('Projekt, Layer und Datenquelle','Leitfrage 2 · QGIS als Geoinformationssystem',
+        'QGIS ist ein freies Geoinformationssystem. Ein Layer ist die Kartenebene im Projekt. Die Gewässertabelle liegt in einer GeoPackage-Datei. Ein GeoPackage kann mehrere Tabellen enthalten.',qgis+'#projekt-layer-und-datendatei')
+    steps(p,[('Projekt · unit10_einstieg.qgz','Speichert die Ansicht, die Reihenfolge der Layer und die Verweise auf die Daten.'),
+             ('Layer · gewaesser','Diese Kartenebene zeigt die Gewässerlinien. Wir können sie ein- und ausblenden.'),
+             ('Quelle · marburg_basis.gpkg','Dieses GeoPackage enthält mehrere Tabellen. Die Linien stehen in der Tabelle gewaesser.')],y=218,gap=173)
+    band(p,'Auch das Höhenraster hat eine eigene Datei im Ordner data_raw.',y=749,size=21)
 
-    p=slide('Projekt und Daten gemeinsam erhalten', 'Auflösung · Dateipfade',
-        'Relative Pfade können auf einem anderen Rechner weiterhin funktionieren, wenn die Dateien zusammen mit dem Projekt an der erwarteten relativen Position liegen.',
-        qgis)
-    steps(p,[('Antwort B: Die Quellen sind nicht erreichbar.','Das Projekt speichert Verweise auf Speicherorte.'),
-             ('Arbeitsordner zusammenhalten','data_raw, documentation und Projekt nicht getrennt verschieben.'),
-             ('Projekt erneut öffnen','Beide Layer müssen ohne Pfadreparatur erreichbar sein.')])
-    band(p,'Speichern allein genügt nicht: Wiederöffnen und kontrollieren.',size=24)
+    p=slide('So sieht unser Ziel in QGIS aus','Leitfrage 2 · Orientierung in QGIS 3.44.15',
+        'Die Aufnahme aus dem Kursprojekt zeigt die deutsche Oberfläche unter Linux nach dem Neustart. Farben, Symbole und Positionen können sich je nach Rechner unterscheiden. Die weißen Bereiche können außerhalb der verfügbaren Höhenwerte liegen.', qgis+'#die-qgis-oberfläche\n'+credits)
+    picture(p,media/'qgis-marburg.png',85,215,837,837*959/1335)
+    for i,(label,body) in enumerate([
+            ('Browser · links oben','Hier finden Sie die Dateien.'),
+            ('Layer · links unten','Die Gewässer liegen über dem DGM.'),
+            ('Karte · rechts','Linien und Gelände sind sichtbar.'),
+            ('Statusleiste · unten rechts','Das Projekt verwendet EPSG:25832.')]):
+        y=225+i*144
+        text(p,970,y,548,53,label,20,TEAL,True)
+        text(p,970,y+52,548,85,body,19)
+    link(p,970,790,540,'Originalaufnahme vergrößern',qgis+'#die-qgis-oberfläche',16)
 
-    p=slide('Orientierung in QGIS 3.44.15', 'QGIS · Orientierung',
-        'In QGIS 3.44.15 lassen sich Datenquellen im Browser öffnen. Die aktivierten Layer und ihre Reihenfolge bestimmen die Inhalte der Kartenansicht. Die Anordnung der Bedienfelder kann je nach Installation variieren.',
-        qgis+'\nBild: assets/images/unit10/qgis-oberflaeche.svg\n'+QDOC+'introduction/qgis_gui.html')
-    picture(p,ROOT/'assets/images/unit10/qgis-oberflaeche.svg',275,210,1050,588)
+    p=slide('Unser Arbeitsordner für Marburg','Vorbereitung · QGIS und Übungspaket',
+        'Die Sitzung setzt keine Vorbereitung voraus. Das ZIP enthält auch Dateien für die kommenden Units. Für heute genügt ein neues, leeres Projekt mit zwei lokalen Quellen.',materials+'\n'+core)
+    link(p,100,218,715,'Marburger Übungspaket herunterladen',package,21)
+    link(p,850,218,660,'Kurzcheckliste für beide Aufgaben',core,21)
+    steps(p,[('Entpacken Sie das gesamte ZIP.','Öffnen Sie marburg_geodaten. Neben der README.md speichern Sie gleich das Projekt.'),
+             ('Suchen Sie die beiden Ordner.','data_raw enthält die Daten. Ihre Notizen gehören in documentation/processing_notes.md.'),
+             ('Starten Sie QGIS.','Wählen Sie Projekt → Neu. Unten rechts stellen Sie das Projekt-CRS auf EPSG:25832.')],y=307,gap=169)
 
-    p=slide('Unser verbindlicher Praxisweg', 'Praxis · Ziel und Reihenfolge',
-        'Das Marburger Übungspaket enthält die lokale Vektor- und Rasterquelle. Für die spätere WMS-Demonstration ist ein Bild im Paket enthalten.',
-        core)
-    steps(p,[('Projekt speichern','unit10_einstieg.qgz im Hauptordner'),
-             ('Zwei lokale Layer laden und prüfen','gewaesser + dgm_marburg_10m.tif'),
-             ('Speichern, schließen, erneut öffnen','Beide Quellen ohne Reparatur erreichbar')])
-    package_link=text(p,180,646,1270,65,'Marburger Übungspaket herunterladen (.zip) und entpacken',21,TEAL,True)
-    hyperlink(package_link,'https://geomoer.github.io/moer-bsc-geodaten/assets/data/marburg/marburg_geodaten.zip')
-    band(p,'Fertig heißt: Das Projekt öffnet Gewässerlayer und DGM erneut.',size=23)
+    p=slide('Die Karte aufbauen', 'Aufgabe 1 · Einzelarbeit · 15 Minuten',
+        'Die Kurzcheckliste enthält die Schritte in derselben Reihenfolge. Die folgenden Folien zeigen die Lösung und die Kontrollen. Die Detailanleitung ist über die Links zugänglich.',core+'\n'+qgis+'#1-die-karte-aufbauen')
+    link(p,95,213,550,'Übungspaket (.zip)',package)
+    link(p,620,213,400,'Kurzcheckliste',core)
+    link(p,1035,213,500,'Schritt für Schritt',qgis+'#1-die-karte-aufbauen')
+    for i,(label,body) in enumerate([
+        ('Projekt speichern','Speichern Sie das neue Projekt mit EPSG:25832 als unit10_einstieg.qgz im entpackten Ordner marburg_geodaten.'),
+        ('Zwei Layer laden','Öffnen Sie im QGIS-Browser data_raw. Laden Sie gewaesser aus marburg_basis.gpkg und dann dgm_marburg_10m.tif per Doppelklick.'),
+        ('Ansicht prüfen','Ziehen Sie gewaesser über das Raster. Setzen Sie beide Häkchen. Rechtsklick auf das Raster → Auf Layer zoomen. Blenden Sie die Linien aus und wieder ein.')]):
+        y=295+i*148
+        text(p,95,y,404,103,label,21,TEAL,True)
+        text(p,504,y,1015,138,body,19)
+    band(p,'Zeigen Sie im Plenum, wie nur die Linien verschwinden und das Gelände sichtbar bleibt.',y=750,size=18)
 
-    p=slide('Arbeitsordner und Projekt vorbereiten', 'Praxis · Schritt 1',
-        'Wie in Unit 07 erschließt die README den Aufbau. documentation/quellen.md beschreibt die Herkunft der Daten. Eigene Arbeitsschritte gehören in documentation/processing_notes.md.',
-        qgis+'\n'+core)
-    text(p,100,222,1400,65,'Öffnen Sie den entpackten Ordner marburg_geodaten.',27,bold=True)
-    text(p,105,322,695,340,'README.md\ndata_raw/\ndocumentation/quellen.md\ndocumentation/processing_notes.md',23,TEAL,True)
-    text(p,825,315,670,315,'Projekt → Neu. Klicken Sie unten rechts auf die CRS-Angabe und wählen Sie EPSG:25832. Speichern Sie als unit10_einstieg.qgz direkt im Hauptordner.',24)
-    text(p,100,689,1410,118,'Wie in Unit 07 erschließt die README die Ablage. quellen.md nennt die Herkunft, processing_notes.md hält Ihre Arbeitsschritte fest.',22,TEAL,True)
+    p=slide('Warum sind die Linien verschwunden?', 'Auflösung zu Aufgabe 1 · Beide Layer sind eingeschaltet',
+        'Der deckende Rasterausschnitt überdeckt die Linien, wenn er oben liegt. Im Paket können Flächen ohne Höhenwerte durchsichtig sein. Bei ausgeschaltetem Gewässerlayer verschwinden alle Linien.', qgis+'#layer-organisieren\n'+credits)
+    picture(p,media/'marburg-stapel.svg',175,215,1250,1250*772/1670)
+    text(p,90,795,1420,44,'Gleicher Ausschnitt · HLNUG und Hessen Geodatenmanagement · Die Reihenfolge verändert nur die Darstellung.',14,MUTED,False,'CENTER')
 
-    p=slide('Gewässerlayer laden', 'Praxis · Schritt 2',
-        'Das Gewässernetz stammt aus der Tabelle gewaesser des GeoPackages. Die 412 Linienfeatures sind Datensätze im Ausschnitt, keine Zählung eigenständiger Flüsse.',
-        qgis+'\n'+core)
-    steps(p,[('Öffnen Sie im Browser den Ordner data_raw.','Verwenden Sie den entpackten Paketordner.'),
-             ('Klappen Sie marburg_basis.gpkg auf.','Doppelklicken Sie auf die Tabelle gewaesser.'),
-             ('Zoomen Sie auf den Gewässerlayer.','Rechtsklick auf gewaesser → Auf Layer zoomen.')])
-    band(p,'Kontrollwert: gewaesser · 412 Linienfeatures · EPSG:25832',size=22)
-
-    p=slide('Höhenraster laden', 'Praxis · Schritt 3',
-        'Das digitale Geländemodell hat 2000 × 2000 Zellen mit 10 m Kantenlänge. Die Zahlen im Raster sind Höhen in Metern. Flächen ohne Höhenwert können durchsichtig erscheinen.',
-        qgis+'\n'+core)
-    steps(p,[('Öffnen Sie data_raw im QGIS-Browser.','Doppelklicken Sie auf dgm_marburg_10m.tif.'),
-             ('Zoomen Sie auf den Rasterlayer.','Rechtsklick auf den Rasterlayer → Auf Layer zoomen.'),
-             ('Eigenschaften kurz prüfen','Raster · 2000 × 2000 · 10 m · EPSG:25832')])
-    band(p,'Jetzt sind genau ein Vektorlayer und ein Rasterlayer geladen.',size=23)
-
-    p=slide('Verdeckt heißt nicht gelöscht', 'Praxis · Layerreihenfolge',
-        'Ein deckendes Raster über den Linien kann deren Darstellung verdecken. Ein Umordnen im Layer-Bereich lässt die Geodaten unverändert.',
-        qgis+'\nBild: assets/images/unit10/layerreihenfolge.svg')
-    picture(p,ROOT/'assets/images/unit10/layerreihenfolge.svg',115,210,425,499)
-    card(p,600,240,915,205,'Im Layer-Bereich','gewaesser nach oben\ndgm_marburg_10m darunter',size=27)
-    card(p,600,485,915,205,'Kontrollfrage','Sind beide Layer vorhanden und sinnvoll sichtbar?',ORANGE,size=25)
-    band(p,'Die Reihenfolge ändert die Darstellung – nicht die Daten.',size=23)
-
-    p=slide('Beide Layer kurz bedienen', 'Praxis · Karte und Layer',
-        'Verschwindet beim Ausblenden des Gewässerlayers nur die Linienzeichnung und beim Ausblenden des DGM nur das Höhenbild, lassen sich die beiden Informationsebenen in der Karte unterscheiden.',
-        qgis+'\n'+core)
-    steps(p,[('Sichtbarkeit testen','Gewässer und DGM einzeln ein- und ausblenden.'),
-             ('Gemeinsamen Ausschnitt wählen','Zoomen Sie auf den Rasterlayer. Schalten Sie beide Layer wieder ein.'),
-             ('Ansicht kontrollieren','Sehen Sie Gewässerlinien über dem Höhenbild?')])
-    band(p,'Zwischenstand: beide Layer geladen, sichtbar und als Modell erkannt.',size=22)
-
-    p=slide('Feature und Tabellenzeile verbinden', 'Praxis · Vektordaten prüfen',
-        'Beim Gewässerlayer gehört zu jeder Feature-Geometrie genau eine Tabellenzeile. Das Feld quell_id enthält die Kennung aus der Quelle. Der Wert hängt vom ausgewählten Gewässerfeature ab.',
-        qgis)
-    text(p,96,226,1410,98,'Wählen Sie in gewaesser eine Linie aus und finden Sie ihre Zeile in der Tabelle.',26,bold=True)
-    steps(p,[('Ein Feature auswählen','Aktivieren Sie gewaesser. Klicken Sie mit dem Auswahlwerkzeug auf eine Linie.'),
-             ('Zugehörige Zeile finden','Rechtsklick auf gewaesser → Attributtabelle öffnen. Zeigen Sie die Auswahl an.'),
-             ('Ergebnis festhalten','Lesen Sie die quell_id der markierten Zeile ab. Ein Beispiel ist 23608 beim Mühlgraben.')],y=348,gap=151)
+    p=slide('Welche Zeile gehört zu dieser Linie?', 'Demonstration · Eine Gewässerlinie auswählen',
+        'Ein Feature verbindet eine Geometrie mit ihren Attributen. Der südliche Abschnitt 27251 ist in Karte und Tabelle hervorgehoben. Im HTML-Beispiel wechselt die Markierung bei Wahl von 28315 zum nordwestlichen Abschnitt. In QGIS die Gegenrichtung von der Karte zur Zeile zeigen. Die Auswahlfarbe kann abweichen. 272 der 412 Abschnitte haben keinen Namen. Jeder hat eine eigene quell_id.',
+        qgis+'#attributtabelle-öffnen\n'+model+'#features-und-attribute\n'+credits)
+    picture(p,media/'lahn-27251.svg',96,211,470,564).Description=(
+        'Die rotbraune Linie im Süden trägt die Kennung 27251. Die blaue Linie im Nordwesten trägt die Kennung 28315.')
+    text(p,95,785,476,44,'HLNUG · Gewässernetz 1:25.000 · CC BY 4.0',12,MUTED,False,'CENTER')
+    text(p,620,212,897,65,'Eine Linie und ihre Attribute bilden ein Feature.',21,TEAL,True)
+    table(p,['quell_id','Name','Auswahl in der Karte'],
+          [['27251','Lahn','Süden · ausgewählt'],['28315','Lahn','Nordwesten']],
+          [205,180,505],x0=620,y=295,row_h=67,size=19,colors={0:0xA33114,1:TEAL},pad=10)
+    box(p,620,362,9,64,0xB43E1D)
+    text(p,620,521,907,120,'Aktivieren Sie gewaesser. Klicken Sie mit dem Auswahlwerkzeug auf eine Linie. Rechtsklick auf den Layer → Attributtabelle öffnen.',18)
+    text(p,620,652,907,114,'Zeigen Sie nur ausgewählte Objekte an. Die quell_id kennzeichnet Ihren Abschnitt auch bei leerem Namen.',19)
+    link(p,620,779,895,'Auf der Karte zwischen den Abschnitten wechseln',model+'#features-und-attribute',17)
 
     p=slide('Was steht in den Layereigenschaften?', 'Praxis · Eigenschaften vergleichen',
         'Zuerst die beiden Layer prüfen. Fragen Sie dann, welches CRS für die Kartenanzeige in Grad zu ändern ist. Stellen Sie in der Demo das Projekt kurz auf EPSG:4326. Vergleichen Sie die Statusleiste mit den Eigenschaften von gewaesser: Layer-CRS EPSG:25832 und Ausdehnung in Metern bleiben erhalten. Die Gewässer bleiben über dem Gelände ausgerichtet. Für die Zuweisung eines Layer-CRS wäre eine gesicherte Angabe zur Quelldatei nötig. Stellen Sie vor dem Speichern wieder EPSG:25832 als Projekt-CRS ein.',
@@ -387,47 +393,64 @@ def build():
         ['Ausdehnung','Kleinste und größte x- und y-Koordinate.']],
         [460,970],y=300,row_h=70,size=20)
     text(p,95,678,1405,59,'Vergleichen Sie beide Ausdehnungen. Die Gewässer reichen über das Raster hinaus.',18)
-    text(p,95,748,1405,83,'Die Karte soll in Grad angezeigt werden. Welches CRS ändern Sie: das des Gewässerlayers oder das des Projekts?',19,TEAL,True)
+    text(p,95,748,1405,83,'Die Karte soll in Grad angezeigt werden. Ändern Sie das CRS des Gewässerlayers oder das des Projekts?',19,TEAL,True)
 
-    p=slide('Kontrollen dokumentieren', 'Praxis · processing_notes.md',
-        'Projekt, Datenquelle, Modell, Layer-CRS und räumliche Ausdehnung werden für den späteren Wiedergebrauch im Paketprotokoll dokumentiert.',
-        qgis+'\n'+core)
-    text(p,95,215,1410,88,'Öffnen Sie documentation/processing_notes.md im Texteditor und ergänzen Sie den Abschnitt „Unit 10“.',24,bold=True)
-    table(p,['Layer','Quelle','Modell und CRS'],[
-        ['Gewässer','data_raw/marburg_basis.gpkg, Tabelle gewaesser','Linienvektor, EPSG:25832'],
-        ['DGM','data_raw/dgm_marburg_10m.tif','Höhenraster, EPSG:25832']],
-        [265,660,505],y=333,row_h=108,size=20)
-    text(p,95,678,1410,125,'Tragen Sie bei „Datenmodelle und Layer-CRS geprüft“ auch die ausgelesenen Ausdehnungen ein. Lassen Sie das Ergebnis des Öffnungstests noch frei.',21,TEAL,True)
+    p=slide('Was ändert sich bei der Anzeige in Grad?', 'Auflösung · Vom Kartenbild zur unveränderten Datenquelle',
+        'Der Wechsel betrifft das Projekt. Die Quelle ist bereits korrekt gekennzeichnet. Die Anzeige lässt sich zurückstellen, ohne die Gewässerdaten umzuschreiben.',qgis+'#eigenschaften-und-crs-eines-layers-prüfen')
+    text(p,95,224,1420,101,'Wir wechseln unten rechts das Projekt-CRS. Beim Gewässerlayer prüfen wir erneut Eigenschaften → Information.',23)
+    table(p,['Wir vergleichen','Vorher','Anzeige in Grad'],[
+        ['Projekt-CRS','EPSG:25832','EPSG:4326'],
+        ['Layer-CRS · gewaesser','EPSG:25832','EPSG:25832'],
+        ['Ostwerte im Layer','461 784–498 204 m','461 784–498 204 m']],
+        [514,458,458],y=358,row_h=83,size=21,colors={0:TEAL})
+    text(p,95,726,1410,106,'Die Datenquelle behält ihre Meterwerte. Stellen Sie das Projekt vor dem Speichern wieder auf EPSG:25832.',22,TEAL,True)
 
-    p=slide('QGIS beenden und das Projekt erneut öffnen', 'Praxis · Funktionstest',
-        'Nach dem vollständigen Beenden von QGIS liest eine neue Sitzung den gespeicherten Projektstand und die gespeicherten Datenpfade.',
-        qgis+'\n'+core)
-    steps(p,[('Speichern Sie unit10_einstieg.qgz.','Beide Layer sind eingeschaltet. Die Gewässerlinien liegen über dem DGM.'),
-             ('Beenden Sie QGIS vollständig.','Öffnen Sie die gespeicherte Projektdatei im Hauptordner mit QGIS.'),
-             ('Kontrollieren Sie den Wiederstart.','Sind die Linien über dem Höhenbild sichtbar? Blenden Sie die Gewässer aus und wieder ein.')],gap=156)
-    band(p,'Erwartet: Beide Layer sind sichtbar, ihre Datenpfade sind gültig.',size=22)
+    p=slide('Die Karte prüfen und sichern','Aufgabe 2 · Einzelarbeit · 15 Minuten',
+        'Im Abschnitt Unit 10 des Paketprotokolls stehen die beiden Dateipfade bereits. Die Kennung darf je nach Auswahl abweichen. Nach dem Neustart muss das Projekt die zwei Dateien ohne Hilfe finden.',core+'\n'+qgis+'#2-die-karte-prüfen-und-sichern')
+    link(p,95,216,535,'Kurzcheckliste',core)
+    link(p,625,216,780,'Schritt für Schritt mit Musterprotokoll',qgis+'#2-die-karte-prüfen-und-sichern')
+    text(p,95,282,1420,78,'Öffnen Sie documentation/processing_notes.md im Texteditor bei „Unit 10“.',20,TEAL,True)
+    for i,(label,body) in enumerate([
+        ('Linie auswählen','Klicken Sie in gewaesser mit dem Auswahlwerkzeug auf eine Linie. Tragen Sie die quell_id der markierten Tabellenzeile bei „Vektor“ ein.'),
+        ('Layer prüfen','Prüfen Sie beide Quellen unter Eigenschaften → Information. Tragen Sie bei „Datenmodelle und Layer-CRS geprüft“ je Layer Modell, EPSG-Code und Ausdehnung ein.'),
+        ('Neu öffnen','Speichern Sie unit10_einstieg.qgz mit EPSG:25832. Beenden Sie QGIS und öffnen Sie das Projekt erneut. Blenden Sie die Linien aus und wieder ein. Notieren Sie das Ergebnis.')]):
+        y=365+i*128
+        text(p,95,y,350,74,label,20,TEAL,True)
+        text(p,456,y,1060,125,body,18)
+    band(p,'Im Plenum zeigen Sie Ihre Kennung und prüfen, ob das Gelände beim Umschalten sichtbar bleibt.',y=751,size=17)
 
-    p=slide('Nach dem Öffnen fehlt ein Layer', 'Praxis · Fehlerdiagnose',
-        'In diesem Fall kann QGIS eine bereits im Projekt verzeichnete Datenquelle nicht finden.',
-        qgis)
-    text(p,115,255,250,250,'!',110,ORANGE,True,'CENTER')
-    text(p,430,245,1050,185,'Ein Layer ist nach dem Öffnen\nnicht erreichbar.',35,bold=True)
-    steps(p,[('A · Datenpfad und Dateiname prüfen',''),('B · Ein zufälliges CRS zuweisen',''),('C · Den Layer sofort neu erzeugen','')],y=475,gap=85)
-    band(p,'30 Sekunden zu zweit: Wählen Sie A, B oder C und begründen Sie.',size=23)
+    p=slide('So kann Ihr Protokoll aussehen','Auflösung zu Aufgabe 2 · Beispiel mit einem Lahnabschnitt',
+        'Die quell_id gehört zur selbst gewählten Linie. Die Ausdehnung gilt jeweils für den ganzen Layer. Beide Wertebereiche sind auf volle Meter gerundet. Die Gewässer reichen über den 20 × 20 km großen Rasterausschnitt hinaus. Auch innerhalb des Rasterrahmens gibt es Zellen ohne gültigen Höhenwert. Sie können in QGIS weiß erscheinen. NoData ist keine Höhe von null Metern.',
+        qgis+'#das-protokoll-vergleichen\n'+credits)
+    picture(p,media/'marburg-ausdehnung.svg',88,222,482,482*816/800).Description=(
+        'Das Gewässernetz reicht über den Rasterrahmen hinaus. Grün zeigt Höhenwerte. Schraffierte Bereiche enthalten keine Höhenwerte.')
+    text(p,84,730,490,90,'Blau gestrichelt · Gewässernetz\nRotbraun · Raster (20 × 20 km)',16,INK,False,'CENTER')
+    text(p,600,219,924,93,'Beispiel für „Vektor“ · gewaesser · quell_id 27251',20,TEAL,True)
+    table(p,['Angabe','Gewässer','Geländemodell'],[
+        ['Modell','Linien','Raster · 10 × 10 m'],
+        ['Layer-CRS','EPSG:25832','EPSG:25832'],
+        ['Ost (m)','461 784–498 204','474 000–494 000'],
+        ['Nord (m)','5 608 586–5 647 018','5 619 000–5 639 000']],
+        [204,355,356],x0=600,y=301,row_h=62,size=17,pad=11)
+    text(p,600,628,920,95,'Die Kennung gilt für Ihre Linie. Die Ausdehnung gilt für den ganzen Layer.',19,TEAL,True)
+    text(p,600,726,920,106,'Grün zeigt Zellen mit Höhenwert. Schraffierte Zellen haben keinen Wert (NoData) und erscheinen hier in QGIS weiß.',18)
 
-    p=slide('Ablage prüfen – dann Ergebnis sichern', 'Auflösung · Öffnungstest',
-        'Nach einer Änderung des Datenpfads zeigt ein weiterer Öffnungstest, ob QGIS den gespeicherten Arbeitsstand einschließlich beider Quellen wiederherstellen kann.',
-        qgis+'\n'+core)
-    steps(p,[('Antwort A: Datenpfad prüfen','Sind data_raw und Dateien am erwarteten Ort?'),
-             ('Falls nötig: Pfad reparieren','Die vorhandene Datei am richtigen Speicherort zuweisen.'),
-             ('Öffnungstest protokollieren','Notieren Sie, ob beide Layer beim Wiederöffnen sichtbar waren.')])
-    band(p,'Kernpfad fertig: Gewässerlayer und DGM öffnen ohne Pfadreparatur.',size=21)
+    p=slide('Findet das Projekt beide Quellen wieder?', 'Auflösung zu Aufgabe 2 · Nach dem Neustart',
+        'Die Karte erscheint mit beiden lokalen Layern. Ein rotes Ausrufezeichen verweist auf eine nicht erreichbare Quelle. Bei einer verdeckten Ebene müssen Häkchen und Reihenfolge geprüft werden.',qgis+'#typische-probleme\n'+credits)
+    picture(p,media/'qgis-marburg.png',85,218,780,780*959/1335)
+    for i,(label,body) in enumerate([
+        ('Nur die Linien verschwinden','Notieren Sie das Ergebnis unter „Projekt nach erneutem Öffnen vollständig“.'),
+        ('Die Linien sind verdeckt','Prüfen Sie Häkchen, Reihenfolge und Kartenausschnitt.'),
+        ('Rotes Ausrufezeichen','Prüfen Sie Pfad und Dateinamen in data_raw. Verknüpfen Sie die vorhandene Quelle erneut.')]):
+        y=228+i*188
+        text(p,898,y,622,63,label,21,TEAL if i<2 else ORANGE,True)
+        text(p,898,y+55,620,127,body,18)
 
     p=slide('Welche Quelle liegt auf Ihrem Rechner?', 'Datenquellen · Übergang',
-        'Ein Download liegt lokal vor. Ein Webdienst antwortet auf einzelne Anfragen über das Netzwerk. Datenstand, Quelle und Nutzungsbedingungen gehören bei beiden zur Dokumentation.',
+        'Die Gewässerlinien und das DGM liegen im Paketordner. Der Webdienst liefert auf Anfrage ein Kartenbild. Das Zugriffsdatum hält fest, wann wir das Bild abgerufen haben. Der Datenstand kann älter sein. Quelle, Datenstand und Nutzungsbedingungen stehen in den Metadaten.',
         sources+'\nBild: assets/images/unit10/download-webdienst.svg')
-    picture(p,ROOT/'assets/images/unit10/download-webdienst.svg',200,215,1200,540)
-    band(p,'Das lokale Projekt funktioniert bereits – jetzt folgt die WMS-Demo.',size=22)
+    picture(p,ROOT/'assets/images/unit10/download-webdienst.svg',230,207,1140,513)
+    band(p,'Gewässer und Gelände liegen im Ordner. Wie kommt die Schutzgebietskarte dazu?',y=742,size=19)
 
     p=slide('Was liefert ein Web Map Service?', 'Datenquellen · Gemeinsame Beobachtung',
         'Ein Web Map Service (WMS) liefert ein gerendertes Bild für den angeforderten Ausschnitt. Ein solcher Kartendienst kann zusätzlich Objektinformationen anbieten.',
@@ -435,44 +458,101 @@ def build():
     text(p,95,237,1410,125,'Ein Web Map Service (WMS) liefert auf Anfrage ein Kartenbild für den gewählten Ausschnitt.',29,bold=True)
     card(p,85,402,695,245,'Lokale Quelle','Die Gewässer liegen als Linien im GeoPackage vor.',size=23)
     card(p,820,402,695,245,'Webdienst','Das HLNUG liefert ein Bild der Schutzgebiete.',size=23)
-    text(p,95,695,1410,115,'Zu zweit während der Demo: Was zeigt das Kartenbild? Welche Daten brauchen Sie für die Analyse einzelner Objekte? Antworten Sie in zwei Sätzen.',22,TEAL,True)
+    text(p,95,695,1410,115,'Was erkennen Sie im Kartenbild? Welche Daten brauchen Sie, um zu prüfen, ob eine Beobachtung in einem Schutzgebiet liegt?',22,TEAL,True)
 
     p=slide('Schutzgebiete aus dem WMS anzeigen', 'Gemeinsame Demonstration',
         'Der HLNUG-Dienst bietet unter anderem den Layer Naturschutzgebiete an. Die Verbindungsadresse sowie die Herkunfts- und Nutzungsangaben sind im Paket dokumentiert.',
         sources)
-    steps(p,[('Datenquellenverwaltung → WMS/WMTS','Neue Verbindung: HLNUG Schutzgebiete Hessen.'),
-             ('Dienstadresse einfügen und verbinden','Wählen Sie den Layer Naturschutzgebiete und fügen Sie ihn hinzu.'),
-             ('Gemeinsamen Ausschnitt betrachten','Legen Sie den WMS zwischen die Gewässerlinien und das DGM.')],y=221,gap=145)
-    link=text(p,102,679,1390,62,'Dienstadresse des HLNUG (auch in documentation/quellen.md)',22,TEAL,True)
-    hyperlink(link,WMS_URL)
-    text(p,102,754,1390,72,'Am eigenen Gerät ist die WMS-Einrichtung freiwillig.',21,MUTED)
+    steps(p,[('Datenquellenverwaltung → WMS/WMTS','Nennen Sie die neue Verbindung „HLNUG Schutzgebiete Hessen“.'),
+             ('Dienstadresse einfügen und verbinden','Verbinden Sie sich und laden Sie „Naturschutzgebiete“.'),
+             ('Gemeinsamen Ausschnitt betrachten','Blenden Sie das DGM aus. Legen Sie die Gewässer über das Kartenbild.')],y=221,gap=145)
+    address=text(p,102,679,1390,62,'Dienstadresse des HLNUG (auch in documentation/quellen.md)',22,TEAL,True)
+    hyperlink(address,WMS_URL)
+    text(p,102,752,1390,80,'Die Einrichtung am eigenen Gerät ist freiwillig. Im Paket finden Sie das Kartenbild unter ersatz/wms_schutzgebiete.png.',18,MUTED)
 
-    p=slide('Was können Sie im Kartenbild untersuchen?', 'Auflösung · Online und mit Ersatzmaterial',
-        'Die vorbereitete WMS-Abbildung und der gespeicherte Capabilities-Auszug beziehen sich auf den im Paket dokumentierten Abruf. Eine lokale Linie kann als Feature ausgewählt werden. Im WMS-Kartenbild ist dieselbe Art geometrischer Auswertung nicht verfügbar.',
-        sources+'\nErsatzbild aus assets/data/marburg/marburg_geodaten.zip')
-    box(p,85,226,475,475,PALE,GRID)
-    picture(p,WMS_IMAGE,98,239,449,449)
-    text(p,85,711,500,91,'HLNUG · Naturschutzgebiete\nKartenbild aus dem Übungspaket',17,MUTED)
-    text(p,605,230,900,77,'Eine mögliche Antwort',26,TEAL,True)
-    text(p,605,320,900,212,'Das WMS-Bild zeigt die Lage der Naturschutzgebiete. Ihre Grenzen lassen sich im lokalen Layer schutzgebiete an den zwölf Polygonen mit kategorie = NSG untersuchen.',25)
-    text(p,605,565,900,215,'Zum Nachschlagen: ersatz/wms_schutzgebiete.png, ersatz/wms_capabilities.xml und documentation/quellen.md. Im Protokoll Abrufdatum oder Offline-Ersatz vermerken.',21)
+    p=slide('Was zeigt das Lahnknie bei Michelbach?', 'Auflösung · Ein Schutzgebiet im selben Kartenausschnitt',
+        'Links zeigt die Schraffur im WMS-Bild die Lage des Gebiets. Rechts gehört zum Polygon die Tabellenzeile mit der Kennung NSG:358 im Layer schutzgebiete. Das Polygon ermöglicht die räumliche Auswahl von Fundorten. Diese Auswahl ist heute noch keine Aufgabe. Für neue WMS-Abfragen zählt das eigene Zugriffsdatum. Der Abruf am 14.12.2026 belegt den Zeitpunkt der Bildanforderung. Der Datenstand kann abweichen. Beide Ausschnitte reichen in EPSG:25832 von 476800 bis 479600 m Ost und von 5632000 bis 5634400 m Nord. Darstellung auf der Grundlage von Daten des Hessischen Ministeriums für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU). Keine rechtsverbindliche Auskunft.',
+        sources+'#kurze-übung\n'+materials+'\n'+HLNUG+'\n'+WMS_URL)
+    for x,label,asset,description in [
+            (85,'WMS · Kartenbild','wms-lahnknie.png','Die violette Schraffur zeigt die Lage des Naturschutzgebiets.'),
+            (554,'GeoPackage · Polygon','lahnknie-polygon.svg','Das grüne Polygon bildet die Grenze und die Fläche des Naturschutzgebiets im selben Ausschnitt ab.')]:
+        text(p,x,215,448,60,label,20,TEAL,True,'CENTER')
+        box(p,x,288,448,384,0xF2F7FA)
+        picture(p,media/asset,x,288,448,384).Description=description
+    text(p,85,683,917,48,'HMLU / HLNUG · WMS-Abruf 14.12.2026 · Kurspaket Marburg · EPSG:25832',13,MUTED,False,'CENTER')
+    text(p,1041,215,480,100,'Wie prüfen wir, ob ein Fundort im Gebiet liegt?',21,TEAL,True)
+    text(p,1041,337,480,223,'Das Bild zeigt die Lage. Für die räumliche Auswahl vergleichen wir den Fundpunkt mit dem Polygon im Layer schutzgebiete.',18)
+    table(p,['quell_id','kategorie'],[['NSG:358','NSG']],[234,240],x0=1041,y=557,row_h=62,size=18,pad=11)
+    text(p,92,740,1420,94,'Notieren Sie das Abrufdatum oder die Nutzung des Ersatzbilds. Falls Sie den WMS-Layer geladen haben, entfernen Sie ihn und blenden Sie das DGM wieder ein.',18,TEAL,True)
 
-    p=slide('Exit-Ticket: Was speichert Ihr Projekt?', 'Abschluss · Ohne Nachschlagen',
-        'Das Exit-Ticket greift die Projektdatei und die Quellen des eigenen Öffnungstests auf.',
-        overview)
-    text(p,100,249,1400,99,'Sie möchten einer anderen Person Ihre Karte weitergeben.',29,bold=True)
-    text(p,100,403,1390,195,'Was steckt in unit10_einstieg.qgz, und welche Dateien braucht die andere Person, damit sie Gewässer und Höhenmodell sehen kann?',32)
-    band(p,'1 Minute zu zweit: Formulieren Sie ohne Nachschlagen eine kurze Antwort.',size=22)
+    p=slide('Was geben Sie nach der Sitzung weiter?', 'Abschluss · Vom Modell zur nutzbaren Karte',
+        'Die relativen Verweise beginnen im Ordner der Projektdatei und führen in data_raw zu den beiden Quellen. Ein Öffnungstest im kopierten Ordner zeigt, ob die Verweise am neuen Ort funktionieren. Eine gespeicherte WMS-Verbindung benötigt für neue Kartenbilder zusätzlich einen erreichbaren Server.',overview+'#exit-ticket')
+    text(p,95,215,1400,115,'Welche Dateien braucht jemand, um Ihre Karte zu öffnen?',27,TEAL,True)
+    table(p,['Datei im Arbeitsordner','Wofür wird sie gebraucht?'],[
+        ['unit10_einstieg.qgz','Ansicht, Reihenfolge und Datenpfade'],
+        ['data_raw/marburg_basis.gpkg','Gewässerlinien und ihre Attribute'],
+        ['data_raw/dgm_marburg_10m.tif','Höhenwerte der Rasterzellen']],
+        [692,738],y=359,row_h=83,size=19)
+    text(p,95,729,1415,102,'Geben Sie den ganzen Ordner marburg_geodaten weiter. Bei relativen Pfaden findet QGIS die Daten vom Projektordner aus auch am neuen Ort.',19,TEAL,True)
 
-    p=slide('Was gehört zum vollständigen Arbeitsordner?', 'Auflösung · Nachbereitung',
-        'Die Projektdatei enthält Darstellungsregeln und Verweise. Die eigentlichen Gewässergeometrien und Rasterwerte liegen in den Dateien im Datenordner. Die einzige Übungsaufgabe sind die JiTT-Fragen zu Unit 10.',
-        assignment)
-    text(p,100,217,1400,72,'Eine mögliche Antwort',26,TEAL,True)
-    text(p,100,298,1400,219,'Das QGIS-Projekt speichert die Ansicht, die Layerreihenfolge und die Pfade. Die Gewässerlinien liegen in marburg_basis.gpkg, die Höhen in dgm_marburg_10m.tif. Geben Sie den Arbeitsordner mit seiner Struktur weiter.',26,bold=True)
-    card(p,85,530,695,200,'Nachbereitung','Beantworten Sie die JiTT-Fragen zu Unit 10 in ILIAS.',size=22)
-    card(p,820,530,695,200,'Unit 11','Nach der Winterpause arbeiten Sie im selben Ordner mit Beobachtungspunkten weiter.',size=21)
-    link=text(p,101,762,1400,55,'Zur Übungsaufgabe auf der Kursseite',21,TEAL,True)
-    hyperlink(link,assignment)
+    p=slide('Was nehmen Sie aus Unit 10 mit?', 'Abschluss · Die drei Leitfragen',
+        'Die Darstellung richtet sich nach der Frage. In QGIS werden Datenquellen als Layer kombiniert. Ein Projekt bewahrt den Arbeitsstand und die Verweise auf diese Quellen.',overview+'\n'+assignment)
+    for i,(title,body) in enumerate([
+        ('Modell wählen','Ein Punkt verortet die Station, eine Linie den Fluss. Ein Raster zeigt die Höhe, ein Polygon die Wasserfläche.'),
+        ('Projekt prüfen','Nach dem Neustart lässt sich die Linie ein- und ausblenden. Die Zeile in der Tabelle gehört zu genau einem Abschnitt.'),
+        ('Quellen kennen','Dateien liegen im Ordner. Der Schutzgebiets-WMS liefert ein Kartenbild für den gewählten Ausschnitt.')]):
+        y=223+i*155
+        box(p,85,y,1430,141,PALE)
+        text(p,110,y+20,362,105,title,21,TEAL,True)
+        text(p,493,y+15,990,120,body,19)
+    link(p,92,717,530,'Zum JiTT-Auftrag für Unit 10',assignment,20)
+    text(p,590,716,905,102,'Nach der Winterpause arbeiten Sie im selben Ordner mit Beobachtungspunkten weiter.',20)
+
+    p=slide('Welche Information liefert das Modell?', 'Zum Nachlesen · Datenmodelle',
+        'Einzelbeobachtungen haben Positionen, Radwege einen Verlauf, Schutzgebiete eine Fläche und Grenze. Die Skizzen im HTML zeigen die drei Geometrien im selben Koordinatengitter. Beim Waldpolygon verdeutlicht der Vergleich von 6 × 4 und 24 × 16 Zellen, wie die Zellgröße die Darstellung des Randes beeinflusst.',
+        model+'#kurze-übung\n'+model+'#das-vektormodell\n'+model+'#vektor-und-raster-im-vergleich')
+    table(p,['Fall','Modell','Was bleibt erhalten?'],[
+        ['A · Fundort','Punkt','Fundort eines Feuersalamanders'],
+        ['B · Radweg','Linie','Verlauf des Wegs'],
+        ['C · Schutzgebiet','Polygon','Die Grenze umschließt die geschützte Fläche.'],
+        ['D · Höhe','Raster','Jede belegte Zelle trägt einen Höhenwert.'],
+        ['E · Landbedeckung','Raster','Jede Zelle trägt eine Klasse, etwa Wald.']],
+        [330,265,835],y=212,row_h=78,size=20)
+    text(p,93,695,1420,59,'Eine Linie zeigt den Grenzverlauf. Das Polygon erfasst auch die geschützte Fläche.',20,TEAL,True)
+    link(p,93,773,668,'Punkt, Linie und Polygon im Gitter',model+'#das-vektormodell',17)
+    link(p,805,773,723,'Waldgrenze im groben und feinen Raster',model+'#vektor-und-raster-im-vergleich',17)
+
+    p=slide('Arbeitsordner und Projekt vorbereiten', 'Zum Nachlesen · Schritt 1',
+        'Wie in Unit 07 erschließt die README den Aufbau. documentation/quellen.md beschreibt die Herkunft der Daten. Eigene Arbeitsschritte gehören in documentation/processing_notes.md.',
+        qgis+'\n'+core)
+    text(p,100,222,1400,65,'Öffnen Sie den entpackten Ordner marburg_geodaten.',27,bold=True)
+    text(p,105,322,695,340,'README.md\ndata_raw/\ndocumentation/quellen.md\ndocumentation/processing_notes.md',23,TEAL,True)
+    text(p,825,315,670,315,'Projekt → Neu. Klicken Sie unten rechts auf die CRS-Angabe und wählen Sie EPSG:25832. Speichern Sie als unit10_einstieg.qgz direkt im Hauptordner.',24)
+    text(p,100,689,1410,118,'Wie in Unit 07 erschließt die README die Ablage. quellen.md nennt die Herkunft, processing_notes.md hält Ihre Arbeitsschritte fest.',22,TEAL,True)
+
+    p=slide('Gewässerlayer laden', 'Zum Nachlesen · Schritt 2',
+        'Das Gewässernetz stammt aus der Tabelle gewaesser des GeoPackages. Die 412 Linienfeatures sind Datensätze im Ausschnitt, keine Zählung eigenständiger Flüsse.',
+        qgis+'\n'+core)
+    steps(p,[('Öffnen Sie data_raw im QGIS-Browser.','Verwenden Sie den entpackten Paketordner.'),
+             ('Klappen Sie marburg_basis.gpkg auf.','Doppelklicken Sie auf die Tabelle gewaesser.'),
+             ('Zoomen Sie auf den Gewässerlayer.','Rechtsklick auf gewaesser → Auf Layer zoomen.')])
+    band(p,'gewaesser · 412 Gewässerabschnitte · EPSG:25832',size=22)
+
+    p=slide('Höhenraster laden', 'Zum Nachlesen · Schritt 3',
+        'Das digitale Geländemodell hat 2000 × 2000 Zellen mit 10 m Kantenlänge. Die Zahlen im Raster sind Höhen in Metern. Flächen ohne Höhenwert können durchsichtig erscheinen.',
+        qgis+'\n'+core)
+    steps(p,[('Öffnen Sie data_raw im QGIS-Browser.','Doppelklicken Sie auf dgm_marburg_10m.tif.'),
+             ('Zoomen Sie auf den Rasterlayer.','Rechtsklick auf den Rasterlayer → Auf Layer zoomen.'),
+             ('Eigenschaften kurz prüfen','Raster · 2000 × 2000 · 10 m · EPSG:25832')])
+    band(p,'Jetzt sind genau ein Vektorlayer und ein Rasterlayer geladen.',size=23)
+
+    p=slide('QGIS beenden und das Projekt erneut öffnen', 'Zum Nachlesen · Funktionstest',
+        'Nach dem vollständigen Beenden von QGIS liest eine neue Sitzung den gespeicherten Projektstand und die gespeicherten Datenpfade.',
+        qgis+'\n'+core)
+    steps(p,[('Speichern Sie unit10_einstieg.qgz.','Beide Layer sind eingeschaltet. Die Gewässerlinien liegen über dem DGM.'),
+             ('Beenden Sie QGIS vollständig.','Öffnen Sie die gespeicherte Projektdatei im Hauptordner mit QGIS.'),
+             ('Kontrollieren Sie den Wiederstart.','Sind die Linien über dem Höhenbild sichtbar? Blenden Sie die Gewässer aus und wieder ein.')],gap=156)
+    band(p,'Beide Layer sind sichtbar und ihre Datenpfade gültig.',size=22)
 
     p=slide('WMS oder WFS?', 'Reserve · Datenquellen unterscheiden',
         'Ein WMS liefert Kartenbilder, ein WFS Vektorfeatures einschließlich Geometrie und Attributen.',
@@ -483,9 +563,9 @@ def build():
     band(p,'Ähnlicher sichtbarer Inhalt – technisch unterschiedliche Lieferung.',size=21)
 
     p=slide('Materialien und Quellen', 'Reserve · zum Nachschlagen',
-        'Die Kursabbildungen stellen fachliche Zusammenhänge schematisch dar. Das WMS-Ersatzbild stammt aus dem Marburger Übungspaket.',
+        'Originaldaten, Auszüge, Bildschirmaufnahme, schematischer Fluss und Kartenbild sind im HTML-Kurs beschrieben. Quellen und Lizenzen finden Sie auf der Materialseite und in documentation/quellen.md.',
         '\n'.join([overview,model,qgis,sources,assignment,core,QDOC,HLNUG,WMS_URL]))
-    links=[('GeoMOER · Überblick Unit 10',overview),
+    links=[('GeoMOER · Marburger Übungspaket und Quellen',materials),
            ('GeoMOER · QGIS-Kernpfad Unit 10',core),
            ('GeoMOER · Einführung in QGIS',qgis),
            ('GeoMOER · Datenquellen und WMS',sources),
@@ -494,7 +574,7 @@ def build():
     for i,(label,url) in enumerate(links):
         sh=text(p,110,222+i*71,1380,60,label,25,TEAL,True)
         hyperlink(sh,url)
-    text(p,110,676,1390,124,'Paketstand: 08.09.2026 · Kursversion: QGIS 3.44.15 „Solothurn“\nLayout: Universität-Marburg-Vorlage · Titel-/Abschlussbild: FB19-Vorlage\nLehrabbildungen: vorhandene SVGs der Unit 10',17,MUTED)
+    text(p,110,676,1390,124,'QGIS 3.44.15 „Solothurn“ · GeoMOER · Universität Marburg und FB19\nGewässer · HLNUG (CC BY 4.0) · Höhen · Hessen Geodatenmanagement (dl-de/zero-2-0)\nNaturschutzgebiete · HMLU, bereitgestellt vom HLNUG · Marburger Sensorprojekt, Station 24',17,MUTED)
 
     p=slide('Vielen Dank für Ihre Aufmerksamkeit', 'Abschluss',
         'Geodaten · Unit 10 · Fachbereich 19, Philipps-Universität Marburg.',
@@ -537,7 +617,9 @@ def main():
                 FB19_IMAGE.write_bytes(archive.read('ppt/media/image2.png'))
             with ZipFile(PACKAGE) as archive:
                 WMS_IMAGE.write_bytes(archive.read('marburg_geodaten/ersatz/wms_schutzgebiete.png'))
-            DOC=desktop.loadComponentFromURL(TEMPLATE.as_uri(),'_blank',0,(prop('Hidden',True),))
+            template=Path(profile)/TEMPLATE.name
+            copyfile(TEMPLATE, template)
+            DOC=desktop.loadComponentFromURL(template.as_uri(),'_blank',0,(prop('Hidden',True),))
             masters=DOC.getMasterPages()
             MASTERS={masters.getByIndex(i).Name:masters.getByIndex(i) for i in range(masters.Count)}
             pages=DOC.getDrawPages()
@@ -555,6 +637,7 @@ def main():
             DOC.storeToURL((OUT/'unit10_praesenz.pdf').as_uri(),(prop('FilterName','impress_pdf_Export'),prop('Overwrite',True),
                 prop('FilterData',(prop('ExportNotesPages',False),prop('ExportHiddenSlides',True),prop('UseTaggedPDF',True)))))
             DOC.close(True)
+            copyfile(OUT/'unit10_praesenz.pdf', ROOT/'assets/pdfs/Geodaten_Slides_Unit10.pdf')
             with (OUT/'moderation.md').open('w') as fp:
                 fp.write('# Unit 10 – Erläuterungen und Quellen zu den Folien\n\n')
                 for r in RECORDS:

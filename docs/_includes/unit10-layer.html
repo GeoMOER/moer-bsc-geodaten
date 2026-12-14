@@ -1,0 +1,55 @@
+<style>
+.u10-stack{border:1px solid #aac2d0;border-radius:.4em;background:#f4f8fa;padding:.8em;margin:1.4em 0;min-width:0}
+.u10-stack legend{color:#154263;font-weight:700;background:white;padding:0 .4em}
+.u10-stack .u10-controls{display:flex;flex-wrap:wrap;gap:.45em 1.1em;margin:0 0 .7em}
+.u10-stack label{font-size:.92em;display:flex;align-items:center;gap:.45em;cursor:pointer;margin:0}
+.u10-stack input{margin:0;width:1em;height:1em;accent-color:#004899}
+.u10-stack input:focus-visible{outline:3px solid #c24817;outline-offset:3px}
+.u10-stack .u10-map{position:relative;overflow:hidden;background:white;aspect-ratio:10/7}
+.u10-stack .u10-map img{position:absolute;inset:0;width:100%;height:100%;margin:0;box-shadow:none;border:0}
+.u10-stack output{display:block;color:#123557;font-size:.88em;margin-top:.7em}
+.u10-stack [hidden]{display:none}
+@media print{#u10-interaction{display:none}}
+</style>
+<fieldset class="u10-stack" id="u10-layer">
+  <legend>Marburg · Schichten der Karte</legend>
+  <div id="u10-interaction" hidden>
+    <p>Blenden Sie die Gewässer aus und wieder ein. Legen Sie anschließend das Höhenraster nach oben. Was passiert mit den Linien?</p>
+    <div class="u10-controls">
+      <label><input type="checkbox" checked id="u10-water">Gewässer</label>
+      <label><input type="checkbox" checked id="u10-dem">Höhenraster</label>
+      <label><input type="checkbox" id="u10-front">Höhenraster nach oben</label>
+    </div>
+  </div>
+  <div class="u10-map" role="img" aria-label="Marburg, 4 km von West nach Ost. Die Lahn verläuft durch das helle Tal.">
+    <img id="u10-landscape" src="{{ '/assets/images/unit10/marburg-gelaende.svg' | relative_url }}" alt="">
+    <img id="u10-streams" src="{{ '/assets/images/unit10/marburg-gewaesser.svg' | relative_url }}" alt="">
+  </div>
+  <output aria-live="polite" id="u10-status">Beide Layer sind eingeschaltet. Die blauen Linien liegen über dem Gelände.</output>
+  <p id="u10-comparison"><a href="{{ '/assets/images/unit10/marburg-stapel.svg' | relative_url }}">Beide Reihenfolgen im Bild vergleichen</a>. Was passiert mit den Linien, wenn das Höhenraster oben liegt?</p>
+</fieldset>
+<script>
+(function () {
+  const panel = document.getElementById('u10-layer');
+  const get = name => panel.querySelector('#u10-' + name);
+  function showLayers() {
+    const water = get('water').checked, dem = get('dem').checked, top = get('front').checked;
+    get('landscape').hidden = !dem;
+    get('streams').hidden = !water;
+    get('landscape').style.zIndex = top ? 2 : 0;
+    get('streams').style.zIndex = 1;
+    let message = 'Beide Layer sind ausgeblendet. Schalten Sie mindestens einen Layer ein.';
+    if (water && dem) message = top
+      ? 'Beide Layer sind eingeschaltet. Das Raster verdeckt die Linien. Legen Sie die Gewässer wieder nach oben.'
+      : 'Beide Layer sind eingeschaltet. Die blauen Linien liegen über dem Gelände.';
+    else if (dem) message = 'Nur das Gelände ist sichtbar. Das helle Band markiert das tiefer gelegene Lahntal.';
+    else if (water) message = 'Nur die Gewässer sind sichtbar. Die kräftige blaue Linie zeigt die Lahn.';
+    get('status').textContent = message;
+    panel.querySelector('.u10-map').setAttribute('aria-label', 'Marburg, 4 km von West nach Ost. ' + message);
+  }
+  panel.addEventListener('change', showLayers);
+  showLayers();
+  get('interaction').hidden = false;
+  get('comparison').hidden = true;
+})();
+</script>

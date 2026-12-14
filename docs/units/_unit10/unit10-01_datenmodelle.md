@@ -8,17 +8,30 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
+{% include unit10-bildstil.html %}
+
 <!-- Introtext: Von der räumlichen Wirklichkeit zu einer für Computer verarbeitbaren Darstellung. -->
 
 ## Von der Wirklichkeit zu Daten
 
-Die räumliche Wirklichkeit ist komplex: Es gibt einzelne Bäume, verzweigte Straßennetze, unscharfe Waldgrenzen und kontinuierliche Übergänge von Höhe oder Temperatur. Ein Computer kann diese Wirklichkeit nicht vollständig speichern. Wir müssen auswählen, welche Eigenschaften für unsere Fragestellung wichtig sind und wie wir sie in Daten übersetzen.
+Vier Temperaturmessungen, vier Punkte auf der Karte? Am Firmaneiplatz stammen alle vier Werte von **derselben Station**. Nur der Zeitpunkt und der Messwert wechseln. Hier ist ein Ausschnitt aus der [Tabelle aus Unit 09]({{ '/unit09/unit09-00_overview.html' | relative_url }}).
 
-Ein **Geodatenmodell** legt fest, wie räumliche Objekte und Phänomene digital dargestellt werden. Dabei werden Details bewusst ausgewählt, vereinfacht oder weggelassen.
+| Messung um 02:00 Uhr | Temperatur | Station |
+|---|---:|---|
+| 09.07.2026 | 23,65 °C | Firmaneiplatz |
+| 10.07.2026 | 22,98 °C | Firmaneiplatz |
+| 11.07.2026 | 24,57 °C | Firmaneiplatz |
+| 12.07.2026 | 25,43 °C | Firmaneiplatz |
 
-> **Merksatz:** Geodaten sind Modelle der Realität. Das geeignete Modell hängt von Fragestellung, Maßstab und benötigtem Detailgrad ab.
+Ein **Geodatenmodell** legt fest, welche Eigenschaften wir für unsere Fragestellung digital abbilden. Für den Messort genügt ein Punkt. In welcher Richtung die Lahn verläuft, erkennen wir an einer Linie. Für die Geländehöhe in der Umgebung brauchen wir viele Werte, die wir in einem regelmäßigen Gitter speichern können.
 
-![Vektorfeatures und Rasterzellen modellieren unterschiedliche Aspekte räumlicher Wirklichkeit.]({{ '/assets/images/unit10/datenmodelle.svg' | relative_url }})
+[![Marburg mit der Station Firmaneiplatz als rotem Punkt, der Lahn als kräftiger blauer Linie und dem Gelände als Raster. Rechts ist die Höhenzelle der Station mit 183,1 m umrandet.]({{ '/assets/images/unit10/marburg-modelle.svg' | relative_url }})]({{ '/assets/images/unit10/marburg-modelle.svg' | relative_url }})
+
+Links liegt die kräftige blaue Linie der Lahn im hellen Tal. Dunklere Farben kennzeichnen höheres Gelände. Rechts sehen Sie 25 Zellen des Höhenrasters um den Stationspunkt. Jede Zelle steht für 10 × 10 m. Die Zahl in der markierten Zelle ist ein **Geländewert** für diese Fläche. Die Temperaturmessungen bleiben der Station zugeordnet.
+
+*Die Übersicht fasst jeweils 4 × 4 Zellen zusammen. Der vergrößerte Ausschnitt ist insgesamt 50 × 50 m groß. Jede seiner 25 Zellen misst 10 × 10 m. Die Höhen sind auf 0,1 m gerundet. Stationspunkt aus dem Marburger Sensorprojekt.*
+
+*Darstellung auf der Grundlage von Daten des Hessischen Landesamtes für Naturschutz, Umwelt und Geologie (HLNUG), [Gewässernetz 1:25.000](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/wasser), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geländehöhen aus dem ATKIS DGM1 von Hessen Geodatenmanagement, [dl-de/zero-2-0](https://www.govdata.de/dl-de/zero-2-0). Ausschnitt und Vereinfachung für den Kurs. [Daten und Bearbeitung]({{ '/material/marburg.html' | relative_url }})*
 
 ## Objekte und kontinuierliche Phänomene
 
@@ -56,65 +69,57 @@ Diese Unterscheidung ist eine hilfreiche Orientierung, aber keine unveränderlic
 
 ## Das Vektormodell
 
-Im **Vektormodell** wird die Lage und Form räumlicher Objekte durch Koordinaten beschrieben. Die grundlegenden Geometrietypen sind **Punkt**, **Linie** und **Polygon**.
+Das **Vektormodell** beschreibt Lage und Form einzelner Objekte durch Koordinaten. Die grundlegenden Geometrietypen sind **Punkt**, **Linie** und **Polygon**.
+
+Wie viel muss man speichern, um einen Ort, einen Verlauf oder eine Fläche wiederzugeben? Die drei Skizzen verwenden dasselbe Koordinatengitter. Lesen Sie zuerst die waagerechte x-Achse, dann die senkrechte y-Achse ab.
+
+<div class="u10-reihe u10-drei" markdown="1">
+<div markdown="1">
 
 ### Punkte
 
-Ein Punkt beschreibt eine einzelne Position. Er besitzt keine dargestellte Länge oder Fläche.
+<a href="{{ '/assets/images/unit10/vektor-punkt.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/vektor-punkt.svg' | relative_url }}" alt="Ein roter Punkt hat die Koordinaten x gleich 2 und y gleich 3. Gestrichelte Hilfslinien führen zu den Achsen."></a>
 
-Typische Beispiele:
+Der **Ort** der Messstation ist durch das Koordinatenpaar (2 &#124; 3) festgelegt. Die Größe des Punktsymbols sagt nichts über die Größe der Station aus.
 
-* Fundort einer Art,
-* Wetterstation,
-* Bushaltestelle,
-* einzelner Baum oder
-* Stadt auf einer kleinmaßstäbigen Übersichtskarte.
+Weitere Beispiele sind Bäume, Fundorte und Haltestellen.
+
+</div>
+<div markdown="1">
 
 ### Linien
 
-Eine Linie verbindet mehrere Punkte zu einem Verlauf. Sie besitzt eine dargestellte Länge, aber keine dargestellte Fläche.
+<a href="{{ '/assets/images/unit10/vektor-linie.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/vektor-linie.svg' | relative_url }}" alt="Eine durchgehende blaue Linie verbindet die fünf Stützpunkte in ihrer Reihenfolge."></a>
 
-Typische Beispiele:
+Wir verbinden fünf Stützpunkte der Reihe nach. Die Linie zeigt den **Verlauf** des Flusses. An ihr lässt sich die Länge des Abschnitts messen.
 
-* Straße,
-* Flusslauf,
-* Wanderweg,
-* Bahnstrecke oder
-* Grenze als Verlauf.
+Weitere Beispiele sind Straßen, Wanderwege und Bahnstrecken.
+
+</div>
+<div markdown="1">
 
 ### Polygone
 
-Ein Polygon ist eine geschlossene Fläche. Es beschreibt die Lage, Form und räumliche Ausdehnung eines Gebietes.
+<a href="{{ '/assets/images/unit10/vektor-polygon.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/vektor-polygon.svg' | relative_url }}" alt="Fünf Eckpunkte sind zu einem geschlossenen Rand verbunden. Die Fläche im Inneren ist grün gefüllt."></a>
 
-Typische Beispiele:
+Wir verbinden den letzten Eckpunkt mit dem ersten. Zum Polygon gehören der geschlossene Rand und die **Fläche** des Waldes darin.
 
-* Gebäudegrundriss,
-* See,
-* Schutzgebiet,
-* Landkreis oder
-* Waldfläche.
+Weitere Beispiele sind Seen, Gebäude und Schutzgebiete.
 
-| Geometrietyp | beschreibt vor allem | Beispiel |
-|---|---|---|
-| Punkt | Position | Messstation |
-| Linie | Verlauf und Länge | Straße |
-| Polygon | Form und Fläche | Gemeindegebiet |
+</div>
+</div>
+
+Bei der Linie können wir dem Verlauf folgen. Beim Polygon können wir zusätzlich fragen, ob ein Ort innerhalb der Fläche liegt.
 
 ## Features und Attribute
 
-Ein einzelnes räumliches Objekt in einem Vektorlayer wird häufig als **Feature** bezeichnet. Ein Feature besteht aus:
+Eine Kartenebene mit Vektordaten heißt **Vektorlayer**. Ein einzelnes Objekt darin nennen wir **Feature**. Zu jedem Feature gehören eine **Geometrie** und **Attribute**. Die Geometrie beschreibt, wo das Objekt liegt und welche Form es hat. Die Attribute geben Auskunft über seine Eigenschaften, zum Beispiel den Namen.
 
-* einer **Geometrie**, welche Lage und Form beschreibt, und
-* **Attributen**, welche die Eigenschaften des Objektes beschreiben.
+In der Tabelle `gewaesser` aus dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) kommt der Name „Lahn“ zweimal vor. Was unterscheidet die beiden Einträge auf der Karte?
 
-Ein Baumkataster könnte beispielsweise jeden Baum als Punkt speichern. Die zugehörige Tabellenzeile enthält weitere Eigenschaften:
+{% include unit10-lahn.html %}
 
-| baum_id | art | pflanzjahr | höhe_m | Geometrie |
-|---:|---|---:|---:|---|
-| 101 | Stieleiche | 1998 | 14.2 | Punkt |
-| 102 | Winterlinde | 2012 | 7.6 | Punkt |
-
-Jede Tabellenzeile gehört genau zu einem Feature. Wird ein Baum auf der Karte ausgewählt, kann die GIS-Software deshalb die passende Zeile in der Attributtabelle anzeigen.
+Die Kennung im Feld `quell_id` unterscheidet die Abschnitte. In QGIS funktioniert die Auswahl auch in der anderen Richtung. Wenn Sie eine Linie auswählen, können Sie die [zugehörige Zeile anzeigen](unit10-02_qgigs.html#attributtabelle-öffnen). Der Datensatz enthält **412 Gewässerabschnitte**. 272 tragen keinen Namen, aber jeder Abschnitt hat eine eigene Kennung.
 
 > **Verbindung zur Tabellenarbeit:** Vektordaten ergänzen tabellarische Sachdaten um eine räumliche Geometrie.
 
@@ -122,7 +127,7 @@ Jede Tabellenzeile gehört genau zu einem Feature. Wird ein Baum auf der Karte a
 
 Im **Rastermodell** wird der Raum in ein regelmäßiges Gitter aus Zeilen und Spalten aufgeteilt. Jede **Rasterzelle** beziehungsweise jedes **Pixel** repräsentiert einen kleinen räumlichen Ausschnitt und speichert einen Wert.
 
-Ein digitales Höhenmodell könnte beispielsweise für jede Rasterzelle die Höhe in Metern enthalten. Ein Landbedeckungsraster könnte stattdessen eine Klasse wie Wald, Acker oder Siedlung speichern.
+Im digitalen Geländemodell (DGM) für Marburg gibt die Zahl in einer Zelle die Höhe des Geländes in Metern an. Das Kursraster enthält 2 000 Spalten und 2 000 Zeilen. Bei 10 m Kantenlänge pro Zelle ist der Ausschnitt 20 km breit und 20 km hoch. Wo keine Höhe vorliegt, ist die Zelle als **NoData** gekennzeichnet. Eine solche Lücke bedeutet keine Höhe von null Metern.
 
 Wichtige Eigenschaften eines Rasters sind:
 
@@ -142,9 +147,48 @@ Rasterzellen können unterschiedliche Arten von Werten enthalten:
 * **kontinuierliche Raster** enthalten Mess- oder Schätzwerte wie Höhe, Temperatur oder Niederschlag,
 * **kategoriale Raster** enthalten Klassen wie Wald, Wasser, Acker oder Siedlung.
 
-Raster ist daher nicht gleichbedeutend mit „kontinuierlich“. Das Datenmodell beschreibt zunächst die regelmäßige Anordnung der Zellen. Die Bedeutung der Zellwerte muss zusätzlich aus den Metadaten hervorgehen.
+Die Rahmen markieren in beiden Gittern dieselbe Zelle in der **zweiten Zeile von oben und dritten Spalte von links**. Was erfahren Sie über diesen Ort?
+
+<div class="u10-reihe">
+  <div>
+    <strong>Geländehöhe in Metern</strong>
+    <a href="{{ '/assets/images/unit10/raster-hoehen.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/raster-hoehen.svg' | relative_url }}" alt="Höhenraster mit vier Zeilen und vier Spalten. Die umrahmte Zelle zeigt 217 Meter, links daneben stehen 211 Meter. Dunklere Zellen liegen höher."></a>
+    <p>Die Zelle enthält <b>217 m</b>. Sie liegt 6 m höher als die benachbarte Zelle links.</p>
+  </div>
+  <div>
+    <strong>Landbedeckung</strong>
+    <a href="{{ '/assets/images/unit10/raster-klassen.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/raster-klassen.svg' | relative_url }}" alt="Klassifiziertes Raster im gleichen Ausschnitt. Die umrahmte Zelle zeigt A für Acker, links daneben steht W für Wald."></a>
+    <p>An derselben Stelle bedeutet <b>A</b> Acker. Die Zelle links gehört zur Klasse Wald. Die Farben unterscheiden die Klassen.</p>
+  </div>
+</div>
+
+*Beispielwerte aus der Vorlesung. Beide Raster zeigen denselben schematischen Ausschnitt.*
+
+Das Gitter gibt an, **wo** ein Wert gilt. Welche Bedeutung der Wert hat, erklären die Metadaten. Das ist besonders wichtig, wenn auch Klassen als Zahlen gespeichert werden. Ein Code für Acker lässt sich beispielsweise nicht sinnvoll von einem Code für Wald abziehen.
 
 ## Vektor und Raster im Vergleich
+
+Wie genau ist der Waldrand zu erkennen? Wir verwenden in allen drei Bildern das Waldstück aus der Polygonskizze. Der Kartenausschnitt bleibt gleich.
+
+<div class="u10-reihe u10-drei">
+  <div>
+    <strong>Polygon</strong>
+    <a href="{{ '/assets/images/unit10/wald-0.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/wald-0.svg' | relative_url }}" alt="Der Wald wird als grüne Fläche mit fünf Ecken dargestellt."></a>
+    <p>Der Rand folgt den gespeicherten Eckpunkten.</p>
+  </div>
+  <div>
+    <strong>6 × 4 Zellen</strong>
+    <a href="{{ '/assets/images/unit10/wald-1.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/wald-1.svg' | relative_url }}" alt="Das grobe Raster zeigt Zellmittelpunkte und eine stufige Waldfläche. Mehrere Zellen überdecken den ursprünglichen Rand."></a>
+    <p>Die Punkte zeigen die Zellmitten. Am Rand liegen manche grünen Zellen teilweise außerhalb des Waldes.</p>
+  </div>
+  <div>
+    <strong>24 × 16 Zellen</strong>
+    <a href="{{ '/assets/images/unit10/wald-4.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/wald-4.svg' | relative_url }}" alt="Im feineren Raster nähert sich die stufige Waldfläche der gestrichelten Grenze an."></a>
+    <p>Die kleineren Zellen bilden den Rand feiner ab. Die Grenze bleibt stufig.</p>
+  </div>
+</div>
+
+Für beide Raster gilt hier dieselbe Regel. Eine Zelle wird grün, wenn ihre Mitte im Wald oder auf seinem Rand liegt. Die gestrichelte Linie zeigt zum Vergleich die ursprüngliche Grenze. Das feine Raster hat 384 statt 24 Zellen. Die zusätzliche Detailtreue braucht also 16-mal so viele Zellwerte.
 
 | Merkmal | Vektor | Raster |
 |---|---|---|
@@ -169,6 +213,10 @@ Marburg kann dargestellt werden als:
 * Ansammlung vieler **Rasterzellen**, wenn ein Satellitenbild ausgewertet wird.
 
 ### Beispiel Fluss
+
+[![Derselbe Fluss im Schema. Eine Linie zeigt den Verlauf, ein Polygon die Wasserfläche zwischen den Ufern.]({{ '/assets/images/unit10/flussmodelle.svg' | relative_url }})]({{ '/assets/images/unit10/flussmodelle.svg' | relative_url }})
+
+Links dient das hellblaue Band der Orientierung. Gespeichert wird die dunkelblaue Linie. Ihre Strichstärke ist ein Darstellungsmerkmal. Für die tatsächliche Wasserfläche brauchen wir die Ufer als seitliche Begrenzung.
 
 Ein Fluss kann dargestellt werden als:
 

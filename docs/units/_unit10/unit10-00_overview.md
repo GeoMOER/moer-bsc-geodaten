@@ -12,19 +12,17 @@ header:
 
 ## Rückblick & Fragen
 
-In der letzten Kurssitzung haben wir die grundlegenden Eigenschaften von Geodaten kennengelernt. Wir haben untersucht, wie Orte durch Koordinaten beschrieben werden, warum Koordinaten nur gemeinsam mit einem Koordinatenreferenzsystem eindeutig sind und weshalb jede Übertragung der gekrümmten Erdoberfläche auf eine ebene Karte zu Verzerrungen führt.
+In Unit 09 haben wir Messungen am [Firmaneiplatz]({{ '/unit09/unit09-00_overview.html' | relative_url }}) verortet. Ein Koordinatenreferenzsystem (CRS) gibt an, wo ein Zahlenpaar liegt. Jetzt wollen wir wissen, **wie die Lahn durch das Marburger Gelände verläuft**. Welche Informationen brauchen wir dafür?
 
-Zu Beginn besprechen wir die JiTT-Antworten zu Unit 09. An ein bis zwei ausgewählten Verständnisfragen klären wir die wichtigsten offenen Punkte und knüpfen an die vorige Sitzung an.
+Zum Einstieg betrachten wir die zusammengefassten Ergebnisse des JiTT zu Unit 09. Welche Fragen zu Koordinaten und Projektionen sind noch offen?
 
 <!-- Introtext: Allgemeine Einleitung zum Thema im neuen Lernabschnitt und Verbindung zum vorangegangenen Thema. Worum geht es, welche Inhalte werden bearbeitet und warum sind diese wichtig? -->
 
 ## Einführung in Lernabschnitt 10
 
-Wir wissen nun, wodurch Daten einen räumlichen Bezug erhalten. Damit ist jedoch noch nicht entschieden, **wie** ein Ausschnitt der Wirklichkeit in einem Geodatensatz dargestellt werden soll. Eine Baumbeobachtung kann als Punkt erfasst werden, eine Straße als Linie und ein Landkreis als Fläche. Höhe oder Temperatur lassen sich dagegen häufig sinnvoll als regelmäßiges Raster beschreiben.
+Der Messort am Firmaneiplatz lässt sich als **Punkt** darstellen. Für den Verlauf der Lahn brauchen wir eine **Linie**. Um die Geländehöhe entlang des Flusses und in seiner Umgebung zu zeigen, verwenden wir ein **Raster** aus Zellen mit Höhenwerten. Jede Darstellung hält andere Informationen fest.
 
-Geodaten sind deshalb keine vollständigen Abbilder der Realität, sondern zweckgebundene **Modelle**. Das gewählte Datenmodell entscheidet, welche Informationen gespeichert werden können und welche räumlichen Fragen sich später beantworten lassen.
-
-In diesem Lernabschnitt lernen wir die beiden grundlegenden Geodatenmodelle **Vektor** und **Raster** kennen. Anschließend beginnen wir praktisch mit **QGIS**, einem freien Geoinformationssystem. Darin können wir Geodaten öffnen, gemeinsam darstellen, untersuchen und später auch bearbeiten und analysieren.
+Wir kombinieren die Gewässerlinien und das Höhenraster in **QGIS**, einem freien Geoinformationssystem. Dort heißen die beiden Kartenebenen *Layer*. Am Ende öffnen Sie Ihr eigenes Projekt nach einem Neustart von QGIS. Wenn Sie die Linien ausblenden, bleibt das Gelände sichtbar. Beim erneuten Einblenden erscheinen die Linien wieder.
 
 <a href="{{ '/assets/images/unit10/Overview_Unit10.png' | relative_url }}" 
    data-lightbox="Fahrplan Abschnitt 10" 
@@ -47,7 +45,7 @@ In dieser Lerneinheit beschäftigen wir uns mit drei grundlegenden Fragen:
 3. **Woher kommen Geodaten und wie können sie eingebunden werden?**  
    Wir unterscheiden lokale Dateien von webbasierten Geodatendiensten und vollziehen an einer gemeinsamen Demonstration nach, wie ein Web Map Service, kurz WMS, in QGIS eingebunden wird.
 
-Dabei wechseln sich kurze konzeptionelle Abschnitte und praktische Arbeitsschritte ab. Ziel ist noch keine umfassende Beherrschung von QGIS, sondern ein sicheres Grundverständnis von **Datenmodell, Layer, Karte, Attributen, Projekt und Datenquelle**.
+Die [Kurzcheckliste für Unit 10]({{ '/material/qgis-kernpfade.html' | relative_url }}#unit10) begleitet Sie beim Arbeiten am eigenen Rechner.
 
 <!-- Lernziele: Was sollten Studierende am Ende dieser Lerneinheit wissen und anwenden können? -->
 
@@ -79,7 +77,12 @@ Für die erste praktische Sitzung verwenden wir **QGIS 3.44.15 „Solothurn“**
 
 ## Ablauf der Sitzung
 
-Nach dem Rückblick auf Unit 09 vergleichen wir Vektor- und Rasterdaten. In QGIS legen wir ein Projekt für Marburg an. Wir laden Gewässer und Geländehöhen, verbinden eine Gewässerlinie mit ihrer Tabellenzeile und prüfen, ob sich die Karte erneut öffnen lässt. Anschließend betrachten wir an einem Web Map Service (WMS), wie ein Kartenbild von einem Server in die Karte gelangt.
+Nach dem Rückblick und der Modellwahl arbeiten Sie in zwei Schritten an Ihrem Projekt.
+
+1. **Die Karte aufbauen.** Laden Sie die Gewässerlinien und das digitale Geländemodell (DGM). Prüfen Sie die Reihenfolge der Layer, indem Sie die Linien aus- und wieder einblenden.
+2. **Die Karte prüfen und sichern.** Finden Sie zu einer selbst gewählten Linie die passende Tabellenzeile. Dokumentieren Sie die Eigenschaften beider Layer und das Ergebnis des Öffnungstests.
+
+Im Plenum vergleichen wir die Ergebnisse und ergänzen die Karte in einer gemeinsamen Vorführung um Schutzgebiete aus einem Webdienst. Die Einrichtung des Dienstes am eigenen Gerät ist freiwillig.
 
 ### Schwerpunkt und Umfang
 
@@ -91,7 +94,9 @@ Zur Nachbereitung zwischen den Terminen beantworten Sie die [JiTT-Fragen zu Unit
 
 ## Exit-Ticket
 
-Die Projektdatei `unit10_einstieg.qgz` hält fest, welche Layer QGIS anzeigen soll, in welcher Reihenfolge und in welchem Ausschnitt. Die Gewässergeometrien liegen in `data_raw/marburg_basis.gpkg`, die Höhenwerte in `data_raw/dgm_marburg_10m.tif`. Wer das Projekt an einem anderen Rechner öffnen möchte, braucht auch diese Dateien. Bleiben die Ordnerstruktur und die relativen Pfade erhalten, kann QGIS sie dort wiederfinden.
+**Was müssen Sie weitergeben, damit eine andere Person Ihre Karte öffnen kann?**
+
+Die Projektdatei `unit10_einstieg.qgz` hält fest, welche Layer QGIS anzeigen soll, in welcher Reihenfolge und in welchem Ausschnitt. Die Gewässergeometrien liegen in `data_raw/marburg_basis.gpkg`, die Höhenwerte in `data_raw/dgm_marburg_10m.tif`. Geben Sie den vollständigen Ordner `marburg_geodaten` weiter. Bei [relativen Datenpfaden](unit10-02_qgigs.html#projekt-layer-und-datendatei) findet QGIS beide Dateien auch am neuen Speicherort, solange die Ordnerstruktur erhalten bleibt. Bewahren Sie den Ordner mit Ihren Notizen auf. Nach der Winterpause arbeiten Sie in Unit 11 darin weiter.
 
 <a id="transfer-für-lehramtsstudierende"></a>
 
@@ -101,4 +106,4 @@ Um zu entscheiden, ob ein Fundort **innerhalb** eines Schutzgebiets liegt, brauc
 
 ## Folien zu dieser Unit
 
-{% include pdf pdf="Geodaten_Slides_Unit10.pdf" %}
+{% include pdf pdf="Geodaten_Slides_Unit10.pdf" title="Folien zu Unit 10" %}

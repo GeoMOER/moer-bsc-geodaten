@@ -8,11 +8,13 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
+{% include unit10-bildstil.html %}
+
 <!-- Introtext: Von lokalen Übungsdaten zu realen Geodatenquellen und webbasierten Diensten. -->
 
 ## Woher kommen Geodaten?
 
-Auf der vorherigen Seite haben wir lokale Vektor- und Rasterdaten in QGIS geladen. In der Forschung und Planung müssen geeignete Geodaten jedoch häufig zunächst gefunden, bewertet und beschafft werden.
+Die Gewässerlinien und das Höhenraster können Sie im Marburger Projekt auch ohne Internetverbindung anzeigen. Wie bekommen Sie zusätzlich die Naturschutzgebiete an der Lahn in die Karte? Für diesen Überblick kann ein Server QGIS ein passendes Kartenbild liefern. Wir zeigen das in der [gemeinsamen Demonstration](#einen-wms-in-qgis-einbinden).
 
 Geodaten werden unter anderem erhoben und veröffentlicht von:
 
@@ -69,7 +71,7 @@ Prüfen Sie möglichst mindestens folgende Angaben:
 
 ![Ein Download erzeugt eine lokale, dokumentierbare Kopie; ein Webdienst liefert seine Antwort bei jeder Anfrage von einem externen Server.]({{ '/assets/images/unit10/download-webdienst.svg' | relative_url }})
 
-Geodaten können auf unterschiedliche Weise bereitgestellt werden.
+Das Abrufdatum gibt an, wann Sie die Antwort des Servers erhalten haben. Wann die zugrunde liegenden Daten erhoben oder zuletzt überarbeitet wurden, erfahren Sie aus den Metadaten.
 
 ### Download
 
@@ -248,7 +250,28 @@ Diese Informationen gehören zur wissenschaftlichen Dokumentation und werden sp�
 ## Beispiel aus der WMS-Demonstration
 {: id="kurze-übung"}
 
-Für eine Übersicht der Naturschutzgebiete liefert der WMS ein Kartenbild. Um zu ermitteln, welche Fundorte innerhalb dieser Naturschutzgebiete liegen, brauchen wir die Gebiete als auswertbare Polygone. Der lokale Layer `schutzgebiete` enthält zwölf Naturschutzgebiete und zehn FFH-Gebiete. Für den Vergleich mit dem WMS-Layer `Naturschutzgebiete` sind die zwölf Polygone mit dem Wert `NSG` im Attribut `kategorie` maßgeblich. Die im WMS sichtbaren Umrisse sind Teil des Kartenbilds.
+Beide Ansichten zeigen das Naturschutzgebiet **Lahnknie bei Michelbach** im selben Ausschnitt. Er ist 2,8 km breit und 2,4 km hoch. Norden liegt oben. Was können Sie mit der Fläche jeweils tun?
+
+<div class="u10-reihe u10-dienst">
+  <div>
+    <strong>WMS · Kartenbild</strong>
+    <a href="{{ '/assets/images/unit10/wms-lahnknie.png' | relative_url }}"><img src="{{ '/assets/images/unit10/wms-lahnknie.png' | relative_url }}" alt="Die violette Schraffur im WMS-Kartenbild zeigt die Lage des Naturschutzgebiets Lahnknie bei Michelbach."></a>
+    <p>Die Schraffur zeigt, wo das Gebiet liegt. Die Striche gehören zum Kartenbild.</p>
+  </div>
+  <div>
+    <strong>GeoPackage · Polygon</strong>
+    <a href="{{ '/assets/images/unit10/lahnknie-polygon.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/lahnknie-polygon.svg' | relative_url }}" alt="Das lokale Polygon NSG:358 bildet im selben Ausschnitt die Fläche des Naturschutzgebiets grün ab."></a>
+    <p>In QGIS können Sie die Fläche im Layer <code>schutzgebiete</code> auswählen. Unten sehen Sie drei Attribute der zugehörigen Tabellenzeile.</p>
+  </div>
+</div>
+
+| `quell_id` | `name` | `kategorie` |
+|---|---|---|
+| NSG:358 | Lahnknie bei Michelbach | NSG |
+
+*Darstellung auf der Grundlage von Daten des Hessischen Ministeriums für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU). [HLNUG, WMS Naturschutzgebiete](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz), Abruf am 14.12.2026. Das Polygon stammt aus dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}). Beide Ansichten verwenden EPSG:25832. Die Datenstände können voneinander abweichen. Keine rechtsverbindliche Auskunft.*
+
+**Welche Fundorte liegen im Schutzgebiet?** Für eine räumliche Auswahl brauchen wir die Gebietsgrenze und das Innere als auswertbare Geometrie. Beides liefert das lokale Polygon. Der lokale Layer `schutzgebiete` enthält zwölf Naturschutzgebiete und zehn FFH-Gebiete. Für den Vergleich mit dem WMS-Layer `Naturschutzgebiete` sind die zwölf Polygone mit dem Wert `NSG` im Attribut `kategorie` maßgeblich.
 
 Die Dienstadresse, der Layername `Naturschutzgebiete`, der Anbieter, die Nutzungsangaben und die räumliche Referenz lassen sich anhand der Dienstbeschreibung und der Dateien im Paket nachvollziehen. Bei einer eigenen Abfrage ergänzen Sie das Zugriffsdatum in `documentation/processing_notes.md`. Haben Sie die gespeicherten Dateien verwendet, halten Sie dort den Offline-Vergleich fest.
 

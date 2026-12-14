@@ -14,6 +14,4 @@ Beantworten Sie zwischen diesem und dem nächsten Kurstermin die **JiTT-Fragen z
 
 Mit den Fragen bereiten Sie die Inhalte zu Geodatenmodellen, QGIS und WMS nach. Ihre Antworten zeigen uns, welche Verständnisfragen wir zu Beginn des nächsten Präsenztermins gemeinsam klären sollten.
 
-Die Fragen und die Bearbeitungsfrist finden Sie im ILIAS-Kurs.
-
-**[PLATZHALTER: Link zu den JiTT-Fragen für Unit 10 im ILIAS-Kurs]**
+Öffnen Sie im ILIAS-Kurs „Einführung in die Arbeit mit Geodaten“ den Ordner **Übungsaufgaben - JITT Fragen**. Nach der Freigabe finden Sie dort **Test Unit 10** und die Bearbeitungsfrist.

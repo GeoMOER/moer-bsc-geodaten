@@ -1,0 +1,59 @@
+<style>
+.u10-reihe, .u10-lahn, .u10-ausdehnung {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1em;
+  margin:1.35em 0; align-items:start; container:u10 / inline-size;
+}
+.u10-drei {grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8em}
+.page__content .u10-reihe > div, .page__content .u10-lahn, .page__content .u10-ausdehnung {
+  border:1px solid #c8d8e2; border-radius:.35em; padding:.75em;
+}
+.u10-reihe > div {height:100%; min-width:0}
+.page__content .u10-reihe h3, .page__content .u10-reihe > div > strong:first-child {
+  display:block; font-size:1em; color:#123557; margin:0 0 .45em; line-height:1.35;
+}
+.page__content .u10-reihe p, .page__content .u10-lahn p, .page__content .u10-ausdehnung p {
+  margin:.65em 0 0; font-size:.9em; line-height:1.5; hyphens:auto; overflow-wrap:anywhere;
+}
+.page__content .u10-reihe a, .page__content .u10-ausdehnung a {display:block}
+.page__content .u10-reihe img, .page__content .u10-lahn img, .page__content .u10-ausdehnung img {
+  display:block; width:100%; height:auto; margin:0; border:0; box-shadow:none;
+}
+.u10-lahn {grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr); align-items:center}
+.u10-lahn > div {min-width:0}
+.page__content .u10-lahn table {display:table; width:100%; margin:.7em 0; font-size:.92em; table-layout:auto}
+.page__content .u10-lahn td, .page__content .u10-lahn th {padding:.52em .3em; text-align:left}
+.page__content .u10-lahn label {display:flex; align-items:center; gap:.35em; margin:0; font-size:1em}
+.u10-lahn input[type=radio] {margin:0; width:1em; height:1em; accent-color:#a33114}
+.u10-lahn:not([data-ready]) input, .u10-lahn:not([data-ready]) .u10-auswahl {display:none}
+.u10-lahn[data-ready] label, .u10-lahn[data-ready] input {cursor:pointer}
+.u10-lahn input:focus-visible {outline:3px solid #004899; outline-offset:3px}
+.u10-lahn[data-ready] tr[data-linie] {cursor:pointer}
+.u10-lahn tr[data-linie] td {color:#004899; background:white}
+.u10-lahn tr[data-linie].u10-aktiv td {color:#90280e; background:#fff0e8; font-weight:700}
+.u10-lahn tr.u10-aktiv td:first-child {box-shadow:inset 4px 0 #b43e1d; padding-left:.55em}
+.u10-lahn output {display:block; min-height:3em; color:#123557; font-weight:600; font-size:.9em}
+.u10-ausdehnung {align-items:center}
+.u10-zeichen {display:inline-block; width:1.4em; height:.85em; margin-right:.4em; vertical-align:baseline}
+.u10-dienst img {background:#f2f7fa}
+.page__content .u10-dienst + table th, .page__content .u10-dienst + table td {padding:.52em .3em}
+@media (min-width:80em) and (max-width:89.99em), (max-width:48em) {
+  .u10-drei {gap:.5em}
+  .page__content .u10-drei > div {padding:.5em}
+}
+@media (max-width:43em) {
+  .u10-reihe, .u10-lahn, .u10-ausdehnung {grid-template-columns:1fr}
+  .u10-reihe > div {height:auto}
+  .page__content .u10-reihe img, .page__content .u10-ausdehnung img {max-width:24em; margin:auto}
+  .page__content .u10-lahn img {max-width:15em; margin:auto}
+}
+@container u10 (max-width:560px) {
+  .u10-reihe > div, .u10-lahn > *, .u10-ausdehnung > * {grid-column:1 / -1}
+  .page__content .u10-reihe img, .page__content .u10-ausdehnung img {max-width:22em; margin:auto}
+  .page__content .u10-lahn img {max-width:15em; margin:auto}
+}
+@media print {
+  .u10-reihe, .u10-lahn, .u10-ausdehnung {break-inside:avoid}
+  .u10-reihe, .u10-lahn, .u10-ausdehnung {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .u10-drei {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>

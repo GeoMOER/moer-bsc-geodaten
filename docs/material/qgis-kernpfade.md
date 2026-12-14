@@ -12,12 +12,18 @@ Für alle Units gilt: Entpacken Sie das [Marburger Übungspaket]({{ '/material/m
 <a id="unit10"></a>
 ## Unit 10: Lokales Projekt sichern
 
+**1. Die Karte aufbauen**
+
 - [ ] QGIS 3.44.15 „Solothurn“ starten. Ein neues Projekt mit `EPSG:25832` im Paketordner neben der `README.md` als `unit10_einstieg.qgz` speichern.
 - [ ] Im QGIS-Browser `data_raw/marburg_basis.gpkg` aufklappen und den Layer `gewaesser` laden. Das Höhenraster `data_raw/dgm_marburg_10m.tif` laden.
 - [ ] `gewaesser` im Layer-Bereich über das Höhenraster ziehen, beide aktivieren und auf das Höhenraster zoomen.
-- [ ] Eine Gewässerlinie auswählen und die `quell_id` in der zugehörigen Tabellenzeile ablesen.
+- [ ] Nur die Linien aus- und wieder einblenden. Prüfen, ob das Gelände dabei durchgängig sichtbar bleibt.
+
+**2. Die Karte prüfen und sichern**
+
+- [ ] Eine Gewässerlinie auswählen. Die `quell_id` aus der markierten Tabellenzeile im [Protokoll]({{ '/unit10/unit10-02_qgigs.html' | relative_url }}#das-protokoll-vergleichen) in der Zeile „Vektor“ vermerken.
 - [ ] Quelle, Datenmodell, Layer-CRS und Ausdehnung beider Layer im U10-Abschnitt von `documentation/processing_notes.md` festhalten.
-- [ ] Das Projekt speichern, QGIS vollständig beenden und die gespeicherte `.qgz` in einer neuen Sitzung öffnen.
+- [ ] Das Projekt-CRS vor dem Speichern auf `EPSG:25832` prüfen. Das Projekt speichern, QGIS vollständig beenden und die gespeicherte `.qgz` in einer neuen Sitzung öffnen.
 - [ ] Gewässer aus- und wieder einblenden. Die Linien verschwinden und erscheinen wieder über dem sichtbaren Höhenraster. Den Öffnungstest im Protokoll vermerken.
 
 **Fertig:** Das Projekt findet beide lokalen Quellen nach dem Neustart und zeigt dieselbe Karte. [Ausführlicher Praxisweg]({{ '/unit10/unit10-02_qgigs.html' | relative_url }}#praktische-übung). Die eigene WMS-Einrichtung ist freiwillig. Das gespeicherte Kartenbild liegt in `ersatz/`.

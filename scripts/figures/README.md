@@ -62,3 +62,15 @@ Fachliche Referenzen für die technischen Unterschiede: [QGIS 3.40: Projektion z
 - Context und Progress nach Planung, Erstellung/Integration je Unit, Prüfung und Abschluss aktualisiert.
 
 Keine neuen QGIS-Analysen oder Datenexporte waren nötig. Die Darstellungsprüfung erfolgte am Bildschirm; eine Erprobung mit Studierenden oder am Hörsaalbeamer ist damit nicht ersetzt.
+
+## Lehrbilder für Unit 10 vom 14.12.2026
+
+[unit10_marburg.py](unit10_marburg.py) erzeugt die SVGs in [docs/assets/images/unit10](../../docs/assets/images/unit10/) mit Python, GDAL und NumPy. Vom Repository-Stamm aus genügt auf dem Kursrechner dieser Aufruf.
+
+```bash
+PROJ_DATA=/usr/share/proj /usr/bin/python3 scripts/figures/unit10_marburg.py
+```
+
+- Die Skizzen zu Punkt, Linie und Polygon verwenden dasselbe Koordinatengitter. Für den Vergleich mit den beiden Rastern wird das Waldpolygon übernommen. Eine Rasterzelle zählt zum Wald, wenn ihr Mittelpunkt im Polygon oder auf dessen Rand liegt. Die zwei 4 × 4-Beispiele für Höhe und Landbedeckung entsprechen Folie 9. Alle acht Grafiken sind schematisch.
+- Grundlage der Karten ist das [Marburger Kurspaket](../../docs/assets/data/marburg/marburg_geodaten.zip) in EPSG:25832. Die beiden Lahnansichten markieren jeweils eines der Features mit `quell_id` 27251 und 28315. Die Abdeckung des Höhenrasters entsteht aus der Gültigkeitsmaske der GeoTIFF-Datei. Der Generator prüft die Zahl gültiger Zellen und deren Gesamtfläche vor der Vereinfachung für die Anzeige.
+- Das Polygon `NSG:358` aus `schutzgebiete` nutzt den Ausschnitt des gespeicherten WMS-Bildes `wms-lahnknie.png` mit den Eckpunkten (476800, 5632000) und (479600, 5634400) und 840 × 720 Pixeln. Das Skript arbeitet lokal. Ein neuer WMS-Abruf ist für die Reproduktion der Grafiken nicht nötig.

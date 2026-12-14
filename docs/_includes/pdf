@@ -1,6 +1,6 @@
 <div class="media-container">
-<object data="{{ site.baseurl }}/assets/pdfs/{{ include.pdf }}" width="160" height="80" type='application/pdf'>
-<p>The PDF cannot be displayed, please try another browser or contact us.</p>
+<object data="{{ site.baseurl }}/assets/pdfs/{{ include.pdf }}" width="160" height="80" type='application/pdf'{% if include.title %} aria-label="{{ include.title | escape }}"{% endif %}>
+<p>{% if include.title %}Falls Ihr Browser das PDF nicht anzeigt, können Sie es über den folgenden Link herunterladen.{% else %}The PDF cannot be displayed, please try another browser or contact us.{% endif %}</p>
 </object>
-<a href="{{ site.baseurl }}/assets/pdfs/{{ include.pdf }}" download="{{ include.pdf }}">Feel free to download this PDF to your computer.</a>
+<a href="{{ site.baseurl }}/assets/pdfs/{{ include.pdf }}" download="{{ include.pdf }}">{% if include.title %}{{ include.title | escape }} als PDF herunterladen{% else %}Feel free to download this PDF to your computer.{% endif %}</a>
 </div>

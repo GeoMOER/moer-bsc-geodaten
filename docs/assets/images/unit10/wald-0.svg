@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="216" viewBox="0 0 312 216" role="img" aria-labelledby="name description">
+<title id="name">Waldfläche · Polygon</title><desc id="description">Dieselbe Fläche im gleichen Ausschnitt. Die grüne Fläche reicht bis zur Grenze.</desc>
+<metadata>GeoMOER · schematisches Lehrbeispiel, keine Messdaten</metadata>
+<rect x="0" y="0" width="312" height="216" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="6" y="8" width="300" height="200" fill="#f4f6ed" stroke="none" stroke-width="1"/>
+<path d="M56.00 158.00L106.00 33.00L206.00 58.00L281.00 133.00L206.00 183.00Z" fill="#8bcdb9" stroke="#006c61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="6" y="8" width="300" height="200" fill="none" stroke="#9cb2be" stroke-width="1.4"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="408" viewBox="0 0 456 408" role="img" aria-labelledby="name description">
+<title id="name">Klassen der Landbedeckung</title><desc id="description">Gleiches Gitter mit den Klassen Wald, Acker und Siedlung. Die Farben haben keine Rangfolge.</desc>
+<metadata>GeoMOER · schematisches Lehrbeispiel, keine Messdaten</metadata>
+<rect x="0" y="0" width="456" height="408" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="68" y="5" width="80" height="80" fill="#9ed0af" stroke="#ffffff" stroke-width="2"/>
+<text x="108" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">W</text>
+<rect x="148" y="5" width="80" height="80" fill="#9ed0af" stroke="#ffffff" stroke-width="2"/>
+<text x="188" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">W</text>
+<rect x="228" y="5" width="80" height="80" fill="#f4d184" stroke="#ffffff" stroke-width="2"/>
+<text x="268" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">A</text>
+<rect x="308" y="5" width="80" height="80" fill="#d4c4e7" stroke="#ffffff" stroke-width="2"/>
+<text x="348" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">S</text>
+<rect x="68" y="85" width="80" height="80" fill="#9ed0af" stroke="#ffffff" stroke-width="2"/>
+<text x="108" y="136" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">W</text>
+<rect x="148" y="85" width="80" height="80" fill="#9ed0af" stroke="#ffffff" stroke-width="2"/>
+<text x="188" y="136" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">W</text>
+<rect x="228" y="85" width="80" height="80" fill="#f4d184" stroke="#ffffff" stroke-width="2"/>
+<text x="268" y="136" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">A</text>
+<rect x="308" y="85" width="80" height="80" fill="#f4d184" stroke="#ffffff" stroke-width="2"/>
+<text x="348" y="136" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">A</text>
+<rect x="68" y="165" width="80" height="80" fill="#9ed0af" stroke="#ffffff" stroke-width="2"/>
+<text x="108" y="216" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">W</text>
+<rect x="148" y="165" width="80" height="80" fill="#f4d184" stroke="#ffffff" stroke-width="2"/>
+<text x="188" y="216" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">A</text>
+<rect x="228" y="165" width="80" height="80" fill="#f4d184" stroke="#ffffff" stroke-width="2"/>
+<text x="268" y="216" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">A</text>
+<rect x="308" y="165" width="80" height="80" fill="#d4c4e7" stroke="#ffffff" stroke-width="2"/>
+<text x="348" y="216" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">S</text>
+<rect x="68" y="245" width="80" height="80" fill="#9ed0af" stroke="#ffffff" stroke-width="2"/>
+<text x="108" y="296" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">W</text>
+<rect x="148" y="245" width="80" height="80" fill="#f4d184" stroke="#ffffff" stroke-width="2"/>
+<text x="188" y="296" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">A</text>
+<rect x="228" y="245" width="80" height="80" fill="#d4c4e7" stroke="#ffffff" stroke-width="2"/>
+<text x="268" y="296" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">S</text>
+<rect x="308" y="245" width="80" height="80" fill="#d4c4e7" stroke="#ffffff" stroke-width="2"/>
+<text x="348" y="296" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">S</text>
+<rect x="231" y="88" width="74" height="74" fill="none" stroke="#ffffff" stroke-width="6"/>
+<rect x="231" y="88" width="74" height="74" fill="none" stroke="#b43e1d" stroke-width="4"/>
+<rect x="10" y="351" width="35" height="38" fill="#9ed0af" stroke="none" stroke-width="1"/>
+<text x="27" y="378" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="23" fill="#123557" font-weight="700">W</text>
+<text x="53" y="378" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="23" fill="#123557" font-weight="400">Wald</text>
+<rect x="142" y="351" width="35" height="38" fill="#f4d184" stroke="none" stroke-width="1"/>
+<text x="159" y="378" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="23" fill="#123557" font-weight="700">A</text>
+<text x="185" y="378" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="23" fill="#123557" font-weight="400">Acker</text>
+<rect x="275" y="351" width="35" height="38" fill="#d4c4e7" stroke="none" stroke-width="1"/>
+<text x="292" y="378" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="23" fill="#123557" font-weight="700">S</text>
+<text x="318" y="378" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="23" fill="#123557" font-weight="400">Siedlung</text>
+</svg>

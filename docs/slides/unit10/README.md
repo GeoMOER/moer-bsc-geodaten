@@ -1,10 +1,16 @@
 # Unit 10 – Folien für die Präsenzsitzung
 
-Die 33 Folien führen vom Vergleich der Datenmodelle zum ersten eigenen Projekt in QGIS 3.44.15 „Solothurn“. Die Aufgaben enthalten die benötigten Fälle und die erwartete Antwort oder Handlung. Fachliche Erläuterungen und Quellen stehen in den PowerPoint-Notizen.
+Auf den ersten 26 Folien führt der Weg von der JiTT09-Auswertung über den Messort Firmaneiplatz zur Frage, wie die Lahn im Marburger Gelände verläuft. Zwei Einzelarbeiten von je 15 Minuten führen zum eigenen Projekt in QGIS 3.44.15 „Solothurn“. Am Ende prüfen die Studierenden das gespeicherte Projekt nach einem Neustart und unterscheiden lokale Daten vom Kartenbild eines Webdienstes. Die Folien 27–33 bleiben zum Nachschlagen verfügbar. Folie 34 schließt die Sitzung ab.
 
 - [PowerPoint bearbeiten und präsentieren](unit10_praesenz.pptx)
 - [PDF der Folien](unit10_praesenz.pdf)
 - [Erläuterungen und Quellen zu den Folien](moderation.md)
+
+## Abgleich mit den Fachseiten
+
+Folie 9 markiert in beiden Rastern dieselbe Zelle wie die HTML-Beispiele. Werte und Farben bleiben in PowerPoint einzeln bearbeitbar. Folie 15 verbindet den südlichen Lahnabschnitt mit der Tabellenzeile für `quell_id` 27251. Folie 19 zeigt neben dem Protokoll die Ausdehnung beider Layer und die Flächen ohne Höhenwerte. Folie 24 vergleicht das WMS-Bild des Lahnknies mit dem Polygon `NSG:358` bei identischem Kartenausschnitt.
+
+Der Link auf Folie 15 führt zur interaktiven Karte. Die Links auf Folie 27 öffnen die Geometrieskizzen und den Vergleich der Waldgrenze bei zwei Zellgrößen. Für den Vortrag sind die Karten direkt in die Präsentation eingebettet.
 
 ## Für die Übungen
 
@@ -14,7 +20,7 @@ Die WMS-Demo verwendet den Layer `Naturschutzgebiete` des HLNUG. Für den Vergle
 
 ## Gestaltung und Export
 
-Die Präsentation verwendet die nativen Master, Noto Sans und die Farben der [Universitätsvorlage](../Vorlagen/präs_ms02_powerpoint_de.pptx). Das Titel- und Abschlussmotiv stammt aus der [FB19-Vorlage](../Vorlagen/fb19-praesentationsvorlage_16-9-format.pot). Texte, Tabellen und zusätzliche Landschaftsschemata sind als PowerPoint-Formen bearbeitbar. Die Fachabbildungen stammen aus den Unit-10-Kursseiten, das WMS-Bild aus dem Kurspaket.
+Die Präsentation verwendet die nativen Master, Noto Sans und die Farben der [Universitätsvorlage](../Vorlagen/präs_ms02_powerpoint_de.pptx). Das Titel- und Abschlussmotiv stammt aus der [FB19-Vorlage](../Vorlagen/fb19-praesentationsvorlage_16-9-format.pot). Texte und Tabellen bleiben bearbeitbar. Die Karten zum Firmaneiplatz und zum Layerstapel stammen wie die QGIS-Aufnahme und das WMS-Detail aus den [Abbildungen der HTML-Unit](../../assets/images/unit10/). Die [Kartengrafiken](../../../scripts/figures/unit10_marburg.py) lassen sich aus dem Marburger Übungspaket neu erzeugen.
 
 Der [Folienbuilder](build_slides.py) benötigt LibreOffice, die Python-UNO-Anbindung, die zwei Vorlagen und das Marburger Übungspaket. Im Verzeichnis `docs/` ausführen:
 
@@ -22,8 +28,8 @@ Der [Folienbuilder](build_slides.py) benötigt LibreOffice, die Python-UNO-Anbin
 /usr/bin/python3 slides/unit10/build_slides.py
 ```
 
-Der Builder erzeugt PowerPoint und Foliennotizen neu. Die PDF wird aus der erneut geöffneten PowerPoint exportiert. Dieselbe PDF als `docs/assets/pdfs/Geodaten_Slides_Unit10.pdf` für die Kursseite übernehmen. Direkte PowerPoint-Änderungen für künftige Exporte in den Builder übertragen.
+Der Builder erzeugt PowerPoint und Foliennotizen neu. Die PDF wird aus der erneut geöffneten PowerPoint exportiert. Der Builder übernimmt dieselbe PDF für die Kursseite unter `docs/assets/pdfs/Geodaten_Slides_Unit10.pdf`. Direkte PowerPoint-Änderungen für künftige Exporte in den Builder übertragen.
 
 ## Quellen
 
-Die fünf Kursseiten zu Unit 10 und die QGIS-Kurzcheckliste beschreiben die Übungen. Folie 32 verlinkt auf die Materialien, das deutsche [QGIS-3.44-Benutzerhandbuch](https://docs.qgis.org/3.44/de/docs/user_manual/) und die [HLNUG-Geodienste Naturschutz](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz).
+Die fünf Kursseiten zu Unit 10 und die QGIS-Kurzcheckliste beschreiben die Übungen. Folie 33 verlinkt auf die Materialien, das deutsche [QGIS-3.44-Benutzerhandbuch](https://docs.qgis.org/3.44/de/docs/user_manual/) und die [HLNUG-Geodienste Naturschutz](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz).

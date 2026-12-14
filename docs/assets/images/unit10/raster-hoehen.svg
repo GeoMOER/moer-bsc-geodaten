@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="408" viewBox="0 0 456 408" role="img" aria-labelledby="name description">
+<title id="name">Geländehöhen in Metern</title><desc id="description">16 Höhenwerte zwischen 198 und 224 Metern. Höhere Werte sind dunkler gefärbt.</desc>
+<metadata>GeoMOER · schematisches Lehrbeispiel, keine Messdaten</metadata>
+<rect x="0" y="0" width="456" height="408" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="68" y="5" width="80" height="80" fill="#8cd2ce" stroke="#ffffff" stroke-width="2"/>
+<text x="108" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">210</text>
+<rect x="148" y="5" width="80" height="80" fill="#47b0b2" stroke="#ffffff" stroke-width="2"/>
+<text x="188" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">214</text>
+<rect x="228" y="5" width="80" height="80" fill="#187380" stroke="#ffffff" stroke-width="2"/>
+<text x="268" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#ffffff" font-weight="700">219</text>
+<rect x="308" y="5" width="80" height="80" fill="#0b4b68" stroke="#ffffff" stroke-width="2"/>
+<text x="348" y="56" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#ffffff" font-weight="700">224</text>
+<rect x="68" y="85" width="80" height="80" fill="#cceae9" stroke="#ffffff" stroke-width="2"/>
+<text x="108" y="136" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">205</text>
+<rect x="148" y="85" width="80" height="80" fill="#8cd2ce" stroke="#ffffff" stroke-width="2"/>
+<text x="188" y="136" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">211</text>
+<rect x="228" y="85" width="80" height="80" fill="#187380" stroke="#ffffff" stroke-width="2"/>
+<text x="268" y="136" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#ffffff" font-weight="700">217</text>
+<rect x="308" y="85" width="80" height="80" fill="#187380" stroke="#ffffff" stroke-width="2"/>
+<text x="348" y="136" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#ffffff" font-weight="700">221</text>
+<rect x="68" y="165" width="80" height="80" fill="#cceae9" stroke="#ffffff" stroke-width="2"/>
+<text x="108" y="216" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">201</text>
+<rect x="148" y="165" width="80" height="80" fill="#8cd2ce" stroke="#ffffff" stroke-width="2"/>
+<text x="188" y="216" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">207</text>
+<rect x="228" y="165" width="80" height="80" fill="#47b0b2" stroke="#ffffff" stroke-width="2"/>
+<text x="268" y="216" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">213</text>
+<rect x="308" y="165" width="80" height="80" fill="#187380" stroke="#ffffff" stroke-width="2"/>
+<text x="348" y="216" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#ffffff" font-weight="700">218</text>
+<rect x="68" y="245" width="80" height="80" fill="#eff8fb" stroke="#ffffff" stroke-width="2"/>
+<text x="108" y="296" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">198</text>
+<rect x="148" y="245" width="80" height="80" fill="#cceae9" stroke="#ffffff" stroke-width="2"/>
+<text x="188" y="296" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">203</text>
+<rect x="228" y="245" width="80" height="80" fill="#8cd2ce" stroke="#ffffff" stroke-width="2"/>
+<text x="268" y="296" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">209</text>
+<rect x="308" y="245" width="80" height="80" fill="#47b0b2" stroke="#ffffff" stroke-width="2"/>
+<text x="348" y="296" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="31" fill="#123557" font-weight="700">215</text>
+<rect x="231" y="88" width="74" height="74" fill="none" stroke="#ffffff" stroke-width="6"/>
+<rect x="231" y="88" width="74" height="74" fill="none" stroke="#b43e1d" stroke-width="4"/>
+<rect x="129" y="357" width="33" height="24" fill="#eff8fb" stroke="none" stroke-width="1"/>
+<rect x="162" y="357" width="33" height="24" fill="#cceae9" stroke="none" stroke-width="1"/>
+<rect x="195" y="357" width="33" height="24" fill="#8cd2ce" stroke="none" stroke-width="1"/>
+<rect x="228" y="357" width="33" height="24" fill="#47b0b2" stroke="none" stroke-width="1"/>
+<rect x="261" y="357" width="33" height="24" fill="#187380" stroke="none" stroke-width="1"/>
+<rect x="294" y="357" width="33" height="24" fill="#0b4b68" stroke="none" stroke-width="1"/>
+<text x="118" y="379" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="24" fill="#123557" font-weight="400">198 m</text>
+<text x="338" y="379" text-anchor="start" font-family="Noto Sans, sans-serif" font-size="24" fill="#123557" font-weight="400">224 m</text>
+</svg>
