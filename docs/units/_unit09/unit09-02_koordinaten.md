@@ -196,10 +196,12 @@ Prüfen Sie zuerst die Winkelgrenzen, dann die Lage. Legen Sie ein Prüfprotokol
 | Nr. | Winkel gültig? | In Deutschland? | Entscheidung | In der Quelle prüfen |
 |---|---|---|---|---|
 | 1 | Ja | Plausibel | Vormerken | — |
-| 2 | Ja | Nein | Zurückstellen | Reihenfolge der Spalten |
-| 3 | Nein | Unbestimmbar | Zurückstellen | Originalwert der Länge |
-| 4 | Ja | Nein | Zurückstellen | Vorzeichen der Breite |
-| 5 | Ja | Nein | Zurückstellen | Ist 0/0 als Fehlwert dokumentiert? |
+| 2 | Ja | Nein | Zurückstellen | Spalten vertauscht? |
+| 3 | Nein | Unbestimmbar | Zurückstellen | Länge falsch übertragen? |
+| 4 | Ja | Nein | Zurückstellen | Vorzeichen falsch? |
+| 5 | Ja | Nein | Zurückstellen | Steht 0/0 für einen Fehlwert? |
+
+**Erst die Winkelgrenzen prüfen, dann die Lage im erwarteten Gebiet.** In Zeile 3 ist die Länge von 188,40° ungültig. Die Zeilen 2, 4 und 5 fallen erst beim Vergleich mit der erwarteten Lage auf. Klären Sie Spaltenfolge, Vorzeichen und mögliche Fehlwertcodes vor jeder Korrektur an der Quelle. Auch 0°/0° bezeichnet einen realen Ort.
 
 </details>
 

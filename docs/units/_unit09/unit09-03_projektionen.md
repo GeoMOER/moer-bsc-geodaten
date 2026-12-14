@@ -228,19 +228,27 @@ In den Kartendaten der Folien ist Afrika rund **14-mal so groß wie Grönland**.
 ### 4. Stationsabstand Firmaneiplatz–Neuhöfe
 {: id="stationsabstand-firmaneiplatz-neuhöfe"}
 
-Liegen die beiden Temperaturstationen **weniger als 4 km Luftlinie** auseinander? Aus denselben dokumentierten Stationskoordinaten ergeben sich je nach Projektion unterschiedliche Abstände in der Kartenebene. [Stationen auf der Aufgabenfolie]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=28)
+**Einzelarbeit.** Wählen Sie selbst zwei Koordinatensysteme aus. Wie gut eignet sich jedes, um auf der Karte die Luftlinie zwischen den [Stationen Firmaneiplatz und Neuhöfe]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=28) bei Marburg (50,81° N, 8,77° O) zu messen?
 
-| Karten-CRS | Abstandsberechnung im jeweiligen Kartengitter |
-|---|---:|
-| [ETRS89 / UTM 32N (EPSG:25832)](https://epsg.io/25832) | 3,75 km |
-| [Web Mercator (EPSG:3857)](https://epsg.io/3857) | 5,93 km |
+Öffnen Sie in der [ArcGIS-Übersicht „Unterstützte Kartenprojektionen“](https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/list-of-supported-map-projections.html) die zum jeweiligen System gehörende Projektion. Bei UTM ist das die [transversale Mercator-Projektion](https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/transverse-mercator.html). Lesen Sie unter „Verzerrung“ nach, wo die Projektion Strecken dehnt oder staucht.
 
-Prüfen Sie in den beiden EPSG-Einträgen den Verwendungszweck unter „Scope“. Welcher Abstand gehört in den Bericht?
+Notieren Sie für jedes System **Name, Urteil und eine kurze Begründung**. Wenn Angaben fehlen, halten Sie fest, was Sie noch klären müssten.
+
+**Freiwillige Vertiefung.** Bei Bedarf finden Sie auf [EPSG.io](https://epsg.io/) das Einsatzgebiet („Area of use“) und die Einheit („Unit“) des jeweiligen Systems.
+
+Anschließend diskutieren wir Ihre Ergebnisse im Plenum.
 
 <details markdown="block">
-<summary>Entscheidung und Kontrollwert anzeigen</summary>
+<summary>Beispiel für zwei Systeme und Kontrollwert anzeigen</summary>
 
-Die Stationen liegen innerhalb der 4-km-Grenze. **Rund 3,75 km** aus UTM 32N passen zur Frage nach dem lokalen Stationsabstand. Der unabhängig berechnete Abstand auf dem WGS-84-Erdellipsoid beträgt **3,752 km**. Web Mercator verwendet ebenfalls Meter und streckt hier den ebenen Abstand. Unter „Scope“ finden Sie für UTM 32N Vermessung und topographische Kartierung („Engineering survey, topographic mapping“), für Web Mercator die Darstellung von Webkarten („Web mapping and visualisation“). [Vergleich der Abstände in den Folien]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=29)
+Die Luftlinie auf dem WGS-84-Erdellipsoid beträgt rund **3 752,5 m**. Für dieselben Stationskoordinaten ergeben sich in zwei verschiedenen Kartengittern folgende Abstände.
+
+| Koordinatensystem | Abstand im Kartengitter | Urteil für diese Strecke |
+|---|---:|---|
+| [ETRS89 / UTM 32N (EPSG:25832)](https://epsg.io/25832) | 3 751,0 m | **Geeignet.** Marburg liegt nahe der Zonenmitte bei 9° O. Die Strecke ist im Gitter nur rund 1,5 m kürzer. |
+| [Web Mercator (EPSG:3857)](https://epsg.io/3857) | 5 929,0 m | **Ungeeignet.** Die [Streckendehnung in Web Mercator](https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/mercator.html#web-mercator-koordinatensystem) nimmt mit der Entfernung vom Äquator zu. Bei Marburg ist die Strecke rund 58 % länger. |
+
+Beide Systeme verwenden Meter. Entscheidend ist die **Längenverzerrung am Messort**. [Balkendiagramm auf Folie 29]({{ '/assets/pdfs/Geodaten_Slides_Unit09.pdf' | relative_url }}#page=29)
 
 </details>
 

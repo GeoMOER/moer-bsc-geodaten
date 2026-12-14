@@ -82,11 +82,11 @@ Die ausführlichen Unterseiten ermöglichen außerdem, ...
 
 ## Organisatorisches
 
-Für die erste Partneraufgabe brauchen Sie Papier und Stift für Ihr Prüfprotokoll. Für die Kartenrecherche in der zweiten Partneraufgabe genügen pro Paar ein Gerät mit Browser und eine digitale Notiz. Die praktische Arbeit mit QGIS beginnt in Unit 10.
+Für das Prüfprotokoll arbeiten Sie zu zweit und brauchen Papier und Stift. Für die anschließende Kartenrecherche in Einzelarbeit benötigen Sie einen Browser und eine Möglichkeit, Ihre Ergebnisse zu notieren. Die praktische Arbeit mit QGIS beginnt in Unit 10.
 
-Für die Aufgabe zum Abstand der Stationen Firmaneiplatz und Neuhöfe vergleichen Sie den Verwendungszweck („Scope“) in den EPSG-Einträgen zu [UTM 32N](https://epsg.io/25832) und [Web Mercator](https://epsg.io/3857). Die Stationen, die 4-km-Grenze und die beiden berechneten Kartenabstände stehen auf der Aufgabenfolie.
+Für die [Entfernungsmessung zwischen Firmaneiplatz und Neuhöfe](unit09-03_projektionen.html#stationsabstand-firmaneiplatz-neuhöfe) wählen Sie selbst zwei Koordinatensysteme aus. Prüfen Sie mit der [ArcGIS-Übersicht „Unterstützte Kartenprojektionen“](https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/list-of-supported-map-projections.html), wie sich die jeweiligen Projektionen auf die Messung auswirken.
 
-Für die freiwillige Vertiefung können Sie im Browser einen öffentlich bekannten Ort in [OpenStreetMap](https://www.openstreetmap.org/){:target="_blank"} suchen oder in [EPSG.io](https://epsg.io/){:target="_blank"} ein Koordinatenreferenzsystem nachschlagen. Ein Dienst kann die Webkarte in einem anderen Koordinatenreferenzsystem darstellen als dem, in dem er die Position eines ausgewählten Ortes ausgibt.
+Zur freiwilligen Vertiefung können Sie auf [EPSG.io](https://epsg.io/){:target="_blank"} Einsatzgebiet und Einheit eines Koordinatensystems nachschlagen oder einen öffentlich bekannten Ort in [OpenStreetMap](https://www.openstreetmap.org/){:target="_blank"} suchen. Ein Dienst kann die Webkarte in einem anderen Koordinatenreferenzsystem darstellen als dem, in dem er die Position eines ausgewählten Ortes ausgibt.
 
 ## Ablauf der Sitzung
 

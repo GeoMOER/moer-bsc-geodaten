@@ -231,9 +231,13 @@ def build(workdir):
     natural_earth = 'https://www.naturalearthdata.com/downloads/'
     osm_map = 'https://www.openstreetmap.org/?mlat=50.814287&mlon=8.772181#map=17/50.814287/8.772181'
     osm_license = 'https://www.openstreetmap.org/copyright'
+    crs_search = 'https://epsg.io/'
+    arcgis = 'https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/'
+    projections = arcgis + 'list-of-supported-map-projections.html'
     utm_source = 'https://epsg.io/25832'
     web_mercator_source = 'https://epsg.io/3857'
-    mercator_distortion = 'https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/mercator.html#web-mercator-koordinatensystem'
+    utm_distortion = arcgis + 'transverse-mercator.html'
+    mercator_distortion = arcgis + 'mercator.html#web-mercator-koordinatensystem'
     questions = (
         'Was sind Geodaten?',
         'Wie werden Orte durch Koordinaten beschrieben?',
@@ -293,7 +297,7 @@ def build(workdir):
 
     p = slide('Wo stehen wir heute im Kurs?', 'Kursfahrplan · Raumdaten',
               'Im farbig hervorgehobenen Kursblock liegt diese Sitzung vor der praktischen Arbeit mit QGIS.', overview)
-    picture(p, illustrations/'Overview_Unit09.png', 85, 215, 1040, 1040*2482/4400)
+    picture(p, illustrations/'Overview_Unit09.png', 85, 215, 1040, 1040*9/16)
     box(p, 1167, 265, 8, 213, ORANGE)
     text(p, 1195, 264, 325, 60, 'Heute · Unit 09', 24, ORANGE, True)
     text(p, 1195, 330, 325, 149, 'Eigenschaften von Raumdaten und Projektionen', 20, bold=True)
@@ -308,7 +312,7 @@ def build(workdir):
         text(p, 225, y + 28, 1245, 103, question, 28, bold=True)
 
     p = slide('Was können Sie am Ende dieser Sitzung?', 'Lernziele und Ablauf · Unit 09',
-              'Die fünf Lernziele stammen aus der HTML-Übersicht. Den Weg vom Stationsbeispiel über das Prüfprotokoll zur Entscheidung über den Stationsabstand ankündigen.', overview + '#verbindliche-kernziele')
+              'Die fünf Lernziele stammen aus der HTML-Übersicht. Den Weg vom Stationsbeispiel über das Prüfprotokoll zur Wahl eines geeigneten Koordinatensystems für die Entfernungsmessung ankündigen.', overview + '#verbindliche-kernziele')
     goals = [
         'Sie erklären, wie eine Temperaturmessung ihren Raumbezug erhält.',
         'Sie prüfen Koordinaten auf Reihenfolge, Einheit, Wertebereich und Lage.',
@@ -321,7 +325,7 @@ def build(workdir):
         text(p, 95, y, 80, 65, str(i+1), 25, TEAL, True)
         text(p, 170, y, 1340, 77, goal, 23)
     text(p, 95, 664, 275, 49, 'Unser Weg', 22, TEAL, True)
-    text(p, 95, 731, 1410, 88, 'Firmaneiplatz → Ortsliste prüfen (12 Min.) → Stationsabstand prüfen (10 Min.) → Firmaneiplatz', 21)
+    text(p, 95, 731, 1410, 88, 'Firmaneiplatz → Ortsliste prüfen (12 Min.) → Zwei CRS beurteilen (10 Min.) → Firmaneiplatz', 21)
 
     station_lat, station_lon = '50° 48′ 51,43″', '8° 46′ 19,85″'
     station_lat_dd, station_lon_dd = 50.814287, 8.772181
@@ -509,15 +513,17 @@ def build(workdir):
             x += width
 
     p = slide('Warum stellen wir vier Zeilen zurück?', 'Auflösung zu Aufgabe 1 · Vergleichen Sie Ihr Prüfprotokoll',
-              'Ein formal gültiger Winkel kann zur falschen Region gehören. Für Zeile 3 ist die Lage mit dem angegebenen Wert unbestimmbar. Ein möglicher Achsentausch, Vorzeichenfehler oder Platzhalter muss an der Quelle belegt werden.', coords + '#2-daten-prüfen')
+              'In Zeile 3 überschreitet die Länge von 188,40° die Grenze von 180°. Erst der Vergleich mit der erwarteten Lage macht die Zeilen 2, 4 und 5 auffällig. Mögliche Ursachen sind vertauschte Spalten, ein falsches Vorzeichen oder ein Platzhalter. 0°/0° bezeichnet einen realen Ort im Golf von Guinea. Ob dieses Paar hier einen fehlenden Wert kennzeichnet, klärt die Dokumentation der Quelle.', coords + '#2-daten-prüfen')
     table(p, protocol_columns, [
         ['1', 'Ja', 'Plausibel', 'Vormerken', '—'],
-        ['2', 'Ja', 'Nein', 'Zurückstellen', 'Reihenfolge der Spalten'],
-        ['3', 'Nein', 'Unbestimmbar', 'Zurückstellen', 'Originalwert der Länge'],
-        ['4', 'Ja', 'Nein', 'Zurückstellen', 'Vorzeichen der Breite'],
-        ['5', 'Ja', 'Nein', 'Zurückstellen', 'Fehlwertcode 0/0 dokumentiert?']],
+        ['2', 'Ja', 'Nein', 'Zurückstellen', 'Spalten vertauscht?'],
+        ['3', 'Nein', 'Unbestimmbar', 'Zurückstellen', 'Länge falsch übertragen?'],
+        ['4', 'Ja', 'Nein', 'Zurückstellen', 'Vorzeichen falsch?'],
+        ['5', 'Ja', 'Nein', 'Zurückstellen', 'Steht 0/0 für einen Fehlwert?']],
         protocol_widths, y=212, row_h=78, size=19)
-    text(p, 95, 709, 1400, 113, 'Zeile 2 fällt erst beim Ortsvergleich auf. Bei Zeile 3 reicht die Winkelgrenze. Liegt ein Paar im groben Rahmen, ist Deutschland als Lage plausibel.', 21, TEAL, True)
+    box(p, 85, 698, 1430, 127, PALE)
+    text(p, 110, 708, 1380, 51, 'Erst die Winkelgrenzen prüfen, dann die Lage im erwarteten Gebiet.', 22, TEAL, True)
+    text(p, 110, 766, 1380, 47, 'Klären Sie Spaltenfolge, Vorzeichen und mögliche Fehlwertcodes vor jeder Korrektur an der Quelle.', 18)
 
     p = slide('Ein Ort kann zwei verschiedene Zahlenpaare haben', 'Leitfrage 3 · ' + questions[2],
               'Der Marburger Referenzpunkt ist ein eigenständiges, auf der Fachseite dokumentiertes Beispiel. Seine Meterkoordinaten sind auf ganze Meter gerundet. Der Referenzpunkt entspricht dem auf zwei Nachkommastellen gerundeten Paar. Der dokumentierte Stationspunkt liegt rund 500 m entfernt.', systems + '#dieselbe-position-andere-zahlen')
@@ -600,11 +606,10 @@ def build(workdir):
     text(p, 110, 735, 1380, 43, 'Eine Koordinateneinheit im UTM-Gitter entspricht einem Meter.', 21, TEAL, True)
     text(p, 110, 778, 1380, 42, 'Bei gleichem Nordwert liegen die Ostwerte 483 795 und 483 895 im Gitter 100 m auseinander.', 18)
 
-    research_links = utm_source + '\n' + web_mercator_source
-    p = slide('Sind es weniger als 4 km Luftlinie?', 'Aufgabe 2 · Zu zweit · 10 Minuten · Browser und digitale Notiz',
-              'Die Stationen Firmaneiplatz und Neuhöfe stammen aus dem Marburger Sensorprojekt (Nr. 24 und 41). Die 4-km-Grenze ist die Vorgabe im Unterrichtsbeispiel. Aus den dokumentierten WGS-84-Koordinaten wurden nach Transformation in das jeweilige CRS die ebenen Abstände berechnet. Die Studierenden prüfen die EPSG-Datenblätter, insbesondere den Verwendungszweck unter Scope, und schreiben zwei Sätze. Im Plenum nennt ein Paar seine Entscheidung, ein anderes den Quellenbeleg.',
-              research_links + '\n' + osm_license)
-    text(p, 95, 220, 1410, 76, 'Ein Bericht behauptet, die Luftlinie zwischen den Temperaturstationen Firmaneiplatz und Neuhöfe betrage weniger als 4 km.', 23)
+    p = slide('Entfernungen messen – welches System passt?', 'Aufgabe 2 · Einzelarbeit · 10 Minuten',
+              'Die Stationen Firmaneiplatz und Neuhöfe stammen aus dem Marburger Sensorprojekt (Nr. 24 und 41). Verglichen wird die gerade Strecke in der Kartenebene. Jede Person wählt selbst zwei Koordinatensysteme und prüft anhand der ArcGIS-Übersicht, wie die jeweilige Projektion Strecken bei Marburg verzerrt. UTM verwendet die transversale Mercator-Projektion. EPSG.io bietet bei Bedarf weitere Angaben zu Einsatzgebiet und Einheit. Fehlen Angaben zur Verzerrung am Messort, ist ein begründetes offenes Urteil möglich. Vor dem Beispiel auf Folie 29 sammelt die Lehrperson im Plenum die gewählten Systeme, Urteile und Begründungen.',
+              projections + '\n' + crs_search + '\n' + osm_license)
+    text(p, 95, 213, 1410, 98, 'Wählen Sie selbst zwei Koordinatensysteme. Wie gut eignet sich jedes, um auf der Karte die Luftlinie zwischen den beiden Stationen bei Marburg (50,81° N, 8,77° O) zu messen?', 21)
     overview_x, overview_y, overview_w = 85, 319, 660
     overview_h = overview_w * 936 / 1608
     picture(p, map_files/'marburg-neuhoefe-openstreetmap.png', overview_x, overview_y, overview_w, overview_h)
@@ -621,36 +626,30 @@ def build(workdir):
     credit = text(p, 85, 709, 665, 41, '© OpenStreetMap-Mitwirkende · Kartendaten unter ODbL', 12, MUTED)
     hyperlink(credit, osm_license)
 
-    text(p, 795, 315, 720, 55, 'Abstände im jeweiligen Kartengitter', 22, TEAL, True)
-    for y, name, value, url in [
-        (382, 'UTM 32N · EPSG:25832', '3,75 km', utm_source),
-        (449, 'Web Mercator · EPSG:3857', '5,93 km', web_mercator_source),
-    ]:
-        box(p, 795, y, 718, 58, PALE)
-        hyperlink(text(p, 813, y + 10, 518, 47, name, 19, TEAL, True), url)
-        text(p, 1325, y + 10, 170, 47, value, 20, bold=True, align='RIGHT')
-    text(p, 795, 529, 710, 108, 'Öffnen Sie beide EPSG-Einträge. Prüfen Sie unter „Scope“, wofür das jeweilige Koordinatenreferenzsystem gedacht ist.', 18)
-    text(p, 795, 650, 710, 97, 'Schreiben Sie digital zwei Sätze. Stimmt die Aussage im Bericht? Welchen Abstand würden Sie angeben und warum?', 18, TEAL, True)
-    band(p, 'Im Plenum liest ein Paar seine Empfehlung vor. Ein zweites nennt den Beleg aus dem EPSG-Eintrag.', y=754, size=17)
+    hyperlink(text(p, 785, 315, 735, 52, 'ArcGIS · Unterstützte Kartenprojektionen', 20, TEAL, True), projections)
+    text(p, 785, 367, 735, 138, 'Prüfen Sie unter „Verzerrung“, wo die Projektion Strecken dehnt oder staucht. Für UTM öffnen Sie „Transversale Mercator-Projektion“.', 18)
+    text(p, 785, 508, 735, 98, 'Notieren Sie für jedes System den Namen, Ihr Urteil und eine kurze Begründung.', 19, TEAL, True)
+    hyperlink(text(p, 785, 612, 735, 48, 'EPSG.io · Freiwillige Vertiefung', 18, MUTED, True), crs_search)
+    text(p, 785, 660, 735, 84, 'Bei Bedarf finden Sie dort Einsatzgebiet („Area of use“) und Einheit („Unit“) des Systems.', 17, MUTED)
+    band(p, 'Anschließend diskutieren wir Ihre Ergebnisse im Plenum.', y=754, size=18)
 
-    p = slide('Welcher Abstand gehört in den Bericht?', 'Auflösung zu Aufgabe 2 · Die Projektion beeinflusst den Kartenabstand',
-              'Die ebene Entfernung beträgt in EPSG:25832 rund 3 751,01 m und in EPSG:3857 rund 5 929,02 m. Die unabhängige geodätische Berechnung auf dem WGS-84-Ellipsoid ergibt rund 3 752,50 m. Für die Aussage zur Luftlinie im Raum Marburg liegt UTM 32N nahe am Kontrollwert und bestätigt die Unterschreitung der 4-km-Grenze. Web Mercator ist für Webkartendarstellung ausgelegt und vergrößert die ebene Distanz hier deutlich. Beide Systeme verwenden Meter.',
-              research_links + '\n' + mercator_distortion)
-    text(p, 95, 214, 1410, 74, 'Ja, die Luftlinie beträgt rund 3,75 km.', 29, TEAL, True)
-    text(p, 95, 310, 840, 53, 'Ebener Abstand zwischen den Stationen', 20, bold=True)
-    bar_x, km_scale = 485, 151
-    threshold_x = bar_x + 4 * km_scale
-    for y, label, value, value_label, tint in [
-        (398, 'UTM 32N', 3.75, '3,75 km', TEAL),
-        (521, 'Web Mercator', 5.93, '5,93 km', ORANGE),
+    p = slide('Wie stark weichen die Kartenabstände ab?', 'Beispiel zu Aufgabe 2 · Zwei mögliche Koordinatensysteme',
+              'Beide Systeme verwenden Meter und decken Marburg ab. Die transversale Mercator-Projektion der UTM-Zone 32N verzerrt nahe ihrem Mittelmeridian bei 9° O nur wenig. In Web Mercator nimmt die Streckendehnung mit der Entfernung vom Äquator zu. Für den Vergleich wurden beide Stationspositionen aus WGS 84 ins jeweilige CRS transformiert und dort die ebenen Abstände berechnet. Für EPSG:25832 ergeben sich 3 751,01 m, für EPSG:3857 rund 5 929,02 m. Die unabhängige geodätische Berechnung auf dem WGS-84-Ellipsoid ergibt 3 752,50 m. Die Abweichungen betragen rund −0,04 % und +58 %. Bei anderen Systemen dieselben Kriterien auf die gewählte Strecke anwenden.',
+              utm_source + '\n' + utm_distortion + '\n' + web_mercator_source + '\n' + mercator_distortion)
+    text(p, 95, 217, 1410, 74, 'Firmaneiplatz–Neuhöfe · Luftlinie auf dem Erdellipsoid 3 752,5 m', 23, bold=True)
+    bar_x, metre_scale = 545, 0.155
+    for y, label, code, url, value, value_label, tint, reason in [
+        (315, 'ETRS89 / UTM 32N', 'EPSG:25832', utm_source, 3751.0, '3 751,0 m', TEAL,
+         'Geeignet. Marburg liegt nahe der Zonenmitte bei 9° O. Die Strecke ist nur etwa 1,5 m kürzer.'),
+        (523, 'Web Mercator', 'EPSG:3857', web_mercator_source, 5929.0, '5 929,0 m', ORANGE,
+         'Ungeeignet. Web Mercator dehnt Strecken fern vom Äquator. Hier sind es rund 58 % mehr.'),
     ]:
-        text(p, 95, y + 18, 365, 61, label, 23, tint, True)
-        box(p, bar_x, y, km_scale * value, 76, tint)
-        text(p, bar_x + km_scale * value - 176, y + 16, 149, 58, value_label, 22, WHITE, True, 'RIGHT')
-    line(p, threshold_x, 377, threshold_x, 611, INK, 90)
-    text(p, threshold_x - 120, 326, 240, 56, '4-km-Grenze', 20, bold=True, align='CENTER')
-    text(p, 95, 635, 1410, 60, 'Kontrollwert aus WGS 84 · 3,752 km auf dem Erdellipsoid', 20, TEAL, True)
-    text(p, 95, 709, 1400, 123, 'UTM 32N verzerrt lokale Strecken um Marburg wenig. Web Mercator dient der Darstellung von Webkarten und streckt hier den Abstand.', 21)
+        text(p, 95, y - 5, 445, 56, label, 22, tint, True)
+        hyperlink(text(p, 95, y + 45, 445, 43, code, 16, tint), url)
+        box(p, bar_x, y, metre_scale * value, 80, tint)
+        text(p, bar_x + metre_scale * value - 240, y + 14, 215, 58, value_label, 22, WHITE, True, 'RIGHT')
+        text(p, 95, y + 97, 1415, 94, reason, 20)
+    band(p, 'Beide Systeme verwenden Meter. Entscheidend ist die Längenverzerrung am Messort.', y=747, size=18)
 
     p = slide('Zuweisen und Transformieren am selben Punkt', 'Mit einem bekannten Quell-CRS arbeiten',
               'Das Datenblatt belegt WGS 84 und die Reihenfolge Länge, Breite. Das Zuweisen ergänzt diese CRS-Kennung in der Datei und lässt beide Koordinaten gleich. Die anschließende Transformation nach EPSG:25832 berechnet die UTM-Meterwerte. Rote Punkte markieren in beiden schematischen Gittern dieselbe Lage. Meterwerte sind auf ganze Meter gerundet.',

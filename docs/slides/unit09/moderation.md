@@ -44,7 +44,7 @@ https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html#in-di
 
 ## 07 · Was können Sie am Ende dieser Sitzung?
 
-Die fünf Lernziele stammen aus der HTML-Übersicht. Den Weg vom Stationsbeispiel über das Prüfprotokoll zur Entscheidung über den Stationsabstand ankündigen.
+Die fünf Lernziele stammen aus der HTML-Übersicht. Den Weg vom Stationsbeispiel über das Prüfprotokoll zur Wahl eines geeigneten Koordinatensystems für die Entfernungsmessung ankündigen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-00_overview.html#verbindliche-kernziele
@@ -142,7 +142,7 @@ https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html#2-
 
 ## 20 · Warum stellen wir vier Zeilen zurück?
 
-Ein formal gültiger Winkel kann zur falschen Region gehören. Für Zeile 3 ist die Lage mit dem angegebenen Wert unbestimmbar. Ein möglicher Achsentausch, Vorzeichenfehler oder Platzhalter muss an der Quelle belegt werden.
+In Zeile 3 überschreitet die Länge von 188,40° die Grenze von 180°. Erst der Vergleich mit der erwarteten Lage macht die Zeilen 2, 4 und 5 auffällig. Mögliche Ursachen sind vertauschte Spalten, ein falsches Vorzeichen oder ein Platzhalter. 0°/0° bezeichnet einen realen Ort im Golf von Guinea. Ob dieses Paar hier einen fehlenden Wert kennzeichnet, klärt die Dokumentation der Quelle.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-02_koordinaten.html#2-daten-prüfen
@@ -197,21 +197,22 @@ UTM steht für Universal Transverse Mercator. Für Marburg gelten die regulären
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit09/unit09-03_projektionen.html#utm
 
-## 28 · Sind es weniger als 4 km Luftlinie?
+## 28 · Entfernungen messen – welches System passt?
 
-Die Stationen Firmaneiplatz und Neuhöfe stammen aus dem Marburger Sensorprojekt (Nr. 24 und 41). Die 4-km-Grenze ist die Vorgabe im Unterrichtsbeispiel. Aus den dokumentierten WGS-84-Koordinaten wurden nach Transformation in das jeweilige CRS die ebenen Abstände berechnet. Die Studierenden prüfen die EPSG-Datenblätter, insbesondere den Verwendungszweck unter Scope, und schreiben zwei Sätze. Im Plenum nennt ein Paar seine Entscheidung, ein anderes den Quellenbeleg.
+Die Stationen Firmaneiplatz und Neuhöfe stammen aus dem Marburger Sensorprojekt (Nr. 24 und 41). Verglichen wird die gerade Strecke in der Kartenebene. Jede Person wählt selbst zwei Koordinatensysteme und prüft anhand der ArcGIS-Übersicht, wie die jeweilige Projektion Strecken bei Marburg verzerrt. UTM verwendet die transversale Mercator-Projektion. EPSG.io bietet bei Bedarf weitere Angaben zu Einsatzgebiet und Einheit. Fehlen Angaben zur Verzerrung am Messort, ist ein begründetes offenes Urteil möglich. Vor dem Beispiel auf Folie 29 sammelt die Lehrperson im Plenum die gewählten Systeme, Urteile und Begründungen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-https://epsg.io/25832
-https://epsg.io/3857
+https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/list-of-supported-map-projections.html
+https://epsg.io/
 https://www.openstreetmap.org/copyright
 
-## 29 · Welcher Abstand gehört in den Bericht?
+## 29 · Wie stark weichen die Kartenabstände ab?
 
-Die ebene Entfernung beträgt in EPSG:25832 rund 3 751,01 m und in EPSG:3857 rund 5 929,02 m. Die unabhängige geodätische Berechnung auf dem WGS-84-Ellipsoid ergibt rund 3 752,50 m. Für die Aussage zur Luftlinie im Raum Marburg liegt UTM 32N nahe am Kontrollwert und bestätigt die Unterschreitung der 4-km-Grenze. Web Mercator ist für Webkartendarstellung ausgelegt und vergrößert die ebene Distanz hier deutlich. Beide Systeme verwenden Meter.
+Beide Systeme verwenden Meter und decken Marburg ab. Die transversale Mercator-Projektion der UTM-Zone 32N verzerrt nahe ihrem Mittelmeridian bei 9° O nur wenig. In Web Mercator nimmt die Streckendehnung mit der Entfernung vom Äquator zu. Für den Vergleich wurden beide Stationspositionen aus WGS 84 ins jeweilige CRS transformiert und dort die ebenen Abstände berechnet. Für EPSG:25832 ergeben sich 3 751,01 m, für EPSG:3857 rund 5 929,02 m. Die unabhängige geodätische Berechnung auf dem WGS-84-Ellipsoid ergibt 3 752,50 m. Die Abweichungen betragen rund −0,04 % und +58 %. Bei anderen Systemen dieselben Kriterien auf die gewählte Strecke anwenden.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://epsg.io/25832
+https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/transverse-mercator.html
 https://epsg.io/3857
 https://doc.esri.com/de/arcgis-pro/latest/help/mapping/properties/mercator.html#web-mercator-koordinatensystem
 
