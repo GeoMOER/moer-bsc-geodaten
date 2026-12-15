@@ -1,0 +1,20 @@
+Unit 14 – Meine Abschlusskarte
+Ergänzen Sie die Zeilen und speichern Sie mit Strg+S.
+
+Projekt   unit14_abschluss.qgz
+Karte     Feuersalamander-Nachweise nach Höhenklassen
+Daten     gbif_mit_hoehe_final aus ersatz/unit14_results.gpkg
+          oder eigener Layer mit gültiger Höhe
+
+Verwendeter Layer und Herkunft der Daten:
+Anzahl gezeigter Nachweise:
+Anzahl wegen fehlender Höhe ausgelassener Nachweise:
+Methode und Anzahl der Klassen:
+Klassengrenzen in Metern:
+Warum diese Einteilung und diese Farben?
+Was haben Sie bewusst weggelassen?
+Welche Aussage erlaubt die Karte nicht?
+
+Was haben Sie nach der Rückmeldung geändert?
+Sind Quellen und Lizenzen in der Karte vollständig?
+Sind PDF und PNG in figures nach dem Öffnen lesbar?

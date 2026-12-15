@@ -319,10 +319,6 @@ def main():
     # The snapshot is intentionally dated; hashes identify its exact input files.
     report['source_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in
         [src/'gbif.json',src/'nsg.geojson',src/'ffh.geojson',src/'gewaesser.geojson',src/'dgm_marburg.zip']}
-    template_dir=Path(__file__).resolve().parent/'templates'
-    for name in ['quellen.md','processing_notes.md','pruefwerte.md']:
-        shutil.copyfile(template_dir/name,out/'documentation'/name)
-    shutil.copyfile(template_dir/'README.md',out/'README.md')
     shutil.copyfile(Path(__file__).resolve().parent/'sources.json',out/'documentation/sources.json')
     (out/'documentation/pruefbericht.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ['height_samples','source_sha256']},indent=2,ensure_ascii=False))

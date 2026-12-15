@@ -1,0 +1,19 @@
+Unit 13 – Welche Höhe hat ein Fundort?
+Ergänzen Sie die Zeilen und speichern Sie mit Strg+S.
+
+Eingabe   gbif_checked aus Unit 11 und dgm_marburg_10m.tif
+          DGM1 Hessen, gemittelt auf 10 m, EPSG:25832, DHHN2016_NH
+Ausgabe   data_output/unit13_results.gpkg, gbif_mit_hoehe
+
+Werkzeug und erzeugtes Feld:
+Wie haben Sie die Werte in das Dezimalfeld hoehe_m übernommen?
+Anzahl mit Höhe:
+Anzahl ohne Höhe (NULL):
+
+Kontrollpunkt mit Höhe, gbifID:
+Höhe im Raster und in der Tabelle (m):
+Kontrollpunkt ohne Höhe, gbifID:
+Was bedeutet NoData (-9999) an dieser Stelle?
+Wie beeinflussen Zellgröße und Lageunsicherheit die Aussage?
+
+Falls Sie Ersatzdaten verwendet haben, warum?

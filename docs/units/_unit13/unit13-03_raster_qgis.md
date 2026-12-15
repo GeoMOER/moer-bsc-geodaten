@@ -48,7 +48,7 @@ Speichern Sie ein neues QGIS-Projekt als **`unit13_raster.qgz`** und stellen Sie
 
 ## Rasterlayer laden
 
-Das Lehrprodukt enthält 10-m-Mittelwerte aus den DGM1-Kacheln des amtlichen Marburger Downloadpakets. Es deckt nur einen Teil unseres 20-km-Rechtecks ab. Außerhalb der verfügbaren Kacheln steht NoData (-9999); dies ist keine Geländehöhe. Quellen, Befliegungsdaten und Bearbeitung sind in `documentation/quellen.md` und `documentation/dgm_kacheln.json` festgehalten.
+Das Lehrprodukt enthält 10-m-Mittelwerte aus den DGM1-Kacheln des amtlichen Marburger Downloadpakets. Es deckt nur einen Teil unseres 20-km-Rechtecks ab. Außerhalb der verfügbaren Kacheln steht NoData (-9999); dies ist keine Geländehöhe. Quellen, Befliegungsdaten und Bearbeitung sind in `documentation/quellen.txt` festgehalten.
 
 1. Öffnen Sie die **Datenquellenverwaltung** oder den QGIS-Browser.
 2. Wählen Sie die bereitgestellte Rasterdatei **`data_raw/dgm_marburg_10m.tif`**.
@@ -208,7 +208,7 @@ Mit dem Werkzeug **Rasterwerte abtasten** beziehungsweise **Sample raster values
 
 8. Führen Sie das Werkzeug aus und öffnen Sie die Attributtabelle des Ergebnislayers.
 
-Bei einem einbändigen Raster wird ein neues Feld für Band 1 angelegt. Mit QGIS 3.40 und dem Präfix `hoehe_` heißt es **`hoehe_1`**. Prüfen Sie den tatsächlichen Feldnamen. Das verbindliche Feld für die Übergabe an Unit 14 heißt **`hoehe_m`**. Benennen Sie `hoehe_1` in `hoehe_m` um und behalten Sie den Typ Dezimalzahl bei. Dafür können Sie das Werkzeug **Felder überarbeiten** verwenden: Ändern Sie nur diesen Feldnamen und erhalten Sie die übrigen Felder. Falls Sie stattdessen ein neues Feld berechnen, entfernen Sie anschließend das überflüssige Zwischenfeld `hoehe_1`. Dokumentieren Sie den Schritt, damit eigenes Ergebnis und Ersatzlayer dasselbe Schema besitzen.
+Bei einem einbändigen Raster wird ein neues Feld für Band 1 angelegt. Mit QGIS 3.44.15 und dem Präfix `hoehe_` heißt es **`hoehe_1`**. Prüfen Sie den tatsächlichen Feldnamen. Das verbindliche Feld für die Übergabe an Unit 14 heißt **`hoehe_m`**. Benennen Sie `hoehe_1` in `hoehe_m` um und behalten Sie den Typ Dezimalzahl bei. Dafür können Sie das Werkzeug **Felder überarbeiten** verwenden: Ändern Sie nur diesen Feldnamen und erhalten Sie die übrigen Felder. Falls Sie stattdessen ein neues Feld berechnen, entfernen Sie anschließend das überflüssige Zwischenfeld `hoehe_1`. Dokumentieren Sie den Schritt, damit eigenes Ergebnis und Ersatzlayer dasselbe Schema besitzen.
 
 Für den bereitgestellten Snapshot erwarten wir 35 gültige Höhenwerte und 21 `NULL`-Werte. Alle 56 Punkte bleiben im Ergebnis dieser Unit erhalten. Fehlende Werte werden nicht durch null ersetzt.
 

@@ -27,11 +27,11 @@ Der verbindliche Praxisweg endet mit `data_output/unit11_results.gpkg`, Layer `g
 
 ## Vor dem Termin bereitstellen
 
-- QGIS 3.40 auf den verwendeten Rechnern startbereit
+- QGIS 3.44.15 auf den verwendeten Rechnern startbereit
 - vollständig entpacktes Marburger Übungspaket
 - `data_raw/gbif_feuersalamander_marburg.csv` und zugehörige `.csvt`
 - `data_raw/marburg_basis.gpkg`, Layer `untersuchungsgebiet`
-- `documentation/quellen.md`, `processing_notes.md` und `pruefwerte.md`
+- `documentation/quellen.txt` und `documentation/unit11.txt`
 - als Fallback `ersatz/unit11_results.gpkg`, Layer `gbif_checked`
 
 Die einzige Übungsaufgabe ist die Beantwortung der JiTT-Fragen zu Unit 11 im ILIAS-Kurs. Fragen und Frist stehen in ILIAS. Der konkrete Link ist auf der Kursseite noch ein Platzhalter.
@@ -56,4 +56,4 @@ Vorhandene Ausgaben werden überschrieben. Die exportierte PowerPoint wird erneu
 
 ## Quellenstand
 
-Grundlage sind die aktuellen fünf Unit-11-Seiten, die QGIS-Kurzcheckliste und das Marburger Übungspaket vom 08.09.2026. Die Folien verlinken außerdem das QGIS-3.40-Benutzerhandbuch und den Datensatz-DOI `10.15468/uc1apo`. Der Abgleich der Folien erfolgte am 09.09.2026. Die Live-Erreichbarkeit externer Seiten ist keine Voraussetzung für die Sitzung.
+Grundlage sind die aktuellen fünf Unit-11-Seiten, die QGIS-Kurzcheckliste und das Marburger Übungspaket vom 15.12.2026. Die Folien verlinken außerdem das QGIS-3.44-Benutzerhandbuch und den Datensatz-DOI `10.15468/uc1apo`. Am 15.12.2026 wurden die Paketverweise und die Protokolldatei abgeglichen. Die Live-Erreichbarkeit externer Seiten ist keine Voraussetzung für die Sitzung.

@@ -68,7 +68,7 @@ https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html#k
 
 ## 10 · Projekt, Layer und Datenquelle
 
-QGIS ist ein freies Geoinformationssystem. Ein Layer ist die Kartenebene im Projekt. Die Gewässertabelle liegt in einer GeoPackage-Datei. Ein GeoPackage kann mehrere Tabellen enthalten.
+QGIS ist ein freies Geoinformationssystem. Ein Layer ist die Kartenebene im Projekt. Punkt und Linien liegen in derselben GeoPackage-Datei. Ein GeoPackage kann mehrere Tabellen enthalten.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html#projekt-layer-und-datendatei
@@ -92,13 +92,13 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
 ## 13 · Die Karte aufbauen
 
-Die Kurzcheckliste enthält die Schritte in derselben Reihenfolge. Die folgenden Folien zeigen die Lösung und die Kontrollen. Die Detailanleitung ist über die Links zugänglich.
+Die Kurzcheckliste enthält die Schritte in derselben Reihenfolge. Die Station aus Unit 09 ist als beschrifteter Punkt vorbereitet. Zwei Datendateien liefern drei Layer. Die Detailanleitung ist über die Links zugänglich.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html#1-die-karte-aufbauen
 
-## 14 · Warum sind die Linien verschwunden?
+## 14 · Warum fehlen die Linien trotz Häkchen?
 
 Der deckende Rasterausschnitt überdeckt die Linien, wenn er oben liegt. Im Paket können Flächen ohne Höhenwerte durchsichtig sein. Bei ausgeschaltetem Gewässerlayer verschwinden alle Linien.
 
@@ -119,7 +119,7 @@ https://geomoer.github.io/moer-bsc-geodaten/material/marburg.html
 
 ## 16 · Was steht in den Layereigenschaften?
 
-Zuerst die beiden Layer prüfen. Fragen Sie dann, welches CRS für die Kartenanzeige in Grad zu ändern ist. Stellen Sie in der Demo das Projekt kurz auf EPSG:4326. Vergleichen Sie die Statusleiste mit den Eigenschaften von gewaesser: Layer-CRS EPSG:25832 und Ausdehnung in Metern bleiben erhalten. Die Gewässer bleiben über dem Gelände ausgerichtet. Für die Zuweisung eines Layer-CRS wäre eine gesicherte Angabe zur Quelldatei nötig. Stellen Sie vor dem Speichern wieder EPSG:25832 als Projekt-CRS ein.
+Zuerst die Gewässer und das Raster prüfen. Fragen Sie dann, welches CRS für die Kartenanzeige in Grad zu ändern ist. Stellen Sie in der Demo das Projekt kurz auf EPSG:4326. Vergleichen Sie die Statusleiste mit den Eigenschaften von gewaesser: Layer-CRS EPSG:25832 und Ausdehnung in Metern bleiben erhalten. Die Gewässer bleiben über dem Gelände ausgerichtet. Für die Zuweisung eines Layer-CRS wäre eine gesicherte Angabe zur Quelldatei nötig. Stellen Sie vor dem Speichern wieder EPSG:25832 als Projekt-CRS ein.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
@@ -127,14 +127,14 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 
 ## 17 · Was ändert sich bei der Anzeige in Grad?
 
-Der Wechsel betrifft das Projekt. Die Quelle ist bereits korrekt gekennzeichnet. Die Anzeige lässt sich zurückstellen, ohne die Gewässerdaten umzuschreiben.
+Die Quelle ist richtig gekennzeichnet. Zum Darstellen in Grad unten rechts das Projekt-CRS auf EPSG:4326 stellen. Beim Layer gewaesser bleiben unter Eigenschaften → Information EPSG:25832 und die Ostwerte von rund 461 784 bis 498 204 m erhalten. Die Zahlen auf der Folie gehören zur Station. Eine falsche Zuweisung würde die Zahlen am falschen Ort verorten. Nur für eine neue Datei mit Gradwerten wäre ein Export in das Ziel-CRS nötig.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html#eigenschaften-und-crs-eines-layers-prüfen
+https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html#zuweisen-darstellen-oder-reprojizieren
 
 ## 18 · Die Karte prüfen und sichern
 
-Im Abschnitt Unit 10 des Paketprotokolls stehen die beiden Dateipfade bereits. Die Kennung darf je nach Auswahl abweichen. Nach dem Neustart muss das Projekt die zwei Dateien ohne Hilfe finden.
+Im Protokoll unit10.txt stehen die beiden Dateipfade bereits. Die Kennung darf je nach Auswahl abweichen. Nach dem Neustart muss das Projekt die zwei Dateien ohne Hilfe finden.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
@@ -151,7 +151,7 @@ https://geomoer.github.io/moer-bsc-geodaten/material/marburg.html
 
 ## 20 · Findet das Projekt beide Quellen wieder?
 
-Die Karte erscheint mit beiden lokalen Layern. Ein rotes Ausrufezeichen verweist auf eine nicht erreichbare Quelle. Bei einer verdeckten Ebene müssen Häkchen und Reihenfolge geprüft werden.
+Die Karte zeigt drei Layer aus zwei lokalen Dateien. Ein rotes Ausrufezeichen verweist auf eine nicht erreichbare Quelle. Bei einer verdeckten Ebene müssen Häkchen und Reihenfolge geprüft werden.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html#typische-probleme
@@ -175,14 +175,15 @@ https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
 
 ## 23 · Schutzgebiete aus dem WMS anzeigen
 
-Der HLNUG-Dienst bietet unter anderem den Layer Naturschutzgebiete an. Die Verbindungsadresse sowie die Herkunfts- und Nutzungsangaben sind im Paket dokumentiert.
+Die Datenquellenverwaltung liegt im Menü Layer und öffnet sich auch mit Strg+L. Unter WMS/WMTS auf Neu klicken. Im Feld Name steht HLNUG Schutzgebiete Hessen. In das Feld URL gehört die vollständige Dienstadresse des Hessischen Landesamts für Naturschutz, Umwelt und Geologie. Für diesen Dienst ist keine Anmeldung erforderlich. Bei bereits gespeicherter Verbindung direkt auf Verbinden klicken. Bei Ausfall ersatz/wms_schutzgebiete.png öffnen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
+https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html#einen-wms-in-qgis-einbinden
+https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WmsServer
 
-## 24 · Was zeigt das Lahnknie bei Michelbach?
+## 24 · Wann reicht das Bild, wann hilft das Polygon?
 
-Links zeigt die Schraffur im WMS-Bild die Lage des Gebiets. Rechts gehört zum Polygon die Tabellenzeile mit der Kennung NSG:358 im Layer schutzgebiete. Das Polygon ermöglicht die räumliche Auswahl von Fundorten. Diese Auswahl ist heute noch keine Aufgabe. Für neue WMS-Abfragen zählt das eigene Zugriffsdatum. Der Abruf am 14.12.2026 belegt den Zeitpunkt der Bildanforderung. Der Datenstand kann abweichen. Beide Ausschnitte reichen in EPSG:25832 von 476800 bis 479600 m Ost und von 5632000 bis 5634400 m Nord. Darstellung auf der Grundlage von Daten des Hessischen Ministeriums für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU). Keine rechtsverbindliche Auskunft.
+Wir wechseln vom Marburger Gesamtgebiet zum Lahnknie bei Michelbach. Der Firmaneiplatz liegt außerhalb dieses Ausschnitts. Die violette Schraffur zeigt die Lage des Naturschutzgebiets. Wie bei der Lahnlinie auf Folie 15 gehört auch zum grünen Polygon eine Tabellenzeile. NSG:358 ist die Kennung dieser Fläche. In Unit 11 laden wir Beobachtungspunkte. In Unit 12 prüfen wir ihre Lage mit anderen Schutzgebietspolygonen. Für neue WMS-Abfragen zählt das eigene Zugriffsdatum. Der Abruf am 14.12.2026 belegt den Zeitpunkt der Bildanforderung. Der Datenstand kann abweichen. Beide Ausschnitte reichen in EPSG:25832 von 476800 bis 479600 m Ost und von 5632000 bis 5634400 m Nord. Darstellung auf der Grundlage von Daten des Hessischen Ministeriums für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU). Keine rechtsverbindliche Auskunft.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html#kurze-übung
@@ -205,48 +206,15 @@ Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-00_overview.html
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-04_assignment.html
 
-## 27 · Welche Information liefert das Modell?
+## 27 · Nach der Sitzung
 
-Einzelbeobachtungen haben Positionen, Radwege einen Verlauf, Schutzgebiete eine Fläche und Grenze. Die Skizzen im HTML zeigen die drei Geometrien im selben Koordinatengitter. Beim Waldpolygon verdeutlicht der Vergleich von 6 × 4 und 24 × 16 Zellen, wie die Zellgröße die Darstellung des Randes beeinflusst.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html#kurze-übung
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html#das-vektormodell
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-01_datenmodelle.html#vektor-und-raster-im-vergleich
-
-## 28 · Arbeitsordner und Projekt vorbereiten
-
-Wie in Unit 07 erschließt die README den Aufbau. documentation/quellen.md beschreibt die Herkunft der Daten. Eigene Arbeitsschritte gehören in documentation/processing_notes.md.
+Die einzige Übungsaufgabe ist „Test Unit 10“ im ILIAS-Ordner „Übungsaufgaben - JITT Fragen“. Die Frist steht beim Test. Nach der Winterpause arbeiten wir im Ordner marburg_geodaten weiter. In Unit 11 laden wir die Beobachtungen des Feuersalamanders als Punkte in QGIS.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
-https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
+https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-04_assignment.html
+https://geomoer.github.io/moer-bsc-geodaten/unit11/unit11-00_overview.html
 
-## 29 · Gewässerlayer laden
-
-Das Gewässernetz stammt aus der Tabelle gewaesser des GeoPackages. Die 412 Linienfeatures sind Datensätze im Ausschnitt, keine Zählung eigenständiger Flüsse.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
-https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
-
-## 30 · Höhenraster laden
-
-Das digitale Geländemodell hat 2000 × 2000 Zellen mit 10 m Kantenlänge. Die Zahlen im Raster sind Höhen in Metern. Flächen ohne Höhenwert können durchsichtig erscheinen.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
-https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
-
-## 31 · QGIS beenden und das Projekt erneut öffnen
-
-Nach dem vollständigen Beenden von QGIS liest eine neue Sitzung den gespeicherten Projektstand und die gespeicherten Datenpfade.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-02_qgigs.html
-https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
-
-## 32 · WMS oder WFS?
+## 28 · WMS oder WFS?
 
 Ein WMS liefert Kartenbilder, ein WFS Vektorfeatures einschließlich Geometrie und Attributen.
 
@@ -254,9 +222,9 @@ Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-03_datenquellen.html
 Bild: assets/images/unit10/wms-wfs.svg
 
-## 33 · Materialien und Quellen
+## 29 · Materialien und Quellen
 
-Originaldaten, Auszüge, Bildschirmaufnahme, schematischer Fluss und Kartenbild sind im HTML-Kurs beschrieben. Quellen und Lizenzen finden Sie auf der Materialseite und in documentation/quellen.md.
+Originaldaten, Auszüge, Bildschirmaufnahme, schematischer Fluss und Kartenbild sind im HTML-Kurs beschrieben. Quellen und Lizenzen finden Sie auf der Materialseite und in documentation/quellen.txt.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit10/unit10-00_overview.html
@@ -268,11 +236,4 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit10
 https://docs.qgis.org/3.44/de/docs/user_manual/
 https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz
 https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WmsServer
-
-## 34 · Vielen Dank für Ihre Aufmerksamkeit
-
-Geodaten · Unit 10 · Fachbereich 19, Philipps-Universität Marburg.
-
-Quellen / Anschluss an die HTML-Lernumgebung:
-GeoMOER · Universität Marburg, FB19 · Präsentationsvorlagen.
 

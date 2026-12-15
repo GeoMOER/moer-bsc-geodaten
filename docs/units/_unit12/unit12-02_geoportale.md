@@ -107,7 +107,7 @@ Wir betrachten zwei amtliche Quellen gemeinsam. Die lokalen Ausschnitte sind ber
 | CRS | EPSG:25832 | EPSG:25832 |
 | lokale Datei | `data_raw/marburg_basis.gpkg`, Layer `schutzgebiete` | dieselbe Datei, Layer `gewaesser` |
 | Umfang | 22 Features: 12 NSG, 10 FFH | 412 Linienfeatures |
-| Nutzungsangaben | kostenfreie Nutzung mit Quellenvermerk; Bedingungen in `documentation/quellen.md` | CC BY 4.0; Quellenvermerk in `documentation/quellen.md` |
+| Nutzungsangaben | kostenfreie Nutzung mit Quellenvermerk; Bedingungen in `documentation/quellen.txt` | CC BY 4.0; Quellenvermerk in `documentation/quellen.txt` |
 | Quelle | [HLNUG Naturschutz](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz) | [HLNUG Wasser](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/wasser) |
 
 Die Originalgeometrien bleiben vollständig erhalten und können über das Rechteck hinausreichen. Das Abrufdatum beschreibt den Snapshot, nicht das fachliche Erfassungsdatum. Die Attribute wurden für die Lehre ausgewählt und einheitlich benannt.

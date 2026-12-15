@@ -23,7 +23,7 @@ FB19 = ROOT/'slides/Vorlagen/fb19-praesentationsvorlage_16-9-format.pot'
 FB19_IMAGE = OUT/'assets/fb19-marburg-europa.png'
 PUBLISHED_PDF = ROOT/'assets/pdfs/Geodaten_Slides_Unit12.pdf'
 COURSE = 'https://geomoer.github.io/moer-bsc-geodaten/unit12/'
-QDOC = 'https://docs.qgis.org/3.40/en/docs/user_manual/'
+QDOC = 'https://docs.qgis.org/3.44/de/docs/user_manual/'
 GEOPORTAL = 'https://www.geoportal.hessen.de/'
 HLNUG_NATURE = 'https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz'
 HLNUG_WATER = 'https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/wasser'
@@ -87,8 +87,8 @@ def build():
 
     p = slide('Linien, Polygone und räumliche Auswahl', 'Unit 12', 0, 0,
         'Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. '
-        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.40 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. '
-        'Erwarteter Punkteeingang ist gbif_checked aus Unit 11 oder der schemaidentische Ersatzlayer.', str(TEMPLATE), kind='title')
+        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.44.15 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. '
+        'Erwarteter Punkteeingang ist gbif_checked aus Unit 11 oder der schemaidentische Ersatzlayer.', TEMPLATE.name, kind='title')
     picture(p, FB19_IMAGE, 44, 350, 539, 539*135/394)
     text(p, 625, 285, 850, 300, 'Linien, Polygone und\nräumliche Auswahl', 44, WHITE)
     text(p, 625, 614, 840, 70, 'Unit 12', 28, WHITE)
@@ -337,8 +337,8 @@ def build():
               ('Sichern', 'Projekt speichern; Ersatznutzung gegebenenfalls notieren.')], y=245, gap=170)
     band(p, 'Fallback: ersatz/unit12_results.gpkg mit gleichnamigen Layern', size=22)
 
-    p = slide('Ein Ergebnis braucht Regel, Zahl und Grenze', 'Dokumentation · Reproduzierbarkeit', 77, 80,
-        'Die Mindestdokumentation gemeinsam festhalten. Quellen stehen vollständig in documentation/quellen.md. '
+    p = slide('Ein Ergebnis braucht Regel, Zahl und Grenze', 'Protokoll · documentation/unit12.txt', 77, 80,
+        'Die Mindestdokumentation gemeinsam festhalten. Quellen stehen vollständig in documentation/quellen.txt. '
         'Eine technisch eindeutige Auswahl beseitigt weder Koordinatenunsicherheit noch Modell- und Aktualitätsunterschiede der Grenzen.', qgis)
     table(p, ['Dokumentieren', 'Heute'], [
         ['Eingänge', '56 Punkte · 412 Linien · 22 Polygone'],
@@ -386,19 +386,19 @@ def build():
              ('Linien und Polygone', vectors),
              ('Vektordaten aus Geoportalen', portals),
              ('Linien und Polygone in QGIS', qgis),
-             ('QGIS 3.40 · Benutzerhandbuch', QDOC),
+             ('QGIS 3.44 · Benutzerhandbuch', QDOC),
              ('HLNUG · Naturschutz', HLNUG_NATURE),
              ('HLNUG · Wasser', HLNUG_WATER)]
     for i, (label, url) in enumerate(links):
         shape = text(p, 110, 215+i*61, 1380, 52, label, 23, TEAL, True)
         hyperlink(shape, url)
     text(p, 110, 675, 1390, 126,
-         'Paketstand: 08.09.2026 · Abgleich der Folien: 09.09.2026\n'
+         'Übungspaket vom 15.12.2026 · Datenabruf am 08.09.2026\n'
          'Layout: Universität-Marburg-Vorlage · Titel-/Abschlussbild: FB19-Vorlage\n'
          'Lehrabbildungen: fünf vorhandene SVGs der Unit 12', 17, MUTED)
 
     p = slide('Vielen Dank für Ihre Aufmerksamkeit', 'Abschluss', 90, 90,
-        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', str(TEMPLATE), kind='closing')
+        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', TEMPLATE.name, kind='closing')
     box(p, 44, 44, 809, 807, 0xF7DEED)
     picture(p, FB19_IMAGE, 915, 350, 640, 640*135/394)
     text(p, 100, 380, 700, 250, 'Vielen Dank für Ihre Aufmerksamkeit', 41, INK)

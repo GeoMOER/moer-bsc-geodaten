@@ -6,10 +6,10 @@ Titelfolie, 35 Hauptfolien für 90 Minuten, zwei Reserve-/Quellenfolien und eine
 
 Titelfolie vor dem Einstieg zeigen.
 
-Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.40 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. Alle beginnen mit unit14_start.qgz; eigene Ergebnisse aus Unit 13 sind nur Vertiefung.
+Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.44.15 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. Alle beginnen mit unit14_start.qgz; eigene Ergebnisse aus Unit 13 sind nur Vertiefung.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-/home/dirk/GeoMOER/moer-bsc-geodaten/docs/slides/Vorlagen/präs_ms02_powerpoint_de.pptx
+präs_ms02_powerpoint_de.pptx
 
 ## 02 · JiTT · Rückblick auf Unit 13
 
@@ -30,7 +30,7 @@ https://geomoer.github.io/moer-bsc-geodaten/unit14/unit14-00_overview.html
 
 Zeitfenster: Minute 11–14 (3 Minuten).
 
-Alle öffnen unit14_start.qgz im vollständig entpackten Paket und speichern sofort als unit14_abschluss.qgz. Nicht mit einem leeren Projekt beginnen und keine Analysen aus Units 11 bis 13 wiederholen. Bei technischen Problemen unit14_beispiel.qgz verwenden.
+Alle öffnen unit14_start.qgz im vollständig entpackten Paket und speichern sofort als unit14_abschluss.qgz. Nicht mit einem leeren Projekt beginnen und keine Analysen aus Units 11 bis 13 wiederholen. Bei Problemen mit der Arbeitskopie das Startprojekt erneut öffnen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit14/unit14-00_overview.html
@@ -119,7 +119,7 @@ Layereigenschaften → Symbolisierung öffnen. Abgestuft wählen, hoehe_m als We
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit14/unit14-01_symbolisierung.html
 https://geomoer.github.io/moer-bsc-geodaten/unit14/unit14-02_klassifizierung.html
-https://docs.qgis.org/3.40/en/docs/user_manual/
+https://docs.qgis.org/3.44/de/docs/user_manual/
 
 ## 14 · Eine Methode auswählen und begründen
 
@@ -301,7 +301,7 @@ https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit14
 
 Zeitfenster: Minute 80–83 (3 Minuten).
 
-Nur den vorhandenen Abschnitt Unit 14: Abschlusskarte ergänzen. Gewählte Methode, fünf Klassengrenzen, Palette, Datenquellen, 35/21-Einschränkung, Partnerkorrektur und Exportpfade dokumentieren. Keine vollständige Workflowdokumentation neu schreiben.
+Die Textdatei unit14.txt im Editor ausfüllen. Gewählte Methode, Grenzen der fünf Klassen, Palette, Datenquellen, 35/21-Einschränkung, Partnerkorrektur und Exportpfade dokumentieren. Keine vollständige Workflowdokumentation neu schreiben.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit14/unit14-05_workflow.html
@@ -358,5 +358,5 @@ Abschluss nach der Nachbereitung; kein zusätzlicher Zeitblock.
 Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-/home/dirk/GeoMOER/moer-bsc-geodaten/docs/slides/Vorlagen/präs_ms02_powerpoint_de.pptx
+präs_ms02_powerpoint_de.pptx
 

@@ -12,7 +12,7 @@ header:
 
 <!-- Introtext: Vom konzeptionellen Datenmodell zur praktischen Arbeit in einem GIS. -->
 
-**Ihr Ziel ist eine Karte der Marburger Gewässer über dem Gelände.** Die [Kurzcheckliste]({{ '/material/qgis-kernpfade.html' | relative_url }}#unit10) führt Sie durch beide Arbeitsphasen. Wenn Sie einen einzelnen Schritt nachlesen möchten, springen Sie direkt zur [praktischen Übung](#praktische-übung).
+**Ihr Ziel ist eine Karte mit der Station Firmaneiplatz und den Gewässern über dem Gelände.** Die [Kurzcheckliste]({{ '/material/qgis-kernpfade.html' | relative_url }}#unit10) führt Sie durch beide Arbeitsphasen. Wenn Sie einen einzelnen Schritt nachlesen möchten, springen Sie direkt zur [praktischen Übung](#praktische-übung).
 
 ## Was ist ein GIS?
 
@@ -55,7 +55,13 @@ Layer können aus lokalen Dateien, Datenbanken oder webbasierten Diensten stamme
 
 ### Datendatei
 
-Die **Datendatei** enthält die eigentlichen Geodaten. Eine Datei kann einen oder mehrere Layer enthalten. Beispiele sind ein GeoPackage, eine GeoJSON-Datei oder ein GeoTIFF.
+Eine **Datendatei** enthält die eigentlichen Geodaten. Ein **GeoPackage** ist eine Datei mit der Endung `.gpkg`, in der mehrere Tabellen mit Geodaten liegen können. In einer solchen Tabelle gehören die Geometrie und die beschreibenden Angaben zu einem Objekt zusammen.
+
+Klappen Sie im QGIS-Browser `data_raw/marburg_basis.gpkg` auf. Die Symbole neben den Tabellennamen zeigen die Geometrietypen.
+
+![Der QGIS-Browser zeigt im GeoPackage marburg_basis.gpkg die Tabellen firmaneiplatz, gewaesser, orientierung, schutzgebiete und untersuchungsgebiet.]({{ '/assets/images/unit10/qgis-geopackage.png' | relative_url }})
+
+Aus dieser Datei laden Sie zuerst zwei Layer. `firmaneiplatz` zeigt die Messstation als Punkt und `gewaesser` die Gewässer als Linien. Für den späteren [Vergleich mit einem Kartenbild](unit10-03_datenquellen.html#kurze-übung) nutzen wir die Flächen aus `schutzgebiete`. Das Höhenraster liegt in einer eigenen Datei mit der Endung `.tif`.
 
 | Begriff | enthält beziehungsweise beschreibt | Beispiel |
 |---|---|---|
@@ -71,13 +77,13 @@ Die **Datendatei** enthält die eigentlichen Geodaten. Eine Datei kann einen ode
 
 Diese Aufnahme zeigt das fertig gespeicherte Marburger Projekt nach dem erneuten Öffnen in QGIS 3.44.15 unter Linux. Die Position der Bedienfelder, Symbole und Farben kann auf Ihrem Gerät abweichen. Öffnen Sie das Bild für eine größere Ansicht.
 
-[![QGIS mit Browser links oben, den aktivierten Layern gewaesser und dgm_marburg_10m links unten, roten Gewässerlinien über dem Gelände rechts und EPSG:25832 unten rechts.]({{ '/assets/images/unit10/qgis-marburg.png' | relative_url }})]({{ '/assets/images/unit10/qgis-marburg.png' | relative_url }})
+[![QGIS mit Browser links oben, drei aktivierten Layern links unten, rotem Stationspunkt und blauen Gewässerlinien über dem Gelände rechts und EPSG:25832 unten rechts.]({{ '/assets/images/unit10/qgis-marburg.png' | relative_url }})]({{ '/assets/images/unit10/qgis-marburg.png' | relative_url }})
 
 | Wo im Bild? | Woran orientieren Sie sich? |
 |---|---|
 | Links oben | Im **Browser** suchen Sie die Dateien des entpackten Ordners. |
-| Links unten | Im Bereich **Layer** liegen die Gewässer über dem Höhenraster. Die Häkchen schalten die Ebenen ein und aus. |
-| Rechts | In der **Kartenansicht** liegen die Linien über dem Gelände. Außerhalb der verfügbaren Höhenwerte sind weiterhin Linien sichtbar. |
+| Links unten | Im Bereich **Layer** liegen der Stationspunkt und die Gewässer über dem Höhenraster. Die Häkchen schalten die Ebenen ein und aus. |
+| Rechts | In der **Kartenansicht** sehen Sie den beschrifteten Firmaneiplatz und blaue Linien über dem Gelände. Außerhalb der verfügbaren Höhenwerte sind weiterhin Linien sichtbar. |
 | Unten rechts | Die **Statusleiste** zeigt das Koordinatenreferenzsystem (CRS) des Projekts, hier `EPSG:25832`. |
 
 *Aufnahme aus dem Kursprojekt. Die kleinen weißen Bereiche am Rand des Höhenbilds können durch fehlende Höhenwerte entstehen.*
@@ -123,18 +129,18 @@ Die **Statusleiste** enthält unter anderem Informationen zu Maßstab, Mauskoord
 
 ## Einen Arbeitsordner vorbereiten
 
-Entpacken Sie das vollständige [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}). Öffnen Sie den Ordner mit der `README.md`. Für Unit 10 sind folgende Dateien wichtig. Die Projektdatei legen Sie selbst an.
+Entpacken Sie das vollständige [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}). Öffnen Sie den Ordner mit der `README.txt`. Für Unit 10 sind folgende Dateien wichtig. Die Projektdatei legen Sie selbst an.
 
 ```text
 marburg_geodaten/
-  README.md
+  README.txt
   data_raw/
     marburg_basis.gpkg
     dgm_marburg_10m.tif
   data_output/
   documentation/
-    quellen.md
-    processing_notes.md
+    quellen.txt
+    unit10.txt
   unit10_einstieg.qgz
 ```
 
@@ -149,7 +155,7 @@ Verwenden Sie eindeutige Dateinamen und vermeiden Sie es, Eingabedaten versehent
 
 1. Öffnen Sie QGIS und wählen Sie **Projekt → Neu**.
 2. Klicken Sie unten rechts in der Statusleiste auf die Anzeige des Projekt-Koordinatenreferenzsystems. In der deutschen Oberfläche steht dafür auch die Abkürzung **KBS**. Suchen Sie nach `25832`, wählen Sie **ETRS89 / UTM zone 32N** und bestätigen Sie die Auswahl. Unten rechts sollte jetzt `EPSG:25832` stehen.
-3. Wählen Sie **Projekt → Speichern als …** und speichern Sie `unit10_einstieg.qgz` im Ordner neben der `README.md`.
+3. Wählen Sie **Projekt → Speichern als …** und speichern Sie `unit10_einstieg.qgz` im Ordner neben der `README.txt`.
 
 Das Projekt-CRS bestimmt, in welchem Koordinatenreferenzsystem die Layer gemeinsam in der Kartenansicht dargestellt werden. QGIS kann Layer mit unterschiedlichen bekannten CRS für die Anzeige dynamisch in das Projekt-CRS transformieren.
 
@@ -172,7 +178,7 @@ QGIS bietet mehrere Wege, lokale Geodaten zu öffnen. Zwei besonders wichtige si
 ### Über die Datenquellenverwaltung
 {: id="über-den-datenquellenmanager"}
 
-1. Öffnen Sie die **Datenquellenverwaltung**.
+1. Öffnen Sie oben im Menü **Layer → Datenquellenverwaltung** oder drücken Sie **Strg+L**.
 2. Wählen Sie je nach Dateityp **Vektor** oder **Raster**. Sie können den passenden Bereich auch direkt über **Layer → Layer hinzufügen → Vektorlayer hinzufügen …** oder **Rasterlayer hinzufügen …** öffnen.
 3. Wählen Sie die Datei aus.
 4. Fügen Sie den gewünschten Layer dem Projekt hinzu.
@@ -194,13 +200,13 @@ Wenn ein geladener Layer nicht sichtbar erscheint, zoomen Sie zunächst auf sein
 
 Die Reihenfolge im Layer-Bereich entspricht einer Stapelung von oben nach unten. Oben liegende Flächen- oder Rasterlayer können darunterliegende Layer verdecken.
 
-Mit dem Kontrollkästchen neben dem Layernamen blenden Sie die Ebene ein oder aus. Ziehen Sie den Namen mit der Maus nach oben oder unten, um die Zeichenreihenfolge zu ändern. Im Marburger Projekt liegt `gewaesser` über dem Höhenraster, damit die Linien auf der Geländedarstellung sichtbar sind. Im Layer-Bereich können Sie auch Anzeigenamen vergeben und zusammengehörige Ebenen gruppieren.
+Mit dem Kontrollkästchen neben dem Layernamen blenden Sie die Ebene ein oder aus. Ziehen Sie den Namen mit der Maus nach oben oder unten, um die Zeichenreihenfolge zu ändern. Im Marburger Projekt steht `firmaneiplatz` oben, `gewaesser` in der Mitte und `dgm_marburg_10m` unten. Im Layer-Bereich können Sie auch Anzeigenamen vergeben und zusammengehörige Ebenen gruppieren.
 
 Ein umbenannter Layer erhält im Projekt lediglich einen neuen Anzeigenamen. Der Name der ursprünglichen Datendatei wird dadurch nicht verändert.
 
 ### Die Zeichenreihenfolge ausprobieren
 
-Im folgenden Ausschnitt sind die Gewässer blau dargestellt. Beim Wechsel der Reihenfolge bleiben Kartenausschnitt und Daten gleich.
+Für diesen Vergleich betrachten wir nur Gewässer und Gelände. Die Linien sind blau. Beim Wechsel der Reihenfolge bleiben Kartenausschnitt und Daten gleich.
 
 {% include unit10-layer.html %}
 
@@ -254,31 +260,43 @@ Für die gemeinsame Ansicht ändern Sie **das Projekt-CRS** über die Anzeige un
 | CRS von `gewaesser` | EPSG:25832 | EPSG:25832 |
 | Ostwerte des Layers, gerundet | 461 784 bis 498 204 m | 461 784 bis 498 204 m |
 
-QGIS rechnet die Positionen für die Kartenansicht um. Die gespeicherten Werte und ihre Bedeutung bleiben erhalten. Aus [Unit 09]({{ '/unit09/unit09-03_projektionen.html' | relative_url }}#crs-zuweisen-oder-daten-transformieren) kennen Sie den Fall einer fehlenden oder falschen Kennung. Hier ist die Kennung der Quelle bereits richtig. **Stellen Sie das Projekt vor dem Speichern wieder auf EPSG:25832.**
+**Für die Anzeige in Grad genügt der Wechsel des Projekt-CRS.** QGIS rechnet die Positionen für die Kartenansicht um. Stellen Sie das Projekt vor dem Speichern wieder auf `EPSG:25832`.
+
+### Zuweisen, darstellen oder reprojizieren?
+
+Der Firmaneiplatz ist im GeoPackage in `EPSG:25832` gespeichert. Der Punkt liegt bei rund **483 950 m Ost und 5 629 198 m Nord**. In `EPSG:4326` entspricht das **8,772181° Ost und 50,814287° Nord**. Der Ort ist derselbe. Was Sie in QGIS tun, hängt vom Ziel ab.
+
+- **CRS zuweisen.** Fehlt die Kennung oder ist sie falsch, prüfen Sie zuerst die Angaben zur Quelle. Weisen Sie dem Layer das belegte CRS der vorhandenen Koordinaten zu. Die Zahlen bleiben gleich. Bei unserer Station stimmt die Kennung bereits.
+- **Darstellen.** Soll nur die Karte Grad anzeigen, ändern Sie unten rechts das Projekt-CRS. Die Koordinaten in der Datei bleiben in Metern gespeichert.
+- **Reprojizieren.** Soll eine neue Datei die Koordinaten in Grad enthalten, wählen Sie beim Export des Punktlayers `EPSG:4326` als Ziel-CRS. QGIS rechnet die Koordinaten um und speichert die neuen Werte in der Ausgabedatei.
+
+[Zuweisen und Transformieren in Unit 09]({{ '/unit09/unit09-03_projektionen.html' | relative_url }}#crs-zuweisen-oder-daten-transformieren)
 
 ## Praktische Übung
 
-Sie können den Praxisweg aus der Sitzung in QGIS 3.44.15 mit dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) nachvollziehen. Das Ergebnis ist ein gespeichertes Projekt mit Gewässerlinien und Geländehöhen.
+Sie können den Praxisweg aus der Sitzung in QGIS 3.44.15 mit dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) nachvollziehen. Das Ergebnis ist ein gespeichertes Projekt mit dem Firmaneiplatz, Gewässerlinien und Geländehöhen.
 
 ### 1. Die Karte aufbauen
 
 1. **Projekt anlegen.** Folgen Sie den Schritten unter [Ein neues Projekt anlegen](#ein-neues-projekt-anlegen). Die Projektdatei heißt `unit10_einstieg.qgz`, das Projekt-CRS ist `EPSG:25832`.
-2. **Gewässer laden.** Öffnen Sie im Browser-Bedienfeld von QGIS den Ordner `data_raw`. Klappen Sie `marburg_basis.gpkg` auf und doppelklicken Sie auf den enthaltenen Layer `gewaesser`.
-3. **Höhenraster laden.** Doppelklicken Sie im selben Ordner auf `dgm_marburg_10m.tif`. Ziehen Sie im Layer-Bereich `gewaesser` über `dgm_marburg_10m` und setzen Sie bei beiden Layern das Häkchen.
-4. **Kartenausschnitt einstellen.** Klicken Sie mit der rechten Maustaste auf den Rasterlayer und wählen Sie **Auf Layer zoomen**. Das Raster zeigt Geländehöhen für einen Teil der Region. In diesem Ausschnitt liegen die Gewässerlinien über dem Raster. Wenn Sie den Gewässerlayer ausblenden, bleibt das Gelände sichtbar. Blenden Sie die Gewässer anschließend wieder ein.
+2. **Linien und Punkt laden.** Öffnen Sie im QGIS-Browser `data_raw` und klappen Sie `marburg_basis.gpkg` auf. Doppelklicken Sie zuerst auf `gewaesser`, dann auf `firmaneiplatz`. Der rote Punkt markiert Station 24 aus [Unit 09]({{ '/unit09/unit09-00_overview.html' | relative_url }}). Der Layer `orientierung` dient erst in Unit 14 der Stadtbeschriftung.
+3. **Gelände ergänzen.** Doppelklicken Sie in `data_raw` auf `dgm_marburg_10m.tif`. Ordnen Sie die Layer mit der Maus von oben nach unten an. Oben steht `firmaneiplatz`, darunter `gewaesser`, ganz unten `dgm_marburg_10m`. Setzen Sie alle drei Häkchen.
+4. **Kartenausschnitt einstellen.** Klicken Sie mit der rechten Maustaste auf das Raster und wählen Sie **Auf Layer zoomen**.
 
-**Ihre Kontrolle.** Prüfen Sie den Bildvergleich unter [Layer organisieren](#layer-organisieren). Zeigt sich das Gelände weiterhin, wenn die Linien verschwinden?
+**Ihre Kontrolle.** Suchen Sie den beschrifteten Firmaneiplatz. Blenden Sie die Gewässer aus. Der Punkt und das Gelände bleiben sichtbar. Blenden Sie die Linien wieder ein. Vergleichen Sie Ihre Karte mit der [QGIS-Aufnahme](#die-qgis-oberfläche).
 
 ### 2. Die Karte prüfen und sichern
 
-1. **Karte und Tabelle verbinden.** Aktivieren Sie im Layer-Bereich `gewaesser`. Markieren Sie mit dem Auswahlwerkzeug eine sichtbare Linie. Klicken Sie mit der rechten Maustaste auf den Gewässerlayer und wählen Sie **Attributtabelle öffnen**. Die vollständige Tabelle enthält 412 Gewässerobjekte. Beschränken Sie die Anzeige unten in der Tabelle auf die ausgewählten Objekte. Lesen Sie die `quell_id` Ihrer markierten Linie ab. Ein Abschnitt der Lahn hat beispielsweise die Kennung `27251`. Ihre eigene Linie darf jede andere Kennung haben. Tragen Sie die abgelesene `quell_id` in `documentation/processing_notes.md` unter **Unit 10** am Ende der Zeile **Vektor** ein. Ein leeres Namensfeld ist zulässig.
-2. **Quellen dokumentieren.** Öffnen Sie für jeden Layer die Eigenschaften und lesen Sie unter **Information** die Quelle, das Koordinatenreferenzsystem und die räumliche Ausdehnung ab. In `documentation/processing_notes.md` finden Sie unter **Unit 10** die Pfade in den Zeilen **Vektor** und **Raster**. Ergänzen Sie in der Zeile **Datenmodelle und Layer-CRS geprüft** für jeden Layer das Modell, den EPSG-Code und die Ausdehnung. Beide Quellen verwenden `EPSG:25832`. Der Gewässerlayer enthält Linien. Das DGM speichert Höhenwerte in 2 000 × 2 000 Rasterzellen von jeweils 10 × 10 m. Die Gewässerlinien reichen über den Rasterausschnitt hinaus.
-3. **Projekt wieder öffnen.** Speichern Sie über **Projekt → Speichern** und wählen Sie anschließend **Projekt → QGIS beenden**. Starten Sie QGIS erneut. Wählen Sie **Projekt → Öffnen …** und öffnen Sie `unit10_einstieg.qgz` aus Ihrem Arbeitsordner.
-4. **Ergebnis prüfen.** Die Gewässerlinien sollten wieder vor dem Höhenraster zu sehen sein. Schalten Sie den Gewässerlayer aus und wieder ein. Wenn dabei nur die Linien verschwinden und wieder erscheinen, sind beide Datenquellen erreichbar und werden gezeichnet. Tragen Sie das Ergebnis in die Protokollzeile **Projekt nach erneutem Öffnen vollständig** ein.
+Öffnen Sie `documentation/unit10.txt` mit dem Editor (Notepad). Schreiben Sie Ihre Antworten direkt ans Zeilenende.
+
+1. **Linie auswählen.** Aktivieren Sie `gewaesser` und markieren Sie mit dem Auswahlwerkzeug eine Linie. Öffnen Sie mit einem Rechtsklick auf den Layer die **Attributtabelle**. Lassen Sie unten nur ausgewählte Objekte anzeigen. Tragen Sie die Kennung der markierten Zeile bei **Meine quell_id** ein. Das Namensfeld darf leer sein.
+2. **Gewässer und Gelände vergleichen.** Öffnen Sie für diese beiden Layer jeweils **Eigenschaften → Information**. Vergleichen Sie die Quelle mit dem vorgegebenen Pfad. Ergänzen Sie Datenmodell, EPSG-Code, kleinsten und größten Ost- und Nordwert sowie beim Raster die Zellgröße.
+3. **Projekt wieder öffnen.** Prüfen Sie das Projekt-CRS `EPSG:25832`. Speichern Sie das Projekt und beenden Sie QGIS. Starten Sie QGIS neu und öffnen Sie `unit10_einstieg.qgz` über **Projekt → Öffnen …**.
+4. **Ergebnis prüfen.** Sind alle drei Layer sichtbar? Schalten Sie die Gewässer aus und wieder ein. Halten Sie unter **Nach dem Neustart** fest, was Sie beobachten. Speichern Sie das Protokoll mit **Strg+S**.
 
 ### Das Protokoll vergleichen
 
-Ein möglicher Eintrag für die Zeile **Datenmodelle und Layer-CRS geprüft** lautet für den ersten Layer „Gewässer · Linie · EPSG:25832 · Ost 461 784–498 204 m · Nord 5 608 586–5 647 018 m“. Ergänzen Sie in derselben Zeile die entsprechenden Angaben für das DGM. Die beiden Dateipfade stehen bereits in der Vorlage.
+Ein Lahnabschnitt hat die `quell_id` **27251**. Ihre Kennung hängt von der gewählten Linie ab. Der Gewässerlayer enthält Linien, das Gelände besteht aus Rasterzellen von 10 × 10 m. Beide verwenden `EPSG:25832`. Beim Ausblenden der Gewässer bleiben der Stationspunkt und das Gelände sichtbar.
 
 Die Ausdehnungen aus den Layereigenschaften können Sie mit der folgenden Tabelle vergleichen. Die Werte sind auf ganze Meter gerundet und beziehen sich auf `EPSG:25832`.
 

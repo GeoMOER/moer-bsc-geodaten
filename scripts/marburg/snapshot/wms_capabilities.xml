@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WMS_Capabilities version="1.3.0"
+  xmlns="http://www.opengis.net/wms"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:esri_wms="http://www.esri.com/wms"
+  xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.esri.com/wms https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?version=1.3.0%26service=WMS%26request=GetSchemaExtension">
+  <Service>
+    <Name><![CDATA[WMS]]></Name>
+    <Title><![CDATA[Schutzgebiete Hessen]]></Title>
+    <Abstract><![CDATA[Vogel-, Natur-, Landschaftsschutzgebiete, Fauna-Flora-Habitat(FFH)-Gebiete, Naturparke, Nationales Naturmonument, Nationalpark, Biosphärenreservat von Hessen]]></Abstract>
+    <KeywordList><Keyword><![CDATA[Hessen, Schutzgebiete, Naturschutzgebiete, Vogelschutzgebiete, Fauna-Flora-Habitat-Gebiete, FFH-Gebiete, Landschaftsschutzgebiete, NSG, FFH, VSG, LSG, Nationalpark, Biosphärenreservat, Naturparke, Nationales Naturmonument]]></Keyword></KeywordList>
+    <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?"/>
+    <ContactInformation>
+      <ContactPersonPrimary>
+        <ContactPerson><![CDATA[Hessisches Ministerium für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU)]]></ContactPerson>
+        <ContactOrganization><![CDATA[Hessisches Ministerium für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU)]]></ContactOrganization>
+      </ContactPersonPrimary>
+      <ContactPosition><![CDATA[Ansprechpartner]]></ContactPosition>
+      <ContactAddress>
+        <AddressType><![CDATA[postal]]></AddressType>
+        <Address><![CDATA[Mainzer Straße 80]]></Address>
+        <City><![CDATA[Wiesbaden]]></City>
+        <StateOrProvince><![CDATA[DE-HE]]></StateOrProvince>
+        <PostCode><![CDATA[65189]]></PostCode>
+        <Country><![CDATA[DE]]></Country>
+      </ContactAddress>
+      <ContactVoiceTelephone><![CDATA[+49 611 815 0]]></ContactVoiceTelephone>
+      <ContactFacsimileTelephone><![CDATA[]]></ContactFacsimileTelephone>
+      <ContactElectronicMailAddress><![CDATA[naturegviewer@landwirtschaft.hessen.de]]></ContactElectronicMailAddress>
+    </ContactInformation>
+    <Fees><![CDATA[Dienst und Daten stellen keine rechtsverbindliche Auskunft dar. Die kostenfreie Nutzung der Geo- und Metadaten sowie der Geodatendienste ist zulässig 1) für private Nutzung 2) für gewerbliche/kommerzielle Nutzung, sofern nicht die Daten vollständig oder teilweise weiterveräußert werden (Die Erstellung eines „eigenen“ Werks unter Verwendung der Daten/Dienste ist zulässig, aber die reine Weitergabe der Daten gegen Gebühr ist unzulässig.) 3) für Planungszwecke. Quellenvermerk für Dienst: „Hessisches Ministerium für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU)“. Quellenvermerk für Daten: „Darstellung auf der Grundlage von Daten des Hessischen Ministeriums für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU)“. Für NATURPARKE: Dienst und Daten stellen keine rechtsverbindliche Auskunft dar. Die kostenfreie Nutzung der Geo- und Metadaten sowie der Geodatendienste ist für private und kommerzielle Zwecke unter Angabe der Quelle: „Landesbetrieb HessenForst“ erlaubt, sofern nicht die Daten vollständig oder teilweise weiterveräußert werden. Das Urheberrecht bleibt beim Landesbetrieb HessenForst.]]></Fees>
+    <AccessConstraints><![CDATA[noLimitations]]></AccessConstraints>
+    <MaxWidth>4096</MaxWidth>
+    <MaxHeight>4096</MaxHeight>
+  </Service>
+  <Capability>
+    <Request>
+      <GetCapabilities>
+        <Format>application/vnd.ogc.wms_xml</Format>
+        <Format>text/xml</Format>
+        <DCPType>
+          <HTTP><Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?"/></Get></HTTP>
+        </DCPType>
+      </GetCapabilities>
+      <GetMap>
+        <Format>image/bmp</Format>
+        <Format>image/jpeg</Format>
+        <Format>image/tiff</Format>
+        <Format>image/png</Format>
+        <Format>image/png8</Format>
+        <Format>image/png24</Format>
+        <Format>image/png32</Format>
+        <Format>image/gif</Format>
+        <Format>image/svg+xml</Format>
+        <DCPType>
+          <HTTP><Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?"/></Get></HTTP>
+        </DCPType>
+      </GetMap>
+      <GetFeatureInfo>
+        <Format>application/vnd.esri.wms_raw_xml</Format>
+        <Format>application/vnd.esri.wms_featureinfo_xml</Format>
+        <Format>application/vnd.ogc.wms_xml</Format>
+        <Format>application/geo+json</Format>
+        <Format>text/xml</Format>
+        <Format>text/html</Format>
+        <Format>text/plain</Format>
+        <DCPType>
+          <HTTP><Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?"/></Get></HTTP>
+        </DCPType>
+      </GetFeatureInfo>
+      <esri_wms:GetStyles>
+        <Format>application/vnd.ogc.sld+xml</Format>
+        <DCPType>
+          <HTTP><Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?"/></Get></HTTP>
+        </DCPType>
+      </esri_wms:GetStyles>
+    </Request>
+    <Exception>
+      <Format>application/vnd.ogc.se_xml</Format>
+      <Format>application/vnd.ogc.se_inimage</Format>
+      <Format>application/vnd.ogc.se_blank</Format>
+      <Format>text/xml</Format>
+      <Format>XML</Format>
+    </Exception>
+    <Layer>
+      <Title><![CDATA[Schutzgebiete Hessen]]></Title>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>7.729899</westBoundLongitude><eastBoundLongitude>10.249040</eastBoundLongitude><southBoundLatitude>49.389035</southBoundLatitude><northBoundLatitude>51.658835</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="7.729899" miny="49.389035" maxx="10.249040" maxy="51.658835"/>
+<BoundingBox CRS="EPSG:4326" minx="49.389035" miny="7.729899" maxx="51.658835" maxy="10.249040"/>
+<BoundingBox CRS="EPSG:25832" minx="412133.984400" miny="5471409.261500" maxx="586408.646200" maxy="5723094.014200"/>
+<BoundingBox CRS="EPSG:25833" minx="-23081.377092" miny="5481857.672532" maxx="171409.121256" maxy="5747399.562929"/>
+<BoundingBox CRS="EPSG:4258" minx="49.389035" miny="7.729899" maxx="51.658835" maxy="10.249040"/>
+<BoundingBox CRS="EPSG:31466" minx="5473873.523553" miny="2619706.361909" maxx="5732612.511813" maxy="2804165.520930"/>
+<BoundingBox CRS="EPSG:31462" minx="5473873.523553" miny="2619706.361909" maxx="5732612.511813" maxy="2804165.520930"/>
+<BoundingBox CRS="EPSG:31467" minx="5473038.825890" miny="3412109.528904" maxx="5724795.635984" maxy="3586432.696068"/>
+<BoundingBox CRS="EPSG:31463" minx="5473038.825890" miny="3412109.528904" maxx="5724795.635984" maxy="3586432.696068"/>
+<BoundingBox CRS="EPSG:31468" minx="5473931.466498" miny="4194376.330688" maxx="5732672.473735" maxy="4378836.969279"/>
+<BoundingBox CRS="EPSG:31464" minx="5473931.466498" miny="4194376.330688" maxx="5732672.473735" maxy="4378836.969279"/>
+<BoundingBox CRS="EPSG:31469" minx="5483490.138947" miny="4976773.039947" maxx="5749107.934674" maxy="5171317.794992"/>
+<BoundingBox CRS="EPSG:31465" minx="5483490.138947" miny="4976773.039947" maxx="5749107.934674" maxy="5171317.794992"/>
+<BoundingBox CRS="EPSG:3034" minx="2519549.628694" miny="3844989.386919" maxx="2764932.501289" maxy="4016644.931059"/>
+<BoundingBox CRS="EPSG:3035" minx="2919609.111575" miny="4160491.697218" maxx="3173719.746591" maxy="4338235.735514"/>
+<BoundingBox CRS="EPSG:3038" minx="6079483.918869" miny="2860045.986101" maxx="6408057.687962" maxy="3156695.764249"/>
+<BoundingBox CRS="EPSG:3039" minx="5881942.086581" miny="2465086.074275" maxx="6199238.273097" maxy="2741076.403357"/>
+<BoundingBox CRS="EPSG:3040" minx="5725445.682658" miny="2061994.250234" maxx="6030489.115687" maxy="2317320.049286"/>
+<BoundingBox CRS="EPSG:3041" minx="5607720.153659" miny="1653409.251637" maxx="5899936.158907" maxy="1888267.543386"/>
+<BoundingBox CRS="EPSG:3042" minx="5526925.880989" miny="1241293.715954" maxx="5805952.792455" maxy="1455907.396195"/>
+<BoundingBox CRS="EPSG:3043" minx="5481741.681269" miny="827136.646142" maxx="5747279.349664" maxy="1021623.897893"/>
+<BoundingBox CRS="EPSG:3044" minx="5471409.261500" miny="412133.984400" maxx="5723094.014200" maxy="586408.646200"/>
+<BoundingBox CRS="EPSG:3045" minx="5481857.672532" miny="-23081.377092" maxx="5747399.562929" maxy="171409.121256"/>
+<BoundingBox CRS="EPSG:3046" minx="5527159.392827" miny="-457362.147381" maxx="5806195.357461" maxy="-242740.906368"/>
+<BoundingBox CRS="EPSG:3047" minx="5608074.631136" miny="-889715.766508" maxx="5900304.849718" maxy="-654844.734251"/>
+<BoundingBox CRS="EPSG:3857" minx="860488.438442" miny="6341132.174384" maxx="1140917.918716" maxy="6738672.028223"/>
+<BoundingBox CRS="EPSG:102100" minx="860488.438442" miny="6341132.174384" maxx="1140917.918716" maxy="6738672.028223"/>
+      <Layer queryable="1">
+        <Name>Nationales_Naturmonument</Name>
+        <Title><![CDATA[Nationales_Naturmonument]]></Title>
+        <Abstract><![CDATA[Nationales Naturmonument Grünes Band Hessen - Zonierung Stand 06/2026]]></Abstract>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>9.858887</westBoundLongitude><eastBoundLongitude>10.241413</eastBoundLongitude><southBoundLatitude>50.513887</southBoundLatitude><northBoundLatitude>51.375806</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="9.858887" miny="50.513887" maxx="10.241413" maxy="51.375806"/>
+<BoundingBox CRS="EPSG:4326" minx="50.513887" miny="9.858887" maxx="51.375806" maxy="10.241413"/>
+<BoundingBox CRS="EPSG:25832" minx="560890.769300" miny="5596478.887000" maxx="586408.646000" maxy="5691980.450700"/>
+<BoundingBox CRS="EPSG:25833" minx="135612.176859" miny="5606694.831902" maxx="168856.632493" maxy="5704092.791223"/>
+<BoundingBox CRS="EPSG:4258" minx="50.513887" miny="9.858887" maxx="51.375806" maxy="10.241413"/>
+<BoundingBox CRS="EPSG:31466" minx="5604908.315963" miny="2769724.637757" maxx="5701485.959945" maxy="2799142.220315"/>
+<BoundingBox CRS="EPSG:31462" minx="5604908.315963" miny="2769724.637757" maxx="5701485.959945" maxy="2799142.220315"/>
+<BoundingBox CRS="EPSG:31467" minx="5598144.292243" miny="3560907.695944" maxx="5693673.176921" maxy="3586432.679019"/>
+<BoundingBox CRS="EPSG:31463" minx="5598144.292243" miny="3560907.695944" maxx="5693673.176921" maxy="3586432.679019"/>
+<BoundingBox CRS="EPSG:31468" minx="5598950.452456" miny="4348169.353339" maxx="5695453.860976" maxy="4377561.561032"/>
+<BoundingBox CRS="EPSG:31464" minx="5598950.452456" miny="4348169.353339" maxx="5695453.860976" maxy="4377561.561032"/>
+<BoundingBox CRS="EPSG:31469" minx="5608363.076754" miny="5135510.830618" maxx="5705788.886332" maxy="5168764.580951"/>
+<BoundingBox CRS="EPSG:31465" minx="5608363.076754" miny="5135510.830618" maxx="5705788.886332" maxy="5168764.580951"/>
+<BoundingBox CRS="EPSG:3034" minx="2640362.462142" miny="3990335.658349" maxx="2732938.148785" maxy="4016233.366225"/>
+<BoundingBox CRS="EPSG:3035" minx="3044690.687795" miny="4310991.196020" maxx="3140558.654244" maxy="4337810.616390"/>
+<BoundingBox CRS="EPSG:3038" minx="6275517.686704" miny="3015397.457479" maxx="6378911.096987" maxy="3090340.402586"/>
+<BoundingBox CRS="EPSG:3039" minx="6066151.939132" miny="2621120.937293" maxx="6169309.262042" maxy="2687197.492258"/>
+<BoundingBox CRS="EPSG:3040" minx="5897732.378310" miny="2217707.395424" maxx="6000029.806620" maxy="2275205.483750"/>
+<BoundingBox CRS="EPSG:3041" minx="5768134.426002" miny="1808078.125891" maxx="5869134.372597" maxy="1857289.195553"/>
+<BoundingBox CRS="EPSG:3042" minx="5675556.346830" miny="1394388.389278" maxx="5774948.025678" maxy="1435560.654535"/>
+<BoundingBox CRS="EPSG:3043" minx="5618629.036543" miny="978243.813518" maxx="5716177.424342" maxy="1011550.512378"/>
+<BoundingBox CRS="EPSG:3044" minx="5596478.887000" miny="560890.769300" maxx="5691980.450700" maxy="586408.646000"/>
+<BoundingBox CRS="EPSG:3045" minx="5606694.831902" miny="135612.176859" maxx="5704092.791223" maxy="168856.632493"/>
+<BoundingBox CRS="EPSG:3046" minx="5651508.241219" miny="-288876.866192" maxx="5750596.055468" maxy="-247873.834095"/>
+<BoundingBox CRS="EPSG:3047" minx="5731612.664467" miny="-711515.288251" maxx="5832162.923439" maxy="-662621.682376"/>
+<BoundingBox CRS="EPSG:3857" minx="1097486.310499" miny="6535752.301923" maxx="1140068.912932" maxy="6688040.559815"/>
+<BoundingBox CRS="EPSG:102100" minx="1097486.310499" miny="6535752.301923" maxx="1140068.912932" maxy="6688040.559815"/>
+        <Style>
+          <Name>default</Name>
+          <Title><![CDATA[Nationales_Naturmonument]]></Title>
+          <LegendURL width="18" height="18">
+            <Format>image/png</Format>
+            <OnlineResource xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Nationales_Naturmonument" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink" />
+          </LegendURL>
+        </Style>
+      </Layer>
+      <Layer queryable="1">
+        <Name>Naturparke</Name>
+        <Title><![CDATA[Naturparke]]></Title>
+        <Abstract><![CDATA[Naturparke in Hessen]]></Abstract>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>7.729998</westBoundLongitude><eastBoundLongitude>10.249040</eastBoundLongitude><southBoundLatitude>49.389036</southBoundLatitude><northBoundLatitude>51.658820</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="7.729998" miny="49.389036" maxx="10.249040" maxy="51.658820"/>
+<BoundingBox CRS="EPSG:4326" minx="49.389036" miny="7.729998" maxx="51.658820" maxy="10.249040"/>
+<BoundingBox CRS="EPSG:25832" minx="412140.797500" miny="5471409.261500" maxx="586408.646100" maxy="5723092.335000"/>
+<BoundingBox CRS="EPSG:25833" minx="-23074.563426" miny="5481857.672540" maxx="171408.983134" maxy="5747397.322383"/>
+<BoundingBox CRS="EPSG:4258" minx="49.389036" miny="7.729998" maxx="51.658820" maxy="10.249040"/>
+<BoundingBox CRS="EPSG:31466" minx="5473873.794431" miny="2619713.240674" maxx="5732610.831921" maxy="2804165.520830"/>
+<BoundingBox CRS="EPSG:31462" minx="5473873.794431" miny="2619713.240674" maxx="5732610.831921" maxy="2804165.520830"/>
+<BoundingBox CRS="EPSG:31467" minx="5473038.825890" miny="3412116.343900" maxx="5724793.956304" maxy="3586432.695968"/>
+<BoundingBox CRS="EPSG:31463" minx="5473038.825890" miny="3412116.343900" maxx="5724793.956304" maxy="3586432.695968"/>
+<BoundingBox CRS="EPSG:31468" minx="5473931.466502" miny="4194383.147456" maxx="5732670.513515" maxy="4378836.900212"/>
+<BoundingBox CRS="EPSG:31464" minx="5473931.466502" miny="4194383.147456" maxx="5732670.513515" maxy="4378836.900212"/>
+<BoundingBox CRS="EPSG:31469" minx="5483490.138955" miny="4976779.855509" maxx="5749105.693493" maxy="5171317.656831"/>
+<BoundingBox CRS="EPSG:31465" minx="5483490.138955" miny="4976779.855509" maxx="5749105.693493" maxy="5171317.656831"/>
+<BoundingBox CRS="EPSG:3034" minx="2519549.628695" miny="3844995.969258" maxx="2764930.791538" maxy="4016644.908695"/>
+<BoundingBox CRS="EPSG:3035" minx="2919609.111576" miny="4160498.512644" maxx="3173717.973412" maxy="4338235.712423"/>
+<BoundingBox CRS="EPSG:3038" minx="6079487.447418" miny="2860053.206996" maxx="6408056.116386" maxy="3156695.764154"/>
+<BoundingBox CRS="EPSG:3039" minx="5881944.955590" miny="2465093.304363" maxx="6199236.658872" maxy="2741076.403259"/>
+<BoundingBox CRS="EPSG:3040" minx="5725447.929730" miny="2062001.446351" maxx="6030487.472474" maxy="2317320.049188"/>
+<BoundingBox CRS="EPSG:3041" minx="5607721.810744" miny="1653416.382690" maxx="5899934.496916" maxy="1888267.543287"/>
+<BoundingBox CRS="EPSG:3042" minx="5526926.972608" miny="1241300.758892" maxx="5805951.119295" maxy="1455907.396095"/>
+<BoundingBox CRS="EPSG:3043" minx="5481742.223512" miny="827143.582546" maxx="5747277.671132" maxy="1021623.897793"/>
+<BoundingBox CRS="EPSG:3044" minx="5471409.261500" miny="412140.797500" maxx="5723092.335000" maxy="586408.646100"/>
+<BoundingBox CRS="EPSG:3045" minx="5481857.672540" miny="-23074.563426" maxx="5747397.322383" maxy="171408.983134"/>
+<BoundingBox CRS="EPSG:3046" minx="5527159.392843" miny="-457355.346420" maxx="5806192.550261" maxy="-242741.184002"/>
+<BoundingBox CRS="EPSG:3047" minx="5608074.631161" miny="-889708.996023" maxx="5900301.464005" maxy="-654845.154793"/>
+<BoundingBox CRS="EPSG:3857" minx="860499.445604" miny="6341132.342498" maxx="1140917.872364" maxy="6738669.318842"/>
+<BoundingBox CRS="EPSG:102100" minx="860499.445604" miny="6341132.342498" maxx="1140917.872364" maxy="6738669.318842"/>
+        <Style>
+          <Name>default</Name>
+          <Title><![CDATA[Naturparke]]></Title>
+          <LegendURL width="18" height="18">
+            <Format>image/png</Format>
+            <OnlineResource xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Naturparke" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink" />
+          </LegendURL>
+        </Style>
+      </Layer>
+      <Layer queryable="1">
+        <Name>Biosphaerenreservat</Name>
+        <Title><![CDATA[Biosphaerenreservat]]></Title>
+        <Abstract><![CDATA[Hessischer Teil des Biosphärenreservats Rhön - Zonierung Stand 11/2025]]></Abstract>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>9.730869</westBoundLongitude><eastBoundLongitude>10.088805</eastBoundLongitude><southBoundLatitude>50.355485</southBoundLatitude><northBoundLatitude>50.883945</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="9.730869" miny="50.355485" maxx="10.088805" maxy="50.883945"/>
+<BoundingBox CRS="EPSG:4326" minx="50.355485" miny="9.730869" maxx="50.883945" maxy="10.088805"/>
+<BoundingBox CRS="EPSG:25832" minx="551988.832800" miny="5578710.548000" maxx="576595.010000" maxy="5637179.418200"/>
+<BoundingBox CRS="EPSG:25833" minx="125288.084222" miny="5589753.169140" maxx="154590.472761" maxy="5650114.526840"/>
+<BoundingBox CRS="EPSG:4258" minx="50.355485" miny="9.730869" maxx="50.883945" maxy="10.088805"/>
+<BoundingBox CRS="EPSG:31466" minx="5586774.330907" miny="2763057.761031" maxx="5646261.419316" maxy="2790042.830868"/>
+<BoundingBox CRS="EPSG:31462" minx="5586774.330907" miny="2763057.761031" maxx="5646261.419316" maxy="2790042.830868"/>
+<BoundingBox CRS="EPSG:31467" minx="5580370.866277" miny="3552003.289252" maxx="5638856.472868" maxy="3576616.315634"/>
+<BoundingBox CRS="EPSG:31463" minx="5580370.866277" miny="3552003.289252" maxx="5638856.472868" maxy="3576616.315634"/>
+<BoundingBox CRS="EPSG:31468" minx="5581585.397190" miny="4338552.320876" maxx="5641032.045900" maxy="4365517.739305"/>
+<BoundingBox CRS="EPSG:31464" minx="5581585.397190" miny="4338552.320876" maxx="5641032.045900" maxy="4365517.739305"/>
+<BoundingBox CRS="EPSG:31469" minx="5591416.557466" miny="5125183.856378" maxx="5651795.179838" maxy="5154494.426435"/>
+<BoundingBox CRS="EPSG:31465" minx="5591416.557466" miny="5125183.856378" maxx="5651795.179838" maxy="5154494.426435"/>
+<BoundingBox CRS="EPSG:3034" minx="2623328.053860" miny="3981505.987923" maxx="2680122.746959" maxy="4006034.964527"/>
+<BoundingBox CRS="EPSG:3035" minx="3027051.221016" miny="4301846.884045" maxx="3085864.768533" maxy="4327249.981406"/>
+<BoundingBox CRS="EPSG:3038" minx="6254041.760318" miny="3036269.364973" maxx="6322198.112919" maxy="3090535.957686"/>
+<BoundingBox CRS="EPSG:3039" minx="6045148.595767" miny="2636351.600467" maxx="6112233.346223" maxy="2685396.061095"/>
+<BoundingBox CRS="EPSG:3040" minx="5877290.662926" miny="2227642.700021" maxx="5942978.970501" maxy="2271581.110418"/>
+<BoundingBox CRS="EPSG:3041" minx="5748311.408368" miny="1813016.299930" maxx="5812387.086708" maxy="1851983.571366"/>
+<BoundingBox CRS="EPSG:3042" minx="5656389.704580" miny="1394566.703290" maxx="5718705.462599" maxy="1428683.144225"/>
+<BoundingBox CRS="EPSG:3043" minx="5600147.409899" miny="973831.978133" maxx="5660591.684246" maxy="1003179.730656"/>
+<BoundingBox CRS="EPSG:3044" minx="5578710.548000" miny="551988.832800" maxx="5637179.418200" maxy="576595.010000"/>
+<BoundingBox CRS="EPSG:3045" minx="5589753.169140" miny="125288.084222" maxx="5650114.526840" maxy="154590.472761"/>
+<BoundingBox CRS="EPSG:3046" minx="5635442.631533" miny="-300622.277927" maxx="5697586.980399" maxy="-266619.791450"/>
+<BoundingBox CRS="EPSG:3047" minx="5716494.064762" miny="-724698.131758" maxx="5780309.943101" maxy="-685933.969126"/>
+<BoundingBox CRS="EPSG:3857" minx="1083235.415912" miny="6508068.655154" maxx="1123080.648207" maxy="6600790.548901"/>
+<BoundingBox CRS="EPSG:102100" minx="1083235.415912" miny="6508068.655154" maxx="1123080.648207" maxy="6600790.548901"/>
+        <Style>
+          <Name>default</Name>
+          <Title><![CDATA[Biosphaerenreservat]]></Title>
+          <LegendURL width="18" height="18">
+            <Format>image/png</Format>
+            <OnlineResource xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Biosphaerenreservat" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink" />
+          </LegendURL>
+        </Style>
+      </Layer>
+      <Layer queryable="1">
+        <Name>Nationalpark</Name>
+        <Title><![CDATA[Nationalpark]]></Title>
+        <Abstract><![CDATA[Nationalpark Kellerwald - Edersee, in Hessen]]></Abstract>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>8.887275</westBoundLongitude><eastBoundLongitude>9.093240</eastBoundLongitude><southBoundLatitude>51.092306</southBoundLatitude><northBoundLatitude>51.215361</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="8.887275" miny="51.092306" maxx="9.093240" maxy="51.215361"/>
+<BoundingBox CRS="EPSG:4326" minx="51.092306" miny="8.887275" maxx="51.215361" maxy="9.093240"/>
+<BoundingBox CRS="EPSG:25832" minx="492126.776000" miny="5660095.788000" maxx="506512.256000" maxy="5673774.271400"/>
+<BoundingBox CRS="EPSG:25833" minx="72117.105500" miny="5676705.325203" maxx="87604.135153" maxy="5691543.992970"/>
+<BoundingBox CRS="EPSG:4258" minx="51.092306" miny="8.887275" maxx="51.215361" maxy="9.093240"/>
+<BoundingBox CRS="EPSG:31466" minx="5665740.870869" miny="2701697.545939" maxx="5680006.386212" maxy="2716641.084790"/>
+<BoundingBox CRS="EPSG:31462" minx="5665740.870869" miny="2701697.545939" maxx="5680006.386212" maxy="2716641.084790"/>
+<BoundingBox CRS="EPSG:31467" minx="5661779.402106" miny="3492124.587112" maxx="5675461.797285" maxy="3506514.066620"/>
+<BoundingBox CRS="EPSG:31463" minx="5661779.402106" miny="3492124.587112" maxx="5675461.797285" maxy="3506514.066620"/>
+<BoundingBox CRS="EPSG:31468" minx="5665796.368806" miny="4281997.911692" maxx="5680061.988088" maxy="4296941.559085"/>
+<BoundingBox CRS="EPSG:31464" minx="5665796.368806" miny="4281997.911692" maxx="5680061.988088" maxy="4296941.559085"/>
+<BoundingBox CRS="EPSG:31469" minx="5678393.556852" miny="5071998.142621" maxx="5693236.458528" maxy="5087489.486628"/>
+<BoundingBox CRS="EPSG:31465" minx="5678393.556852" miny="5071998.142621" maxx="5693236.458528" maxy="5087489.486628"/>
+<BoundingBox CRS="EPSG:3034" minx="2702852.861109" miny="3924746.639470" maxx="2716253.429591" maxy="3938820.889484"/>
+<BoundingBox CRS="EPSG:3035" minx="3109407.350744" miny="4243067.688853" maxx="3123286.939364" maxy="4257643.929065"/>
+<BoundingBox CRS="EPSG:3038" minx="6298814.739349" miny="2960717.049627" maxx="6319245.549027" maxy="2981433.164275"/>
+<BoundingBox CRS="EPSG:3039" minx="6097732.117802" miny="2562949.085949" maxx="6117085.282066" maxy="2582675.467298"/>
+<BoundingBox CRS="EPSG:3040" minx="5936756.782402" miny="2156673.379164" maxx="5954998.190115" maxy="2175365.981200"/>
+<BoundingBox CRS="EPSG:3041" minx="5813934.692594" miny="1744659.220125" maxx="5831049.481408" maxy="1762295.846095"/>
+<BoundingBox CRS="EPSG:3042" minx="5727622.992253" miny="1328941.913661" maxx="5743603.949197" maxy="1345509.920795"/>
+<BoundingBox CRS="EPSG:3043" minx="5676594.159664" miny="911036.616862" maxx="5691432.604638" maxy="926523.415533"/>
+<BoundingBox CRS="EPSG:3044" minx="5660095.788000" miny="492126.776000" maxx="5673774.271400" maxy="506512.256000"/>
+<BoundingBox CRS="EPSG:3045" minx="5676705.325203" miny="72117.105500" maxx="5691543.992970" maxy="87604.135153"/>
+<BoundingBox CRS="EPSG:3046" minx="5727846.950125" miny="-346864.462970" maxx="5743828.405552" maxy="-330295.944870"/>
+<BoundingBox CRS="EPSG:3047" minx="5814274.668865" miny="-763641.193087" maxx="5831390.269814" maxy="-746003.742810"/>
+<BoundingBox CRS="EPSG:3857" minx="989326.893332" miny="6637637.906353" maxx="1012254.802540" maxy="6659477.339478"/>
+<BoundingBox CRS="EPSG:102100" minx="989326.893332" miny="6637637.906353" maxx="1012254.802540" maxy="6659477.339478"/>
+        <Style>
+          <Name>default</Name>
+          <Title><![CDATA[Nationalpark]]></Title>
+          <LegendURL width="18" height="18">
+            <Format>image/png</Format>
+            <OnlineResource xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Nationalpark" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink" />
+          </LegendURL>
+        </Style>
+      </Layer>
+      <Layer queryable="1">
+        <Name>Landschaftsschutzgebiete</Name>
+        <Title><![CDATA[Landschaftsschutzgebiete]]></Title>
+        <Abstract><![CDATA[Die Abgrenzungen der Landschaftsschutzgebiete Hessen wurden aus den gültigen Verordnungen auf verschiedenen Kartengrundlagen erfasst. Schwierigkeiten in der Darstellung der Landschaftsschutzgebiete gibt es, da einige Gebiete auf sehr alten, heute so nicht mehr existenten Kartengrundlagen beruhen, so dass die Geometrie auf die entsprechende Kartengrundlage bezogen werden muss. Manche Gebiete sind auf Topographischer Karte (TK) ausgewiesen, Grenzänderungen in nachfolgenden Änderungen erfolgten aber auf der Automatisierten Liegenschaftskarte (ALK). In der Datei kann nicht gekennzeichnet werden, welche Grenzabschnitte sich auf welche Kartengrundlage beziehen.]]></Abstract>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>7.987087</westBoundLongitude><eastBoundLongitude>10.223788</eastBoundLongitude><southBoundLatitude>49.433580</southBoundLatitude><northBoundLatitude>51.658835</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="7.987087" miny="49.433580" maxx="10.223788" maxy="51.658835"/>
+<BoundingBox CRS="EPSG:4326" minx="49.433580" miny="7.987087" maxx="51.658835" maxy="10.223788"/>
+<BoundingBox CRS="EPSG:25832" minx="429929.680400" miny="5476312.043500" maxx="584661.257300" maxy="5723094.014200"/>
+<BoundingBox CRS="EPSG:25833" minx="-4894.240197" miny="5486890.960760" maxx="169665.465124" maxy="5745931.927138"/>
+<BoundingBox CRS="EPSG:4258" minx="49.433580" miny="7.987087" maxx="51.658835" maxy="10.223788"/>
+<BoundingBox CRS="EPSG:31466" minx="5479482.431200" miny="2637494.242746" maxx="5732540.618764" maxy="2802221.861126"/>
+<BoundingBox CRS="EPSG:31462" minx="5479482.431200" miny="2637494.242746" maxx="5732540.618764" maxy="2802221.861126"/>
+<BoundingBox CRS="EPSG:31467" minx="5477943.014370" miny="3429910.178487" maxx="5724795.635770" maxy="3584684.820171"/>
+<BoundingBox CRS="EPSG:31463" minx="5477943.014370" miny="3429910.178487" maxx="5724795.635770" maxy="3584684.820171"/>
+<BoundingBox CRS="EPSG:31468" minx="5478901.885209" miny="4212376.078570" maxx="5731940.361585" maxy="4377090.406139"/>
+<BoundingBox CRS="EPSG:31464" minx="5478901.885209" miny="4212376.078570" maxx="5731940.361585" maxy="4377090.406139"/>
+<BoundingBox CRS="EPSG:31469" minx="5488524.870170" miny="4994965.242397" maxx="5747639.893250" maxy="5169573.654268"/>
+<BoundingBox CRS="EPSG:31465" minx="5488524.870170" miny="4994965.242397" maxx="5747639.893250" maxy="5169573.654268"/>
+<BoundingBox CRS="EPSG:3034" minx="2524308.667851" miny="3862248.027286" maxx="2764702.918315" maxy="4014957.078256"/>
+<BoundingBox CRS="EPSG:3035" minx="2924535.034393" miny="4178360.087594" maxx="3173475.567226" maxy="4336487.973106"/>
+<BoundingBox CRS="EPSG:3038" minx="6093342.357688" miny="2876600.697867" maxx="6407119.538844" maxy="3152444.330028"/>
+<BoundingBox CRS="EPSG:3039" minx="5894177.643064" miny="2482088.235913" maxx="6198473.661286" maxy="2737277.452592"/>
+<BoundingBox CRS="EPSG:3040" minx="5736123.369501" miny="2079310.960152" maxx="6029889.626590" maxy="2313957.630321"/>
+<BoundingBox CRS="EPSG:3041" minx="5616900.182506" miny="1670941.693240" maxx="5899494.141471" maxy="1885325.427070"/>
+<BoundingBox CRS="EPSG:3042" minx="5534656.269679" miny="1258967.954663" maxx="5805661.976301" maxy="1453371.647715"/>
+<BoundingBox CRS="EPSG:3043" minx="5488053.223871" miny="844895.506323" maxx="5747135.218911" maxy="1019484.634587"/>
+<BoundingBox CRS="EPSG:3044" minx="5476312.043500" miny="429929.680400" maxx="5723094.014200" maxy="584661.257300"/>
+<BoundingBox CRS="EPSG:3045" minx="5486890.960760" miny="-4894.240197" maxx="5745931.927138" maxy="169665.465124"/>
+<BoundingBox CRS="EPSG:3046" minx="5532315.993168" miny="-438810.357441" maxx="5803234.460629" maxy="-244476.145285"/>
+<BoundingBox CRS="EPSG:3047" minx="5613347.016271" miny="-870831.330106" maxx="5895805.086325" maxy="-656565.957942"/>
+<BoundingBox CRS="EPSG:3857" minx="889118.418959" miny="6348753.700839" maxx="1138106.845853" maxy="6738672.028117"/>
+<BoundingBox CRS="EPSG:102100" minx="889118.418959" miny="6348753.700839" maxx="1138106.845853" maxy="6738672.028117"/>
+        <Style>
+          <Name>default</Name>
+          <Title><![CDATA[Landschaftsschutzgebiete]]></Title>
+          <LegendURL width="18" height="18">
+            <Format>image/png</Format>
+            <OnlineResource xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Landschaftsschutzgebiete" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink" />
+          </LegendURL>
+        </Style>
+      </Layer>
+      <Layer queryable="1">
+        <Name>Naturschutzgebiete</Name>
+        <Title><![CDATA[Naturschutzgebiete]]></Title>
+        <Abstract><![CDATA[Naturschutzgebiete Hessen]]></Abstract>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>7.736881</westBoundLongitude><eastBoundLongitude>10.247878</eastBoundLongitude><southBoundLatitude>49.396079</southBoundLatitude><northBoundLatitude>51.616486</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="7.736881" miny="49.396079" maxx="10.247878" maxy="51.616486"/>
+<BoundingBox CRS="EPSG:4326" minx="49.396079" miny="7.736881" maxx="51.616486" maxy="10.247878"/>
+<BoundingBox CRS="EPSG:25832" minx="412535.677800" miny="5472186.066000" maxx="586408.646000" maxy="5718384.146600"/>
+<BoundingBox CRS="EPSG:25833" minx="-22617.591013" miny="5482633.106987" maxx="171022.104777" maxy="5742658.387869"/>
+<BoundingBox CRS="EPSG:4258" minx="49.396079" miny="7.736881" maxx="51.616486" maxy="10.247878"/>
+<BoundingBox CRS="EPSG:31466" minx="5474665.996464" miny="2620301.243590" maxx="5727900.709982" maxy="2804134.576728"/>
+<BoundingBox CRS="EPSG:31462" minx="5474665.996464" miny="2620301.243590" maxx="5727900.709982" maxy="2804134.576728"/>
+<BoundingBox CRS="EPSG:31467" minx="5473815.853249" miny="3412511.334213" maxx="5720084.422619" maxy="3586432.695763"/>
+<BoundingBox CRS="EPSG:31463" minx="5473815.853249" miny="3412511.334213" maxx="5720084.422619" maxy="3586432.695763"/>
+<BoundingBox CRS="EPSG:31468" minx="5474707.973107" miny="4194809.184354" maxx="5727944.119275" maxy="4378643.584963"/>
+<BoundingBox CRS="EPSG:31464" minx="5474707.973107" miny="4194809.184354" maxx="5727944.119275" maxy="4378643.584963"/>
+<BoundingBox CRS="EPSG:31469" minx="5484265.795867" miny="4977236.955736" maxx="5744365.405382" maxy="5170930.668567"/>
+<BoundingBox CRS="EPSG:31465" minx="5484265.795867" miny="4977236.955736" maxx="5744365.405382" maxy="5170930.668567"/>
+<BoundingBox CRS="EPSG:3034" minx="2520300.130742" miny="3845387.887066" maxx="2760377.950031" maxy="4016582.498527"/>
+<BoundingBox CRS="EPSG:3035" minx="2920385.925899" miny="4160904.028162" maxx="3169003.004682" maxy="4338171.270002"/>
+<BoundingBox CRS="EPSG:3038" minx="6080425.552298" miny="2862901.435084" maxx="6403649.192511" maxy="3156285.347641"/>
+<BoundingBox CRS="EPSG:3039" minx="5882861.043187" miny="2467497.196113" maxx="6194710.310684" maxy="2740743.572550"/>
+<BoundingBox CRS="EPSG:3040" minx="5726338.914672" miny="2063979.002007" maxx="6025879.981012" maxy="2317060.155825"/>
+<BoundingBox CRS="EPSG:3041" minx="5608585.832642" miny="1654983.800496" maxx="5895274.456438" maxy="1888076.523123"/>
+<BoundingBox CRS="EPSG:3042" minx="5527762.864202" miny="1242470.790216" maxx="5801259.833942" maxy="1455782.003659"/>
+<BoundingBox CRS="EPSG:3043" minx="5482549.077255" miny="827924.481635" maxx="5742571.359344" maxy="1021561.839066"/>
+<BoundingBox CRS="EPSG:3044" minx="5472186.066000" miny="412535.677800" maxx="5718384.146600" maxy="586408.646000"/>
+<BoundingBox CRS="EPSG:3045" minx="5482633.106987" miny="-22617.591013" maxx="5742658.387869" maxy="171022.104777"/>
+<BoundingBox CRS="EPSG:3046" minx="5527932.031657" miny="-456835.773054" maxx="5801435.442948" maxy="-243519.128636"/>
+<BoundingBox CRS="EPSG:3047" minx="5608842.632946" miny="-889125.554806" maxx="5895541.386482" maxy="-656023.699981"/>
+<BoundingBox CRS="EPSG:3857" minx="861265.622322" miny="6342336.855400" maxx="1140788.517045" maxy="6731076.143845"/>
+<BoundingBox CRS="EPSG:102100" minx="861265.622322" miny="6342336.855400" maxx="1140788.517045" maxy="6731076.143845"/>
+        <Style>
+          <Name>default</Name>
+          <Title><![CDATA[Naturschutzgebiete]]></Title>
+          <LegendURL width="18" height="18">
+            <Format>image/png</Format>
+            <OnlineResource xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Naturschutzgebiete" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink" />
+          </LegendURL>
+        </Style>
+      </Layer>
+      <Layer queryable="1">
+        <Name>Fauna-Flora-Habitate</Name>
+        <Title><![CDATA[Fauna-Flora-Habitate]]></Title>
+        <Abstract><![CDATA[FFH-Gebiete in Hessen: Gebiete die für das Schutzgebietssystem 'Natura 2000' nach gesetzlicher Fauna-Flora-Habitatrichtlinie (FFH-Richtlinie, vom 21. Mai 1992, 92/43/EWG) ausgewählt wurden.]]></Abstract>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>7.730050</westBoundLongitude><eastBoundLongitude>10.248891</eastBoundLongitude><southBoundLatitude>49.389319</southBoundLatitude><northBoundLatitude>51.653422</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="7.730050" miny="49.389319" maxx="10.248891" maxy="51.653422"/>
+<BoundingBox CRS="EPSG:4326" minx="49.389319" miny="7.730050" maxx="51.653422" maxy="10.248891"/>
+<BoundingBox CRS="EPSG:25832" minx="412133.984400" miny="5471440.828400" maxx="586408.646200" maxy="5722492.001700"/>
+<BoundingBox CRS="EPSG:25833" minx="-23078.855261" miny="5481889.183775" maxx="171359.640579" maxy="5746797.783845"/>
+<BoundingBox CRS="EPSG:4258" minx="49.389319" miny="7.730050" maxx="51.653422" maxy="10.248891"/>
+<BoundingBox CRS="EPSG:31466" minx="5473905.078106" miny="2619731.086154" maxx="5732010.252716" maxy="2804164.263526"/>
+<BoundingBox CRS="EPSG:31462" minx="5473905.078106" miny="2619731.086154" maxx="5732010.252716" maxy="2804164.263526"/>
+<BoundingBox CRS="EPSG:31467" minx="5473070.401847" miny="3412109.528908" maxx="5724193.451476" maxy="3586432.696064"/>
+<BoundingBox CRS="EPSG:31463" minx="5473070.401847" miny="3412109.528908" maxx="5724193.451476" maxy="3586432.696064"/>
+<BoundingBox CRS="EPSG:31468" minx="5473963.021297" miny="4194377.588116" maxx="5732070.210179" maxy="4378812.244742"/>
+<BoundingBox CRS="EPSG:31464" minx="5473963.021297" miny="4194377.588116" maxx="5732070.210179" maxy="4378812.244742"/>
+<BoundingBox CRS="EPSG:31469" minx="5483521.659231" miny="4976775.562505" maxx="5748505.983669" maxy="5171268.300260"/>
+<BoundingBox CRS="EPSG:31465" minx="5483521.659231" miny="4976775.562505" maxx="5748505.983669" maxy="5171268.300260"/>
+<BoundingBox CRS="EPSG:3034" minx="2519580.126789" miny="3844989.810101" maxx="2764351.000497" maxy="4016636.948378"/>
+<BoundingBox CRS="EPSG:3035" minx="2919640.678855" miny="4160492.123923" maxx="3173117.560204" maxy="4338227.493365"/>
+<BoundingBox CRS="EPSG:3038" minx="6079513.729834" miny="2860363.248344" maxx="6407494.268496" maxy="3156679.086638"/>
+<BoundingBox CRS="EPSG:3039" minx="5881972.556068" miny="2465345.258680" maxx="6198659.563075" maxy="2741062.878611"/>
+<BoundingBox CRS="EPSG:3040" minx="5725476.596801" miny="2062198.027719" maxx="6029900.012464" maxy="2317309.488453"/>
+<BoundingBox CRS="EPSG:3041" minx="5607751.361673" miny="1653559.967748" maxx="5899340.322109" maxy="1888259.781270"/>
+<BoundingBox CRS="EPSG:3042" minx="5526957.277737" miny="1241393.206434" maxx="5805352.950008" maxy="1455902.300885"/>
+<BoundingBox CRS="EPSG:3043" minx="5481773.192024" miny="827186.125503" maxx="5746677.579415" maxy="1021621.376150"/>
+<BoundingBox CRS="EPSG:3044" minx="5471440.828400" miny="412133.984400" maxx="5722492.001700" maxy="586408.646200"/>
+<BoundingBox CRS="EPSG:3045" minx="5481889.183775" miny="-23078.855261" maxx="5746797.783845" maxy="171359.640579"/>
+<BoundingBox CRS="EPSG:3046" minx="5527190.790522" miny="-457357.051740" maxx="5805595.497983" maxy="-242840.402394"/>
+<BoundingBox CRS="EPSG:3047" minx="5608105.840494" miny="-889708.003659" maxx="5899708.989005" maxy="-654995.462992"/>
+<BoundingBox CRS="EPSG:3857" minx="860505.275110" miny="6341180.723523" maxx="1140901.361056" maxy="6737700.734368"/>
+<BoundingBox CRS="EPSG:102100" minx="860505.275110" miny="6341180.723523" maxx="1140901.361056" maxy="6737700.734368"/>
+        <Style>
+          <Name>default</Name>
+          <Title><![CDATA[Fauna-Flora-Habitate]]></Title>
+          <LegendURL width="18" height="18">
+            <Format>image/png</Format>
+            <OnlineResource xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Fauna-Flora-Habitate" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink" />
+          </LegendURL>
+        </Style>
+      </Layer>
+      <Layer queryable="1">
+        <Name>Vogelschutzgebiete</Name>
+        <Title><![CDATA[Vogelschutzgebiete]]></Title>
+        <Abstract><![CDATA[Vogelschutzgebiete in Hessen: Gebiete die für das Schutzgebietssystem 'Natura 2000' nach gesetzlicher Vogelschutzrichtlinie (vom 2. April 1979, 79/409/EWG) ausgewählt wurden.]]></Abstract>
+<CRS>CRS:84</CRS>
+<CRS>EPSG:4326</CRS>
+<CRS>EPSG:25832</CRS>
+<CRS>EPSG:25833</CRS>
+<CRS>EPSG:4258</CRS>
+<CRS>EPSG:31466</CRS>
+ <!-- alias 31466 -->
+<CRS>EPSG:31462</CRS>
+<CRS>EPSG:31467</CRS>
+ <!-- alias 31467 -->
+<CRS>EPSG:31463</CRS>
+<CRS>EPSG:31468</CRS>
+ <!-- alias 31468 -->
+<CRS>EPSG:31464</CRS>
+<CRS>EPSG:31469</CRS>
+ <!-- alias 31469 -->
+<CRS>EPSG:31465</CRS>
+<CRS>EPSG:3034</CRS>
+<CRS>EPSG:3035</CRS>
+<CRS>EPSG:3038</CRS>
+<CRS>EPSG:3039</CRS>
+<CRS>EPSG:3040</CRS>
+<CRS>EPSG:3041</CRS>
+<CRS>EPSG:3042</CRS>
+<CRS>EPSG:3043</CRS>
+<CRS>EPSG:3044</CRS>
+<CRS>EPSG:3045</CRS>
+<CRS>EPSG:3046</CRS>
+<CRS>EPSG:3047</CRS>
+<CRS>EPSG:3857</CRS>
+ <!-- alias 3857 -->
+<CRS>EPSG:102100</CRS>
+<EX_GeographicBoundingBox><westBoundLongitude>7.741221</westBoundLongitude><eastBoundLongitude>10.210169</eastBoundLongitude><southBoundLatitude>49.389351</southBoundLatitude><northBoundLatitude>51.363838</northBoundLatitude></EX_GeographicBoundingBox>
+<BoundingBox CRS="CRS:84" minx="7.741221" miny="49.389351" maxx="10.210169" maxy="51.363838"/>
+<BoundingBox CRS="EPSG:4326" minx="49.389351" miny="7.741221" maxx="51.363838" maxy="10.210169"/>
+<BoundingBox CRS="EPSG:25832" minx="412353.209100" miny="5471440.828400" maxx="584261.319200" maxy="5690286.284600"/>
+<BoundingBox CRS="EPSG:25833" minx="-22859.612621" miny="5482060.095055" maxx="166575.078505" maxy="5714585.559837"/>
+<BoundingBox CRS="EPSG:4258" minx="49.389351" miny="7.741221" maxx="51.363838" maxy="10.210169"/>
+<BoundingBox CRS="EPSG:31466" minx="5473913.794161" miny="2621270.180359" maxx="5699703.084024" maxy="2802015.809442"/>
+<BoundingBox CRS="EPSG:31462" minx="5473913.794161" miny="2621270.180359" maxx="5699703.084024" maxy="2802015.809442"/>
+<BoundingBox CRS="EPSG:31467" minx="5473070.401845" miny="3412328.814625" maxx="5691978.530141" maxy="3584284.771402"/>
+<BoundingBox CRS="EPSG:31463" minx="5473070.401845" miny="3412328.814625" maxx="5691978.530141" maxy="3584284.771402"/>
+<BoundingBox CRS="EPSG:31468" minx="5474048.397656" miny="4194596.930715" maxx="5699841.807322" maxy="4375345.917902"/>
+<BoundingBox CRS="EPSG:31464" minx="5474048.397656" miny="4194596.930715" maxx="5699841.807322" maxy="4375345.917902"/>
+<BoundingBox CRS="EPSG:31469" minx="5483692.618361" miny="4976994.866163" maxx="5716284.554722" maxy="5166482.391898"/>
+<BoundingBox CRS="EPSG:31465" minx="5483692.618361" miny="4976994.866163" maxx="5716284.554722" maxy="5166482.391898"/>
+<BoundingBox CRS="EPSG:3034" minx="2519607.515213" miny="3845201.609654" maxx="2733240.769715" maxy="4014136.971936"/>
+<BoundingBox CRS="EPSG:3035" minx="2919669.001640" miny="4160711.423524" maxx="3140899.589692" maxy="4335639.717993"/>
+<BoundingBox CRS="EPSG:3038" minx="6079627.269363" miny="2877521.801680" maxx="6376171.861920" maxy="3154637.620985"/>
+<BoundingBox CRS="EPSG:3039" minx="5882064.873236" miny="2479401.379485" maxx="6166741.306508" maxy="2738975.913544"/>
+<BoundingBox CRS="EPSG:3040" minx="5725548.901565" miny="2073295.241163" maxx="5997636.137542" maxy="2315193.386377"/>
+<BoundingBox CRS="EPSG:3041" minx="5607804.682125" miny="1661824.236148" maxx="5866915.499168" maxy="1886126.043927"/>
+<BoundingBox CRS="EPSG:3042" minx="5526992.403006" miny="1246923.025536" maxx="5772903.585111" maxy="1453758.911444"/>
+<BoundingBox CRS="EPSG:3043" minx="5481790.639868" miny="830046.529192" maxx="5714307.433823" maxy="1019473.928468"/>
+<BoundingBox CRS="EPSG:3044" minx="5471440.828400" miny="412353.209100" maxx="5690286.284600" maxy="584261.319200"/>
+<BoundingBox CRS="EPSG:3045" minx="5482060.095055" miny="-22859.612621" maxx="5714585.559837" maxy="166575.078505"/>
+<BoundingBox CRS="EPSG:3046" minx="5527534.879515" miny="-457138.218153" maxx="5773464.871832" maxy="-250285.633494"/>
+<BoundingBox CRS="EPSG:3047" minx="5608628.196195" miny="-889490.150963" maxx="5867768.866112" maxy="-665160.577771"/>
+<BoundingBox CRS="EPSG:3857" minx="861748.758018" miny="6341186.126495" maxx="1136590.823872" maxy="6685906.513332"/>
+<BoundingBox CRS="EPSG:102100" minx="861748.758018" miny="6341186.126495" maxx="1136590.823872" maxy="6685906.513332"/>
+        <Style>
+          <Name>default</Name>
+          <Title><![CDATA[Vogelschutzgebiete]]></Title>
+          <LegendURL width="18" height="18">
+            <Format>image/png</Format>
+            <OnlineResource xlink:href="https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=Vogelschutzgebiete" xlink:type="simple" xmlns:xlink="http://www.w3.org/1999/xlink" />
+          </LegendURL>
+        </Style>
+      </Layer>
+    </Layer>
+  </Capability>
+</WMS_Capabilities>

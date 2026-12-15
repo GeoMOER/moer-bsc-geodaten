@@ -1,0 +1,812 @@
+[
+  {
+    "kachel": "4885632",
+    "befliegung": "2021-04-01",
+    "sensor": "Riegl VQ-780i"
+  },
+  {
+    "kachel": "4895632",
+    "befliegung": "2021-04-01",
+    "sensor": "Riegl VQ-780i"
+  },
+  {
+    "kachel": "4865634",
+    "befliegung": "2021-04-01",
+    "sensor": "Riegl VQ-780i"
+  },
+  {
+    "kachel": "4865633",
+    "befliegung": "2021-04-01",
+    "sensor": "Riegl VQ-780i"
+  },
+  {
+    "kachel": "4865632",
+    "befliegung": "2021-04-01",
+    "sensor": "Riegl VQ-780i"
+  },
+  {
+    "kachel": "4875632",
+    "befliegung": "2021-04-01",
+    "sensor": "Riegl VQ-780i"
+  },
+  {
+    "kachel": "4735631",
+    "befliegung": "2024-03-09",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4735630",
+    "befliegung": "2024-03-09",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4745631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4745630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4745629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4745628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4755631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4755630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4755629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4755628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4755627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4765631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4765630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4765629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4765628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4765627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4765626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4765625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795633",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4795624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785633",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4785624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4775624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805634",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805633",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4805624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815633",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815623",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815622",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885623",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4885622",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4895627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4895626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4895625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4815621",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825633",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825623",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825622",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825621",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4825620",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835633",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835623",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835622",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835621",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4835620",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845623",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845622",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4845621",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855633",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855632",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855623",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855622",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4855621",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4865623",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875631",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875630",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875629",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875628",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875627",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875626",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875625",
+    "befliegung": "2024-03-25",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875624",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875623",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  },
+  {
+    "kachel": "4875622",
+    "befliegung": "2024-03-22",
+    "sensor": "RieglVQ-780II-S"
+  }
+]

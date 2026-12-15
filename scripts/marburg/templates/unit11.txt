@@ -1,0 +1,18 @@
+Unit 11 – Welche Nachweise verwende ich?
+Ergänzen Sie die Zeilen und speichern Sie mit Strg+S.
+
+NABU|naturgucker über GBIF, doi:10.15468/uc1apo, CC BY 4.0
+Abruf über die GBIF-Suche am 08.09.2026. Der DOI gehört zum Datensatz.
+data_raw/gbif_feuersalamander_marburg.csv
+x = decimalLongitude, y = decimalLatitude, EPSG:4326
+
+Anzahl importierter Punkte:
+Wir wählen Punkte mit einer Unsicherheit über 0 bis einschließlich 100 m.
+Anzahl ausgewählt:
+Anzahl ausgeschlossen:
+Warum ist diese Regel für unsere Karte sinnvoll?
+Was lässt sich aus einer Lücke auf der Karte schließen?
+
+Ausgabe   data_output/unit11_results.gpkg, gbif_checked, EPSG:25832
+Anzahl nach erneutem Laden:
+Falls Sie Ersatzdaten verwendet haben, warum?

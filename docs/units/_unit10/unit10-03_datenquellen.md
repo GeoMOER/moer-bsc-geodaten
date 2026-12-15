@@ -14,7 +14,7 @@ header:
 
 ## Woher kommen Geodaten?
 
-Die Gewässerlinien und das Höhenraster können Sie im Marburger Projekt auch ohne Internetverbindung anzeigen. Wie bekommen Sie zusätzlich die Naturschutzgebiete an der Lahn in die Karte? Für diesen Überblick kann ein Server QGIS ein passendes Kartenbild liefern. Wir zeigen das in der [gemeinsamen Demonstration](#einen-wms-in-qgis-einbinden).
+Im [GeoPackage](unit10-02_qgigs.html#datendatei) mit dem Firmaneiplatz und den Gewässern steckt auch die Tabelle `schutzgebiete`. Sie enthält die Schutzgebiete als Flächen. Dieselben Gebiete können Sie sich über das Internet als Kartenbild anzeigen lassen. Wann genügt das Bild und wann brauchen Sie die Flächen? Wir zeigen das in der [gemeinsamen Demonstration](#einen-wms-in-qgis-einbinden).
 
 Geodaten werden unter anderem erhoben und veröffentlicht von:
 
@@ -45,7 +45,7 @@ Typische Funktionen sind:
 
 **Open Data** bezeichnet Daten, die unter festgelegten offenen Bedingungen genutzt und weiterverwendet werden dürfen. „Im Internet sichtbar“ bedeutet jedoch nicht automatisch „frei verwendbar“. Prüfen Sie deshalb immer Lizenz, Quellenangabe und mögliche Einschränkungen.
 
-Der Schutzgebiets-Dienst aus der Sitzung ist beim [HLNUG](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz) beschrieben. Über das [Geoportal Hessen](https://www.geoportal.hessen.de/) können Sie freiwillig weitere Themen recherchieren.
+Der Schutzgebiets-Dienst aus der Sitzung ist beim [Hessischen Landesamt für Naturschutz, Umwelt und Geologie (HLNUG)](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz) beschrieben. Über das [Geoportal Hessen](https://www.geoportal.hessen.de/) können Sie freiwillig weitere Themen recherchieren.
 
 ## Metadaten prüfen
 
@@ -159,65 +159,48 @@ Kopieren Sie die angegebene Dienstadresse möglichst direkt aus den Metadaten. V
 
 ## Einen WMS in QGIS einbinden
 
-Die WMS-Demonstration ergänzt die Arbeit mit den lokalen Dateien. Wer sie auf dem eigenen Gerät nacharbeiten möchte, kann die folgenden Schritte im bereits geprüften Marburger Projekt ausprobieren. Für den Offline-Vergleich liegen `ersatz/wms_schutzgebiete.png`, `ersatz/wms_capabilities.xml` und `documentation/quellen.md` im Übungspaket.
-
-Für die Übung wird folgende Verbindung verwendet:
-
-| Angabe | Wert |
-|---|---|
-| Name der Verbindung | HLNUG Schutzgebiete Hessen |
-| WMS-Dienstadresse | `https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WmsServer` |
-| auszuwählender Layer | `Naturschutzgebiete` |
-| Metadatenseite | [HLNUG: Geodienste Naturschutz](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz) |
-| Ersatzmaterial bei Ausfall | `ersatz/wms_schutzgebiete.png`, `ersatz/wms_capabilities.xml`, `documentation/quellen.md` im [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}) |
+In der Sitzung zeigen wir die Verbindung gemeinsam. Sie können sie freiwillig im Marburger Projekt ausprobieren. Der **Web Map Service (WMS)** des HLNUG liefert uns ein Kartenbild der Naturschutzgebiete. Für einen [Vergleich am Lahnknie](#kurze-übung) haben wir das Bild und die Fläche aus der lokalen Datei bereits vorbereitet.
 
 ### 1. Datenquellenverwaltung öffnen
 {: id="1-datenquellenmanager-öffnen"}
 
-Öffnen Sie in QGIS die **Datenquellenverwaltung** und wählen Sie den Bereich **WMS/WMTS**.
+Wählen Sie in QGIS oben in der Menüleiste **Layer → Datenquellenverwaltung** oder drücken Sie **Strg+L**. Klicken Sie links auf **WMS/WMTS** und oben auf **Neu**.
+
+[![Die Datenquellenverwaltung in QGIS 3.44.15 zeigt links WMS/WMTS und oben die Schaltfläche Neu neben Verbinden.]({{ '/assets/images/unit10/qgis-datenquellenverwaltung.png' | relative_url }})]({{ '/assets/images/unit10/qgis-datenquellenverwaltung.png' | relative_url }})
 
 ### 2. Verbindung anlegen
 
-1. Erstellen Sie eine neue Verbindung.
-2. Tragen Sie einen eindeutigen Namen ein.
-3. Fügen Sie die bereitgestellte Dienstadresse ein.
-4. Speichern Sie die Verbindung.
+Geben Sie unter **Verbindungsdetails** im Feld **Name** den Namen `HLNUG Schutzgebiete Hessen` ein. Unter diesem Namen finden Sie die Verbindung später wieder.
 
-Für frei zugängliche Dienste sind normalerweise keine Zugangsdaten nötig. Verwenden Sie Anmeldedaten nur, wenn der Anbieter dies ausdrücklich vorsieht.
+Kopieren Sie die folgende **Dienstadresse** vollständig in das Feld **URL** direkt darunter.
+
+```text
+https://geodienste-umwelt.hessen.de/arcgis/services/inspire/schutzgebiete/MapServer/WmsServer
+```
+
+[![Unter Verbindungsdetails steht im Feld Name der selbst gewählte Verbindungsname HLNUG Schutzgebiete Hessen und im Feld URL die vollständige Dienstadresse.]({{ '/assets/images/unit10/qgis-wms-verbindung.png' | relative_url }})]({{ '/assets/images/unit10/qgis-wms-verbindung.png' | relative_url }})
+
+Für diesen öffentlichen Dienst brauchen Sie keine Anmeldung. Lassen Sie die übrigen Einstellungen unverändert und klicken Sie auf **OK**.
 
 ### 3. Verbindung herstellen
 
-Wählen Sie die gespeicherte Verbindung und stellen Sie die Verbindung zum Server her. QGIS ruft die vom Dienst angebotenen Informationen ab und zeigt die verfügbaren Layer an.
-
-Prüfen Sie:
-
-* Titel und Beschreibung der Layer,
-* mögliche Unterlayer,
-* angebotene Bildformate,
-* verfügbare Koordinatenreferenzsysteme und
-* gegebenenfalls verfügbare Stile.
+Wählen Sie im Bereich **WMS/WMTS** oben `HLNUG Schutzgebiete Hessen` aus und klicken Sie auf **Verbinden**. QGIS zeigt die Liste der verfügbaren Layer. Falls die Liste leer bleibt, prüfen Sie die Adresse im Feld **URL**. Bei einem Dienstausfall öffnen Sie das gespeicherte Bild `ersatz/wms_schutzgebiete.png` aus dem [Übungspaket]({{ '/material/marburg.html' | relative_url }}).
 
 ### 4. Layer hinzufügen
 
-1. Wählen Sie den vorgesehenen WMS-Layer aus.
-2. Fügen Sie ihn dem Projekt hinzu.
-3. Schließen Sie die Datenquellenverwaltung.
-4. Verschieben Sie den WMS im Layer-Bereich an eine sinnvolle Position.
-5. Zoomen Sie auf Ihr Untersuchungsgebiet.
-
-Ein flächendeckender WMS liegt meist unter eigenen Punkt-, Linien- und Polygonlayern, damit diese sichtbar bleiben.
+Wählen Sie **Naturschutzgebiete** und klicken Sie auf **Hinzufügen**, dann auf **Schließen**. Blenden Sie das Höhenraster aus. Ziehen Sie den WMS-Layer unter die Gewässerlinien. Schalten Sie den WMS aus und wieder ein. Nur die Darstellung der Schutzgebiete ändert sich.
 
 ## Den WMS untersuchen
 
-Der Name des Layers, die verantwortliche Stelle und die unterstützten Koordinatenreferenzsysteme lassen sich in der Dienstbeschreibung nachlesen. Im Offline-Material enthält `wms_capabilities.xml` diese Angaben für den gespeicherten Stand des Dienstes. Das PNG zeigt sein Kartenbild. Aufgenommene Layer, Maßstab und Darstellung richten sich nach der Anfrage an den Server.
+Der Name des Layers, die verantwortliche Stelle und die unterstützten Koordinatenreferenzsysteme lassen sich in der Dienstbeschreibung nachlesen. Für den Offline-Vergleich finden Sie Anbieter, Layername und verwendetes CRS in `documentation/quellen.txt`. In der PNG-Datei sehen Sie das gespeicherte Kartenbild. Aufgenommene Layer, Maßstab und Darstellung richten sich nach der Anfrage an den Server.
 
-Manche WMS erlauben eine Sachabfrage an einer angeklickten Kartenposition. Für eine räumliche Analyse, etwa die Auswahl aller Nachweispunkte innerhalb von Schutzgebieten, brauchen wir die Geometrien der Gebiete. Diese liefert im Marburger Paket der lokale Vektorlayer `schutzgebiete`.
+Manche WMS erlauben eine Sachabfrage an einer angeklickten Kartenposition. Um eine einzelne Fläche auszuwählen und ihre Grenze zu verwenden, brauchen wir das Polygon. Im Marburger Paket liegt es im Vektorlayer `schutzgebiete`.
 
 ## Lokale Daten und WMS kombinieren
 
-Im selben Kartenausschnitt können Sie einen lokalen Layer und den WMS übereinanderlegen. Blenden Sie dafür das Höhenraster vorübergehend aus und lassen Sie `gewaesser` über dem WMS zeichnen. Beim Ausblenden des WMS verschwinden die Schutzgebiete aus der Ansicht. Die Gewässerlinien stammen weiterhin aus dem lokalen GeoPackage. Ihre Attribute lassen sich auch offline in der Tabelle öffnen. QGIS kann beide Quellen gemeinsam darstellen, wenn ihre räumlichen Bezugssysteme bekannt sind.
+Im selben Kartenausschnitt können Sie einen lokalen Layer und den WMS übereinanderlegen. Blenden Sie dafür das Höhenraster vorübergehend aus und lassen Sie `firmaneiplatz` und `gewaesser` über dem WMS zeichnen. Beim Ausblenden des WMS verschwinden die Schutzgebiete aus der Ansicht. Die Gewässerlinien stammen weiterhin aus dem lokalen GeoPackage. Ihre Attribute lassen sich auch offline in der Tabelle öffnen. QGIS kann beide Quellen gemeinsam darstellen, wenn ihre räumlichen Bezugssysteme bekannt sind.
 
-Wer den Vergleich nacharbeitet, kann anschließend den lokalen Projektstand wiederherstellen, indem der WMS aus dem Projekt entfernt und das Höhenraster eingeblendet wird.
+Falls Sie den WMS selbst geladen haben, entfernen Sie ihn nach dem Vergleich aus dem Projekt und blenden Sie das Höhenraster wieder ein. Sie sehen wieder Firmaneiplatz, Gewässer und Gelände.
 
 ## Typische Probleme
 
@@ -250,18 +233,20 @@ Diese Informationen gehören zur wissenschaftlichen Dokumentation und werden sp�
 ## Beispiel aus der WMS-Demonstration
 {: id="kurze-übung"}
 
-Beide Ansichten zeigen das Naturschutzgebiet **Lahnknie bei Michelbach** im selben Ausschnitt. Er ist 2,8 km breit und 2,4 km hoch. Norden liegt oben. Was können Sie mit der Fläche jeweils tun?
+**Wann reicht das Bild, wann hilft das Polygon?** Wir wechseln von der Marburger Übersicht zum Naturschutzgebiet **Lahnknie bei Michelbach**. Der Firmaneiplatz liegt außerhalb dieses Ausschnitts. Die beiden Karten zeigen dasselbe Gebiet auf 2,8 × 2,4 km. Norden liegt oben.
+
+Links sehen Sie das Bild des WMS. Rechts sehen Sie das Polygon aus der Tabelle `schutzgebiete` in `marburg_basis.gpkg`. Beide Ansichten sind vorbereitet. Sie müssen für diesen Vergleich keinen weiteren Layer laden.
 
 <div class="u10-reihe u10-dienst">
   <div>
-    <strong>WMS · Kartenbild</strong>
+    <strong>Kartenbild vom WMS</strong>
     <a href="{{ '/assets/images/unit10/wms-lahnknie.png' | relative_url }}"><img src="{{ '/assets/images/unit10/wms-lahnknie.png' | relative_url }}" alt="Die violette Schraffur im WMS-Kartenbild zeigt die Lage des Naturschutzgebiets Lahnknie bei Michelbach."></a>
-    <p>Die Schraffur zeigt, wo das Gebiet liegt. Die Striche gehören zum Kartenbild.</p>
+    <p>Die violette Schraffur zeigt, wo das Gebiet liegt. Für die Orientierung reicht dieses Bild.</p>
   </div>
   <div>
-    <strong>GeoPackage · Polygon</strong>
+    <strong>Polygon aus dem GeoPackage</strong>
     <a href="{{ '/assets/images/unit10/lahnknie-polygon.svg' | relative_url }}"><img src="{{ '/assets/images/unit10/lahnknie-polygon.svg' | relative_url }}" alt="Das lokale Polygon NSG:358 bildet im selben Ausschnitt die Fläche des Naturschutzgebiets grün ab."></a>
-    <p>In QGIS können Sie die Fläche im Layer <code>schutzgebiete</code> auswählen. Unten sehen Sie drei Attribute der zugehörigen Tabellenzeile.</p>
+    <p>Wenn Sie im Layer <code>schutzgebiete</code> das grüne Polygon auswählen, markiert QGIS die zugehörige Tabellenzeile. Das kennen Sie schon von der Gewässerlinie.</p>
   </div>
 </div>
 
@@ -271,9 +256,11 @@ Beide Ansichten zeigen das Naturschutzgebiet **Lahnknie bei Michelbach** im selb
 
 *Darstellung auf der Grundlage von Daten des Hessischen Ministeriums für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat (HMLU). [HLNUG, WMS Naturschutzgebiete](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste/naturschutz), Abruf am 14.12.2026. Das Polygon stammt aus dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}). Beide Ansichten verwenden EPSG:25832. Die Datenstände können voneinander abweichen. Keine rechtsverbindliche Auskunft.*
 
-**Welche Fundorte liegen im Schutzgebiet?** Für eine räumliche Auswahl brauchen wir die Gebietsgrenze und das Innere als auswertbare Geometrie. Beides liefert das lokale Polygon. Der lokale Layer `schutzgebiete` enthält zwölf Naturschutzgebiete und zehn FFH-Gebiete. Für den Vergleich mit dem WMS-Layer `Naturschutzgebiete` sind die zwölf Polygone mit dem Wert `NSG` im Attribut `kategorie` maßgeblich.
+Die Kennung `NSG:358` gehört zur Fläche „Lahnknie bei Michelbach“. `NSG` steht für Naturschutzgebiet. So lässt sich die Fläche auch in einer Tabelle mit vielen Gebieten eindeutig wiederfinden.
 
-Die Dienstadresse, der Layername `Naturschutzgebiete`, der Anbieter, die Nutzungsangaben und die räumliche Referenz lassen sich anhand der Dienstbeschreibung und der Dateien im Paket nachvollziehen. Bei einer eigenen Abfrage ergänzen Sie das Zugriffsdatum in `documentation/processing_notes.md`. Haben Sie die gespeicherten Dateien verwendet, halten Sie dort den Offline-Vergleich fest.
+**Wann brauchen wir das Polygon?** In Unit 11 laden wir Beobachtungen von Feuersalamandern als Punkte. In Unit 12 prüfen wir an anderen Schutzgebieten, welche dieser Punkte im Gebiet liegen. Dazu vergleicht QGIS die Lage jedes Punktes mit der Fläche des jeweiligen Polygons.
+
+Tragen Sie am Ende von `documentation/unit10.txt` das Datum des WMS-Abrufs aus der Vorführung ein. Wenn wir das gespeicherte Bild verwendet haben, tragen Sie „Ersatzbild“ ein. Speichern Sie mit **Strg+S**.
 
 ## Zusammenfassung
 

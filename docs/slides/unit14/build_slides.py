@@ -23,7 +23,7 @@ FB19 = ROOT/'slides/Vorlagen/fb19-praesentationsvorlage_16-9-format.pot'
 FB19_IMAGE = OUT/'assets/fb19-marburg-europa.png'
 PUBLISHED_PDF = ROOT/'assets/pdfs/Geodaten_Slides_Unit14.pdf'
 COURSE = 'https://geomoer.github.io/moer-bsc-geodaten/unit14/'
-QDOC = 'https://docs.qgis.org/3.40/en/docs/user_manual/'
+QDOC = 'https://docs.qgis.org/3.44/de/docs/user_manual/'
 GBIF = 'https://www.gbif.org/dataset/6ac3f774-d9fb-4796-b3e9-92bf6c81c084'
 DGM_SOURCE = 'https://hvbg.hessen.de/landesvermessung/geotopographie/3d-daten/digitale-gelaendemodelle'
 RECORDS = []
@@ -88,8 +88,8 @@ def build():
 
     p = slide('Kartengestaltung und Abschlusskarte', 'Unit 14', 0, 0,
         'Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. '
-        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.40 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. '
-        'Alle beginnen mit unit14_start.qgz; eigene Ergebnisse aus Unit 13 sind nur Vertiefung.', str(TEMPLATE), kind='title')
+        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.44.15 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. '
+        'Alle beginnen mit unit14_start.qgz; eigene Ergebnisse aus Unit 13 sind nur Vertiefung.', TEMPLATE.name, kind='title')
     picture(p, FB19_IMAGE, 44, 350, 539, 539*135/394)
     text(p, 625, 275, 860, 315, 'Kartengestaltung und\nAbschlusskarte', 43, WHITE)
     text(p, 625, 614, 840, 70, 'Unit 14', 28, WHITE)
@@ -114,10 +114,10 @@ def build():
 
     p = slide('Startprojekt sofort als Arbeitskopie speichern', 'Einstieg · Verbindlicher Start', 11, 14,
         'Alle öffnen unit14_start.qgz im vollständig entpackten Paket und speichern sofort als unit14_abschluss.qgz. '
-        'Nicht mit einem leeren Projekt beginnen und keine Analysen aus Units 11 bis 13 wiederholen. Bei technischen Problemen unit14_beispiel.qgz verwenden.', overview+'\n'+core)
+        'Nicht mit einem leeren Projekt beginnen und keine Analysen aus Units 11 bis 13 wiederholen. Bei Problemen mit der Arbeitskopie das Startprojekt erneut öffnen.', overview+'\n'+core)
     steps(p, [('Start öffnen', 'unit14_start.qgz im Paket-Hauptordner.'),
               ('Arbeitskopie', 'Speichern unter: unit14_abschluss.qgz.'),
-              ('Fallback', 'Bei Ausfall mit unit14_beispiel.qgz weiterarbeiten.')], y=245, gap=170)
+              ('Bei Problemen mit der Kopie', 'Öffnen Sie unit14_start.qgz erneut und speichern Sie eine neue Kopie.')], y=245, gap=170)
     band(p, 'Spätestens jetzt speichern – das Startprojekt bleibt unverändert.', size=23)
 
     p = slide('Kartenfrage und Zielgruppe zuerst festlegen', 'Einstieg · Aussage', 14, 16,
@@ -322,7 +322,7 @@ def build():
         ['unit14_abschluss.qgz', 'gespeichert'],
         ['figures/abschlusskarte_unit14.pdf', 'geöffnet und geprüft'],
         ['figures/abschlusskarte_unit14.png', '150 dpi · geöffnet und geprüft'],
-        ['documentation/processing_notes.md', 'vorhanden · Ergänzung folgt']], [1050, 380], y=245, row_h=90, size=22)
+        ['documentation/unit14.txt', 'vorhanden · Ergänzung folgt']], [1050, 380], y=245, row_h=90, size=22)
     band(p, 'Fehlt ein Produkt, zuerst den Pfad prüfen – keine neue Analyse beginnen.', size=22)
 
     p = slide('Partnercheck: Karte ohne Zusatzwissen lesen', 'Partnerarbeit · Durchführung', 70, 73,
@@ -351,11 +351,11 @@ def build():
               ('Nochmals öffnen', 'Änderung und Lesbarkeit sichtbar kontrollieren.')], y=245, gap=170)
     band(p, 'Die letzte geprüfte Fassung ist die verbindliche Abgabeversion.', size=22)
 
-    p = slide('Entscheidungen im vorhandenen Protokoll festhalten', 'Dokumentation · processing_notes.md', 80, 83,
-        'Nur den vorhandenen Abschnitt Unit 14: Abschlusskarte ergänzen. '
-        'Gewählte Methode, fünf Klassengrenzen, Palette, Datenquellen, 35/21-Einschränkung, Partnerkorrektur und Exportpfade dokumentieren. Keine vollständige Workflowdokumentation neu schreiben.', workflow)
+    p = slide('Entscheidungen im vorhandenen Protokoll festhalten', 'Protokoll · documentation/unit14.txt', 80, 83,
+        'Die Textdatei unit14.txt im Editor ausfüllen. '
+        'Gewählte Methode, Grenzen der fünf Klassen, Palette, Datenquellen, 35/21-Einschränkung, Partnerkorrektur und Exportpfade dokumentieren. Keine vollständige Workflowdokumentation neu schreiben.', workflow)
     table(p, ['Dokumentieren', 'Heute festhalten'], [
-        ['Klassifizierung', 'Methode · 5 Grenzen · Begründung'],
+        ['Klassifizierung', 'Methode · 5 Klassen · Begründung'],
         ['Daten und Quellen', '35 Höhenpunkte · 21 ohne Höhe · Herkunft'],
         ['Gestaltung', 'Palette · Titel/Legende · Korrektur'],
         ['Ausgabe', 'Projekt · PDF · PNG mit 150 dpi']], [450, 980], y=250, row_h=90, size=21)
@@ -399,7 +399,7 @@ def build():
              ('Werte klassifizieren', classes),
              ('Eine Karte erstellen', layout),
              ('Vom Datensatz zur räumlichen Aussage', workflow),
-             ('QGIS 3.40 · Benutzerhandbuch', QDOC),
+             ('QGIS 3.44 · Benutzerhandbuch', QDOC),
              ('Marburger Übungspaket', material),
              ('NABU|naturgucker bei GBIF', GBIF),
              ('Hessen Geodatenmanagement · DGM', DGM_SOURCE)]
@@ -407,12 +407,12 @@ def build():
         shape = text(p, 110, 215+i*50, 1380, 44, label, 20, TEAL, True)
         hyperlink(shape, url)
     text(p, 110, 690, 1390, 116,
-         'Paketstand: 08.09.2026 · Abgleich der Folien: 10.09.2026\n'
+         'Übungspaket vom 15.12.2026 · Datenabruf am 08.09.2026\n'
          'Layout: Universität-Marburg-Vorlage · Titel-/Abschlussbild: FB19-Vorlage\n'
          'Lehrabbildungen: fünf SVGs und drei vorhandene Kartenexporte der Unit 14', 16, MUTED)
 
     p = slide('Vielen Dank für Ihre Aufmerksamkeit', 'Abschluss', 90, 90,
-        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', str(TEMPLATE), kind='closing')
+        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', TEMPLATE.name, kind='closing')
     box(p, 44, 44, 809, 807, 0xF7DEED)
     picture(p, FB19_IMAGE, 915, 350, 640, 640*135/394)
     text(p, 100, 380, 700, 250, 'Vielen Dank für Ihre Aufmerksamkeit', 41, INK)

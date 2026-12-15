@@ -12,7 +12,7 @@ header:
 
 ## Rückblick & Fragen
 
-In der letzten Kurssitzung haben wir Vektor und Raster als grundlegende Modelle räumlicher Daten kennengelernt. Wir haben erste lokale Layer in QGIS geladen, ein Projekt organisiert und einen WMS aus einem Geoportal eingebunden. Dabei wurde deutlich, dass Datenmodell, Datenquelle und Darstellungsform voneinander unterschieden werden müssen.
+In der letzten Kurssitzung haben wir Vektor und Raster als grundlegende Modelle räumlicher Daten kennengelernt. Wir haben die Station Firmaneiplatz, Gewässer und Gelände in einem QGIS-Projekt gespeichert. In der gemeinsamen Vorführung haben wir Schutzgebiete aus einem Webdienst (WMS) betrachtet. Dabei wurde deutlich, dass Datenmodell, Datenquelle und Darstellungsform voneinander unterschieden werden müssen.
 
 Zu Beginn besprechen wir **10 Minuten lang die JiTT-Antworten zu Unit 10**. An ein bis zwei ausgewählten Verständnisfragen klären wir die wichtigsten offenen Punkte und knüpfen an die vorige Sitzung an.
 
@@ -77,11 +77,11 @@ Die ausführlichen Unterseiten ermöglichen außerdem, ...
 
 ## Organisatorisches
 
-[Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}). Entpacken Sie das gesamte Paket in einen lokalen Arbeitsordner. Alle folgenden Dateipfade beziehen sich auf diesen Ordner; Quellen und vorbereitete Dokumentationsvorlagen liegen in `documentation/`.
+Arbeiten Sie im bereits entpackten Ordner `marburg_geodaten` aus Unit 10 weiter. Öffnen Sie `documentation/unit11.txt` im Editor und ergänzen Sie Ihre Antworten. Falls Ihnen der Ordner fehlt, entpacken Sie das [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) vollständig.
 
 Für die praktische Arbeit benötigen Sie QGIS sowie die bereitgestellte Auswahl von GBIF-Beobachtungen. Verwenden Sie während der Lehrveranstaltung den vorbereiteten Datensatz, damit alle mit derselben dokumentierten Datenversion arbeiten.
 
-Verwenden Sie **QGIS `3.40`** und das gemeinsame Projekt-CRS **`EPSG:25832`**.
+Verwenden Sie **QGIS `3.44.15`** und das gemeinsame Projekt-CRS **`EPSG:25832`**.
 
 Das verbindliche Übergabeprodukt dieser Unit ist:
 

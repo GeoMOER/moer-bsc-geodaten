@@ -1,0 +1,25 @@
+Unit 10 – Mein erstes QGIS-Projekt
+Tragen Sie Ihre Antworten am Zeilenende ein. Speichern Sie mit Strg+S.
+
+Projekt   unit10_einstieg.qgz
+Station   firmaneiplatz aus data_raw/marburg_basis.gpkg
+
+Gewässer aus data_raw/marburg_basis.gpkg, Layer gewaesser
+Meine quell_id:
+Datenmodell:
+EPSG-Code:
+Ost von/bis (m):
+Nord von/bis (m):
+
+Gelände aus data_raw/dgm_marburg_10m.tif
+Datenmodell und Zellgröße:
+EPSG-Code:
+Ost von/bis (m):
+Nord von/bis (m):
+
+Nach dem Neustart
+Sind alle drei Layer sichtbar?
+Was bleibt sichtbar, wenn Sie die Gewässer ausblenden?
+
+Vorführung der Schutzgebiete (HLNUG, Naturschutzgebiete)
+Datum des WMS-Abrufs oder „Ersatzbild“:

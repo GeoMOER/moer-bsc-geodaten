@@ -23,7 +23,7 @@ FB19 = ROOT/'slides/Vorlagen/fb19-praesentationsvorlage_16-9-format.pot'
 FB19_IMAGE = OUT/'assets/fb19-marburg-europa.png'
 PUBLISHED_PDF = ROOT/'assets/pdfs/Geodaten_Slides_Unit13.pdf'
 COURSE = 'https://geomoer.github.io/moer-bsc-geodaten/unit13/'
-QDOC = 'https://docs.qgis.org/3.40/en/docs/user_manual/'
+QDOC = 'https://docs.qgis.org/3.44/de/docs/user_manual/'
 DGM_SOURCE = 'https://hvbg.hessen.de/landesvermessung/geotopographie/3d-daten/digitale-gelaendemodelle'
 OPEN_DATA = 'https://hvbg.hessen.de/geoinformation/open-data'
 RECORDS = []
@@ -86,8 +86,8 @@ def build():
 
     p = slide('Rasterdaten und Höhenwerte', 'Unit 13', 0, 0,
         'Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. '
-        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.40 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. '
-        'Erwarteter Punkteeingang ist gbif_checked mit 56 Features aus Unit 11 oder der schemaidentische Ersatzlayer.', str(TEMPLATE), kind='title')
+        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.44.15 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. '
+        'Erwarteter Punkteeingang ist gbif_checked mit 56 Features aus Unit 11 oder der schemaidentische Ersatzlayer.', TEMPLATE.name, kind='title')
     picture(p, FB19_IMAGE, 44, 350, 539, 539*135/394)
     text(p, 625, 285, 850, 300, 'Rasterdaten und\nHöhenwerte', 44, WHITE)
     text(p, 625, 614, 840, 70, 'Unit 13', 28, WHITE)
@@ -171,7 +171,7 @@ def build():
         ['Quelle', 'Hessen DGM1 · Downloadpaket Marburg'],
         ['Kursbearbeitung', '162 Kacheln mosaikiert · 10-m-Mittelwerte'],
         ['Lizenz', 'Datenlizenz Deutschland – Zero 2.0'],
-        ['Paketstand', '08.09.2026']], [500, 930], y=250, row_h=105, size=23)
+        ['Datenabruf', '08.09.2026']], [500, 930], y=238, row_h=94, size=23)
     band(p, 'Mittelung verändert Auflösung – sie verbessert nicht automatisch die Höhengenauigkeit.', size=21)
 
     p = slide('Rastereigenschaften gemeinsam kontrollieren', 'QGIS · Information und Quelle', 31, 34,
@@ -259,7 +259,7 @@ def build():
         ['Rasterlayer', 'dgm_marburg_10m.tif · Band 1'],
         ['Spaltenpräfix', 'hoehe_'],
         ['Ausgabe', 'data_output/unit13_results.gpkg'],
-        ['Layername', 'gbif_mit_hoehe']], [520, 910], y=230, row_h=88, size=22)
+        ['Layername', 'gbif_mit_hoehe']], [520, 910], y=222, row_h=81, size=22)
     band(p, 'Das Werkzeug verschiebt keine Punkte – es ergänzt einen Zellwert als Attribut.', size=21)
 
     p = slide('Der getroffene Zellwert wird zum Attribut', 'Abtasten · Arbeitslogik', 62, 65,
@@ -269,7 +269,7 @@ def build():
     band(p, 'Punktposition + Rasterzelle → Zellwert in neuer Tabellenspalte', size=23)
 
     p = slide('QGIS erzeugt zunächst hoehe_1', 'Abtasten · Ergebnisfeld', 65, 68,
-        'Werkzeug ausführen und Ergebnisattributtabelle öffnen. Mit QGIS 3.40 und dem Präfix hoehe_ heißt das Band-1-Feld hoehe_1. '
+        'Werkzeug ausführen und Ergebnisattributtabelle öffnen. Mit QGIS 3.44.15 und dem Präfix hoehe_ heißt das Band-1-Feld hoehe_1. '
         'Den tatsächlichen Namen prüfen. Noch nicht einfach ein zweites Feld ergänzen, ohne das Übergabeschema zu planen.', qgis)
     card(p, 140, 285, 560, 300, 'Werkzeugausgabe', 'hoehe_1\nDezimalzahl', size=28)
     text(p, 715, 375, 170, 100, '→', 48, TEAL, True, 'CENTER')
@@ -322,7 +322,7 @@ def build():
     card(p, 1065, 275, 450, 300, 'Beziehung', 'starkes Relief innerhalb\nder möglichen Punktlage', size=23)
     band(p, 'Abtasten ist rechnerisch eindeutig – die fachliche Aussage bleibt begrenzt.', size=22)
 
-    p = slide('Quelle, Verarbeitung und Ergebnis dokumentieren', 'Dokumentation · Übergabe', 84, 85,
+    p = slide('Quelle, Verarbeitung und Ergebnis dokumentieren', 'Protokoll · documentation/unit13.txt', 84, 85,
         'Die Mindestangaben sichern. DHHN2016_NH ist der Höhenbezug, EPSG:25832 der horizontale Raumbezug. '
         'Die DGM-Lücke und 21 NULL-Werte sind dokumentierte Datenmerkmale, kein Fehler, der verborgen werden soll.', qgis+'\n'+DGM_SOURCE)
     table(p, ['Dokumentieren', 'Heute'], [
@@ -363,19 +363,19 @@ def build():
              ('Das Rastermodell', model),
              ('Eigenschaften von Rasterdaten', properties),
              ('Rasterdaten in QGIS', qgis),
-             ('QGIS 3.40 · Benutzerhandbuch', QDOC),
+             ('QGIS 3.44 · Benutzerhandbuch', QDOC),
              ('Hessen Geodatenmanagement · DGM', DGM_SOURCE),
              ('Hessen Geodatenmanagement · Open Data', OPEN_DATA)]
     for i, (label, url) in enumerate(links):
         shape = text(p, 110, 215+i*61, 1380, 52, label, 23, TEAL, True)
         hyperlink(shape, url)
     text(p, 110, 675, 1390, 126,
-         'Paketstand: 08.09.2026 · Abgleich der Folien: 09.09.2026\n'
+         'Übungspaket vom 15.12.2026 · Datenabruf am 08.09.2026\n'
          'Layout: Universität-Marburg-Vorlage · Titel-/Abschlussbild: FB19-Vorlage\n'
          'Lehrabbildungen: sechs vorhandene SVGs der Unit 13', 17, MUTED)
 
     p = slide('Vielen Dank für Ihre Aufmerksamkeit', 'Abschluss', 90, 90,
-        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', str(TEMPLATE), kind='closing')
+        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', TEMPLATE.name, kind='closing')
     box(p, 44, 44, 809, 807, 0xF7DEED)
     picture(p, FB19_IMAGE, 915, 350, 640, 640*135/394)
     text(p, 100, 380, 700, 250, 'Vielen Dank für Ihre Aufmerksamkeit', 41, INK)

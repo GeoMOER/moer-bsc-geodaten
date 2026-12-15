@@ -6,10 +6,10 @@ Titelfolie, 32 Hauptfolien für 90 Minuten, zwei Reserve-/Quellenfolien und eine
 
 Titelfolie vor dem Einstieg zeigen.
 
-Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.40 und das vollständig entpackte Marburger Übungspaket müssen vor Sitzungsbeginn verfügbar sein. Alle Studierenden bearbeiten denselben Kernpfad. Die Folien unterscheiden bewusst Nachweis, Punktgeometrie und Verbreitung.
+Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.44.15 und das vollständig entpackte Marburger Übungspaket müssen vor Sitzungsbeginn verfügbar sein. Alle Studierenden bearbeiten denselben Kernpfad. Die Folien unterscheiden bewusst Nachweis, Punktgeometrie und Verbreitung.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-/home/dirk/GeoMOER/moer-bsc-geodaten/docs/slides/Vorlagen/präs_ms02_powerpoint_de.pptx
+präs_ms02_powerpoint_de.pptx
 
 ## 02 · JiTT · Rückblick auf Unit 10
 
@@ -334,5 +334,5 @@ Abschluss nach der Nachbereitung; kein zusätzlicher Zeitblock.
 Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-/home/dirk/GeoMOER/moer-bsc-geodaten/docs/slides/Vorlagen/präs_ms02_powerpoint_de.pptx
+präs_ms02_powerpoint_de.pptx
 

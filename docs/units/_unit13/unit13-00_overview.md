@@ -81,13 +81,13 @@ Die ausführlichen Unterseiten ermöglichen außerdem, ...
 
 ## Organisatorisches
 
-[Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}). Entpacken Sie das gesamte Paket in einen lokalen Arbeitsordner. Alle folgenden Dateipfade beziehen sich auf diesen Ordner; Quellen und vorbereitete Dokumentationsvorlagen liegen in `documentation/`.
+Arbeiten Sie im bereits entpackten Ordner `marburg_geodaten` aus Unit 10 weiter. Öffnen Sie `documentation/unit13.txt` im Editor und ergänzen Sie Ihre Antworten. Falls Ihnen der Ordner fehlt, entpacken Sie das [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) vollständig.
 
 Für die praktische Arbeit benötigen Sie QGIS, den geprüften GBIF-Punktlayer aus Unit 11 und das bereitgestellte digitale Geländemodell. Falls Ihr eigener Punktlayer nicht verfügbar ist, wird ein einheitlicher Ersatzlayer bereitgestellt.
 
 Das Übungsraster `data_raw/dgm_marburg_10m.tif` enthält 10-m-Mittelwerte aus dem Marburger DGM1-Paket. Es deckt nicht alle Nachweisorte im Untersuchungsrechteck ab; fehlende Höhenwerte bleiben als `NULL` erhalten.
 
-Rasterdateien können deutlich größer als Vektordateien sein. Kopieren Sie die benötigten Daten deshalb vor Beginn der Übung in Ihren Arbeitsordner und verwenden Sie erneut getrennte Ordner für unveränderte Eingangsdaten, Ergebnisse und Dokumentation.
+Das Höhenraster liegt bereits im Ordner `data_raw`. Speichern Sie neue Ergebnisse in `data_output`.
 
 Verwenden Sie dasselbe Projekt-CRS wie in Units 10–12: **`EPSG:25832`**. Erwarteter Punkteingang ist `unit11_results.gpkg/gbif_checked`; ein Ersatzlayer muss identische Feldnamen und Datentypen besitzen.
 

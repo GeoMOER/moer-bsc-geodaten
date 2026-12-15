@@ -21,7 +21,7 @@ Diese Seite bündelt den gesamten Arbeitsweg als Nachschlagewerk. In der 90-Minu
 3. Titel und Legende im vorhandenen Layout überarbeiten sowie Kartenausschnitt, Maßstab und Quellen kontrollieren,
 4. `abschlusskarte_unit14.pdf` und `abschlusskarte_unit14.png` (150 dpi) exportieren und öffnen,
 5. im Partnercheck eine wichtige Verbesserung übernehmen und den betroffenen Export erneuern und
-6. Klassifizierung, Quellen und eine Aussagegrenze im vorhandenen `documentation/processing_notes.md` festhalten.
+6. Klassifizierung, Quellen und eine Aussagegrenze in der Textdatei `documentation/unit14.txt` festhalten.
 
 Die Schritte 1–7 des vollständigen Workflows unten beschreiben, wie die vorbereiteten Eingangsdaten entstanden sind. Ihre eigenständige Wiederholung sowie ein neu angelegtes Kartenlayout sind Vertiefung.
 
@@ -310,35 +310,9 @@ Die Klassifizierung ist selbst eine Quelle möglicher Interpretationsunterschied
 
 ## 14. Workflow dokumentieren
 
-In der gemeinsamen Sitzung ergänzen Sie nur den Abschnitt **Unit 14: Abschlusskarte** in der vorhandenen Datei `documentation/processing_notes.md`. Die folgende vollständige Struktur dient der eigenständigen Rekonstruktion des gesamten Workflows.
+Öffnen Sie `documentation/unit14.txt` im Editor. Halten Sie fest, welche Punkte Sie zeigen und warum Sie diese Höhenklassen und Farben gewählt haben. Ergänzen Sie eine Aussagegrenze und die Änderung aus dem Partnercheck. Prüfen Sie die Quellen und öffnen Sie beide Exporte. Speichern Sie Ihre Antworten mit **Strg+S**.
 
-Erstellen Sie `documentation/processing_notes.md` mit dieser Struktur:
-
-```markdown
-# Fragestellung
-
-# Zielgruppe und Kartenformat
-
-# Datenquellen und Lizenzen
-
-# Eingangskontrolle
-
-# Datenbereinigung und Auswahl
-
-# Räumliche Verarbeitung
-
-# Symbolisierung und Klassifizierung
-
-# Kartenlayout und Export
-
-# Ergebnisse
-
-# Unsicherheiten
-
-# Bearbeitungsdatum
-```
-
-Die Dokumentation muss keine lange wissenschaftliche Arbeit sein. Sie soll jedoch ermöglichen, Entscheidungen und zentrale Schritte nachzuvollziehen.
+Für den Weg von den Rohdaten zur Karte können Sie die Protokolle der Units 11 bis 13 im selben Ordner nachlesen.
 
 ## Qualitätskontrolle
 

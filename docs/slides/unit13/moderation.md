@@ -6,10 +6,10 @@ Titelfolie, 32 Hauptfolien für 90 Minuten, zwei Reserve-/Quellenfolien und eine
 
 Titelfolie vor dem Einstieg zeigen.
 
-Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.40 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. Erwarteter Punkteeingang ist gbif_checked mit 56 Features aus Unit 11 oder der schemaidentische Ersatzlayer.
+Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.44.15 und das vollständig entpackte Marburger Übungspaket müssen verfügbar sein. Erwarteter Punkteeingang ist gbif_checked mit 56 Features aus Unit 11 oder der schemaidentische Ersatzlayer.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-/home/dirk/GeoMOER/moer-bsc-geodaten/docs/slides/Vorlagen/präs_ms02_powerpoint_de.pptx
+präs_ms02_powerpoint_de.pptx
 
 ## 02 · JiTT · Rückblick auf Unit 12
 
@@ -219,7 +219,7 @@ Bild: assets/images/unit13/raster-workflow.svg
 
 Zeitfenster: Minute 65–68 (3 Minuten).
 
-Werkzeug ausführen und Ergebnisattributtabelle öffnen. Mit QGIS 3.40 und dem Präfix hoehe_ heißt das Band-1-Feld hoehe_1. Den tatsächlichen Namen prüfen. Noch nicht einfach ein zweites Feld ergänzen, ohne das Übergabeschema zu planen.
+Werkzeug ausführen und Ergebnisattributtabelle öffnen. Mit QGIS 3.44.15 und dem Präfix hoehe_ heißt das Band-1-Feld hoehe_1. Den tatsächlichen Namen prüfen. Noch nicht einfach ein zweites Feld ergänzen, ohne das Übergabeschema zu planen.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
 https://geomoer.github.io/moer-bsc-geodaten/unit13/unit13-03_raster_qgis.html
@@ -332,5 +332,5 @@ Abschluss nach der Nachbereitung; kein zusätzlicher Zeitblock.
 Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.
 
 Quellen / Anschluss an die HTML-Lernumgebung:
-/home/dirk/GeoMOER/moer-bsc-geodaten/docs/slides/Vorlagen/präs_ms02_powerpoint_de.pptx
+präs_ms02_powerpoint_de.pptx
 

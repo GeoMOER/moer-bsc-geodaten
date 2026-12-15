@@ -26,11 +26,11 @@ Der verbindliche Praxisweg endet mit `data_output/unit13_results.gpkg`, Layer `g
 
 ## Vor dem Termin bereitstellen
 
-- QGIS 3.40 auf den verwendeten Rechnern startbereit
+- QGIS 3.44.15 auf den verwendeten Rechnern startbereit
 - vollständig entpacktes Marburger Übungspaket
 - eigenes `unit11_results.gpkg/gbif_checked` oder `ersatz/unit11_results.gpkg/gbif_checked`
 - `data_raw/dgm_marburg_10m.tif`
-- `documentation/quellen.md`, `dgm_kacheln.json`, `processing_notes.md` und `pruefwerte.md`
+- `documentation/quellen.txt` und `documentation/unit13.txt`
 - als Fallback `ersatz/unit13_results.gpkg`, Layer `gbif_mit_hoehe`
 
 Die einzige Übungsaufgabe ist die Beantwortung der JiTT-Fragen zu Unit 13 im ILIAS-Kurs. Fragen und Frist stehen in ILIAS. Der konkrete Link ist auf der Kursseite noch ein Platzhalter. Unit 14 verwendet nur die 35 Punkte mit gültigem `hoehe_m`; die räumliche Einschränkung bleibt zu dokumentieren.
@@ -55,4 +55,4 @@ Vorhandene Ausgaben werden überschrieben. Die exportierte PowerPoint wird erneu
 
 ## Quellenstand
 
-Grundlage sind die aktuellen fünf Unit-13-Seiten, die QGIS-Kurzcheckliste und das Marburger Übungspaket vom 08.09.2026. Rastermetadaten und Kontrollfälle wurden zusätzlich direkt mit GDAL/OGR am Paket geprüft. Die Folien verlinken das QGIS-3.40-Benutzerhandbuch und Hessen Geodatenmanagement. Der Abgleich der Folien erfolgte am 09.09.2026. Die Live-Erreichbarkeit externer Seiten ist keine Voraussetzung für die Sitzung.
+Grundlage sind die aktuellen fünf Unit-13-Seiten, die QGIS-Kurzcheckliste und das Marburger Übungspaket vom 15.12.2026. Rastermetadaten und Kontrollfälle wurden zusätzlich direkt mit GDAL/OGR am Paket geprüft. Die Folien verlinken das QGIS-3.44-Benutzerhandbuch und Hessen Geodatenmanagement. Am 15.12.2026 wurden die Paketverweise und die Protokolldatei abgeglichen. Die Live-Erreichbarkeit externer Seiten ist keine Voraussetzung für die Sitzung.

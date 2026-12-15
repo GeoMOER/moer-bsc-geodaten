@@ -24,17 +24,17 @@ Vor dem Termin auf Folie 2 den gesamten JiTT-Platzhalter durch die aktuelle Ausw
 | 80–85 | Klassifizierung, Quellen und Aussagegrenze dokumentieren |
 | 85–90 | Eine Exit-Ticket-Frage beantworten und auf JiTT hinweisen |
 
-Der verbindliche Praxisweg endet mit `unit14_abschluss.qgz`, `figures/abschlusskarte_unit14.pdf`, `figures/abschlusskarte_unit14.png` und dem ergänzten Abschnitt in `documentation/processing_notes.md`. Die Kartenübung verwendet 35 Nachweise mit gültigem `hoehe_m`; die 21 weiteren geprüften Nachweise ohne DGM-Höhe bleiben eine sichtbare Aussagegrenze. Falls das eigene Projekt ausfällt, wird mit `unit14_beispiel.qgz` weitergearbeitet.
+Der verbindliche Praxisweg endet mit `unit14_abschluss.qgz`, `figures/abschlusskarte_unit14.pdf`, `figures/abschlusskarte_unit14.png` und dem ausgefüllten Protokoll `documentation/unit14.txt`. Die Kartenübung verwendet 35 Nachweise mit gültigem `hoehe_m`; die 21 weiteren geprüften Nachweise ohne DGM-Höhe bleiben eine sichtbare Aussagegrenze. Bei Problemen mit der Arbeitskopie öffnen Sie `unit14_start.qgz` erneut und speichern eine neue Kopie.
 
 ## Vor dem Termin bereitstellen
 
-- QGIS 3.40 auf den verwendeten Rechnern startbereit
+- QGIS 3.44.15 auf den verwendeten Rechnern startbereit
 - vollständig entpacktes Marburger Übungspaket
-- `unit14_start.qgz` und `unit14_beispiel.qgz`
+- `unit14_start.qgz`
 - `ersatz/unit14_results.gpkg` mit 35 gültigen Höhenpunkten
 - `ersatz/klassifizierung_intervalle.png` und `ersatz/klassifizierung_quantile.png`
 - vorhandenes Layout `abschlusskarte_unit14`
-- `documentation/processing_notes.md`
+- `documentation/unit14.txt`
 
 Die einzige Übungsaufgabe ist die Beantwortung der JiTT-Fragen zu Unit 14 im ILIAS-Kurs. Fragen und Frist stehen in ILIAS; der konkrete Link ist auf der Kursseite noch ein Platzhalter. Unit 15 beginnt mit der JiTT-Auswertung und schließt den Kurs ab.
 
@@ -42,7 +42,7 @@ Die einzige Übungsaufgabe ist die Beantwortung der JiTT-Fragen zu Unit 14 im IL
 
 Die Präsentation verwendet die nativen Master, Noto Sans und Universitätsfarben aus [präs_ms02_powerpoint_de.pptx](../Vorlagen/präs_ms02_powerpoint_de.pptx). Das originale Foto-/Kartenmotiv der FB19-Vorlage erscheint auf Titel und Abschluss. Universitätslogos stehen nur dort; Foliennummern sind schlicht, Zeitangaben stehen nur in den Notizen.
 
-Alle fünf fachlichen SVG-Abbildungen der aktuellen Unit 14 sind eingebettet: Datenart und Symbol, Farbpaletten, berechnete Klassengrenzen, visuelle Hierarchie und vollständiger Kartenworkflow. Hinzu kommen die zwei vorhandenen Klassifikationskarten und die fertige Beispielkarte aus dem Marburger Paket. Texte, Tabellen und ergänzende Schemata bestehen aus bearbeitbaren PowerPoint-Formen.
+Alle fünf fachlichen SVG-Abbildungen der aktuellen Unit 14 sind eingebettet: Datenart und Symbol, Farbpaletten, berechnete Klassengrenzen, visuelle Hierarchie und vollständiger Kartenworkflow. Hinzu kommen die zwei vorhandenen Klassifikationskarten und die fertige Beispielkarte von der Materialseite. Texte, Tabellen und ergänzende Schemata bestehen aus bearbeitbaren PowerPoint-Formen.
 
 ## Bearbeitung und Export
 
@@ -58,4 +58,4 @@ Vorhandene Ausgaben werden überschrieben. Die exportierte PowerPoint wird erneu
 
 ## Quellenstand
 
-Grundlage sind die aktuellen sechs Unit-14-Seiten, die QGIS-Kurzcheckliste und das Marburger Übungspaket vom 08.09.2026. Kontrollwerte, Klassengrenzen und Exportvorgaben stammen aus den vorhandenen Kursseiten und geprüften Kartenexporten. Die Folien verlinken das QGIS-3.40-Benutzerhandbuch sowie die Datenquellen. Der Abgleich der Folien erfolgte am 10.09.2026. Die Live-Erreichbarkeit externer Seiten ist keine Voraussetzung für die Sitzung.
+Grundlage sind die aktuellen sechs Unit-14-Seiten, die QGIS-Kurzcheckliste und das Marburger Übungspaket vom 15.12.2026. Kontrollwerte, Klassengrenzen und Exportvorgaben stammen aus den vorhandenen Kursseiten und geprüften Kartenexporten. Die Folien verlinken das QGIS-3.44-Benutzerhandbuch sowie die Datenquellen. Am 15.12.2026 wurden die Paketverweise und die Protokolldatei abgeglichen. Die Live-Erreichbarkeit externer Seiten ist keine Voraussetzung für die Sitzung.

@@ -194,7 +194,7 @@ Für die Lehrveranstaltung verwenden wir einen kleinen, festgehaltenen **API-Sna
 |---|---|
 | Taxon | *Salamandra salamandra*, GBIF-Schlüssel 2431776 |
 | Quelle | NABU&#124;naturgucker, Datensatz `6ac3f774-d9fb-4796-b3e9-92bf6c81c084` |
-| räumlicher Filter | 20 × 20 km um Marburg; Grenzen in `documentation/quellen.md` |
+| räumlicher Filter | 20 × 20 km um Marburg; Grenzen in `documentation/quellen.txt` |
 | zeitlicher Filter | keine zusätzliche zeitliche Einschränkung |
 | weitere Filter | Nachweis vorhanden, Koordinaten vorhanden; einheitlicher Quelldatensatz |
 | Abrufdatum | 08.09.2026 |

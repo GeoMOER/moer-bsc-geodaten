@@ -82,7 +82,7 @@ Die ausführlichen Unterseiten ermöglichen außerdem, ...
 
 ## Organisatorisches
 
-Laden Sie das [Marburger Übungspaket mit Anleitung]({{ '/material/marburg.html' | relative_url }}) herunter und entpacken Sie es vollständig in einen lokalen Arbeitsordner. Alle folgenden Dateipfade beziehen sich auf diesen Ordner; Quellen und vorbereitete Dokumentationsvorlagen liegen in `documentation/`.
+Arbeiten Sie im bereits entpackten Ordner `marburg_geodaten` aus Unit 10 weiter. Öffnen Sie `documentation/unit14.txt` im Editor und ergänzen Sie Ihre Antworten. Falls Ihnen der Ordner fehlt, entpacken Sie das [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) vollständig.
 
 Für die gemeinsame Sitzung öffnen alle das vorbereitete Projekt **`unit14_start.qgz`** und speichern sofort eine Arbeitskopie als `unit14_abschluss.qgz`. Das Startprojekt enthält das Layout `abschlusskarte_unit14`, die geprüften Ersatzdaten und höchstens einen zurückhaltenden Hintergrundlayer. Dadurch beginnen alle mit demselben kontrollierten Stand.
 
@@ -94,7 +94,7 @@ Verbindliche Produkte der Sitzung sind:
 unit14_abschluss.qgz
 figures/abschlusskarte_unit14.pdf
 figures/abschlusskarte_unit14.png
-documentation/processing_notes.md
+documentation/unit14.txt
 ```
 
 Die Verwendung eigener Ergebnisse aus Unit 13 und das Erzeugen von `data_output/unit14_results.gpkg/gbif_mit_hoehe_final` sind freiwillige Vertiefung. In der gemeinsamen Sitzung werden keine Analysen aus Units 11–13 wiederholt und keine Datenquellen ausgetauscht.
@@ -120,12 +120,12 @@ Die Sitzung dauert **90 Minuten**: 10 Minuten JiTT-Besprechung, 75 Minuten für 
 * **Kernübung:** Alle arbeiten mit `unit14_start.qgz`, den darin enthaltenen 35 Nachweisen und höchstens einem vorbereiteten Hintergrundlayer. Eigene Datenquellen werden während der gemeinsamen Übung nicht eingebunden.
 * **Gemeinsame Besprechung:** Gleiche Intervalle und Quantile werden anhand zweier vorbereiteter Darstellungen mit jeweils fünf Klassen und derselben Farbpalette verglichen. Danach setzen wir genau eine begründete Variante um.
 * **Gezielte Kürzung:** Wir verändern nur Klassifizierung, Titel und Legende. Kartenausschnitt, Maßstab und Quellen werden kontrolliert und nur bei einem erkennbaren Fehler korrigiert. Ein neues Layout, zusätzliche Kontextlayer, natürliche Unterbrechungen, Koordinatengitter und Übersichtskarten bleiben freiwillige Vertiefung.
-* **Ergebnissicherung:** Arbeitsprojekt, PDF, PNG mit 150 dpi und der Abschnitt zu Unit 14 im vorbereiteten Protokoll entstehen in der Sitzung. Beim Partnercheck wird eine wichtige Korrektur direkt übernommen und nur der betroffene Export erneuert.
+* **Ergebnissicherung:** Arbeitsprojekt, PDF, PNG mit 150 dpi und das ausgefüllte Protokoll `unit14.txt` entstehen in der Sitzung. Beim Partnercheck wird eine wichtige Korrektur direkt übernommen und nur der betroffene Export erneuert.
 
 Die ausführlichen Unterseiten dienen auch als Nachschlagewerk. Für die Sitzung gilt die oben beschriebene Auswahl; weitere Übungen sind freiwillige Vertiefung. Nicht abgeschlossene Arbeit wird nicht als Übungsaufgabe nachgeholt. Zwischen den Terminen beantworten Sie ausschließlich die **JiTT-Fragen zu Unit 14 in ILIAS**.
 
 <!-- Hinweise für Lehrende zur 90-Minuten-Sitzung:
-`unit14_start.qgz` mit geprüftem Punkteingang, genau einem zurückhaltenden Hintergrundlayer und dem Layout `abschlusskarte_unit14` verwenden. Quellen, Maßstab und bisherige Verarbeitungsschritte vorab eintragen; nur Klassifizierung, Titel, Legende und eigene Begründung bearbeiten lassen. Zwei Klassifizierungsbilder und die fertige Beispielkarte bereithalten. Spätestens in Minute 45 zum Layout und in Minute 62 zum Export wechseln. Bei technischen Problemen am Beispielprojekt fortfahren; Export, Partnercheck und fachliche Aussagegrenze beibehalten.
+`unit14_start.qgz` mit geprüftem Punkteingang, genau einem zurückhaltenden Hintergrundlayer und dem Layout `abschlusskarte_unit14` verwenden. Quellen, Maßstab und bisherige Verarbeitungsschritte vorab eintragen; nur Klassifizierung, Titel, Legende und eigene Begründung bearbeiten lassen. Zwei Klassifizierungsbilder und die fertige Beispielkarte bereithalten. Spätestens in Minute 45 zum Layout und in Minute 62 zum Export wechseln. Bei Problemen mit der Arbeitskopie das Startprojekt erneut öffnen; Export, Partnercheck und fachliche Aussagegrenze beibehalten.
 Bei mehr Klärungsbedarf im JiTT-Block einen zusätzlichen Vergleich oder eine Übungsvariante kürzen. Ergebnissicherung und Abschluss beibehalten. Aus den folgenden Exit-Ticket-Fragen eine passend zur Sitzung auswählen und kurz gemeinsam auflösen.
 -->
 

@@ -86,7 +86,7 @@ Der Grenzlayer hilft, die Lage der importierten Punkte unmittelbar auf Plausibil
 
 Öffnen Sie den **Datenquellenmanager** und wählen Sie **Getrennte Texte** beziehungsweise **Delimited Text**.
 
-![Schematische Ansicht des QGIS-3.40-Dialogs „Getrennte Texte“: Für die CSV-Datei sind UTF-8 und Komma eingestellt; die Vorschau zeigt getrennte Spalten. Als Punktkoordinaten sind decimalLongitude für x und decimalLatitude für y sowie EPSG:4326 als Geometrie-CRS gewählt.]({{ '/assets/images/unit11/qgis-csv-import.svg' | relative_url }})
+![Schematische Ansicht des QGIS-Dialogs „Getrennte Texte“: Für die CSV-Datei sind UTF-8 und Komma eingestellt; die Vorschau zeigt getrennte Spalten. Als Punktkoordinaten sind decimalLongitude für x und decimalLatitude für y sowie EPSG:4326 als Geometrie-CRS gewählt.]({{ '/assets/images/unit11/qgis-csv-import.svg' | relative_url }})
 
 *Die schematische Dialogansicht hebt die fehleranfälligen Einstellungen hervor. Alle einzutragenden Werte stehen zusätzlich in den folgenden Schritten.*
 

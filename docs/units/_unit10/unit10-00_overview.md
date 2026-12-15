@@ -22,7 +22,7 @@ Zum Einstieg betrachten wir die zusammengefassten Ergebnisse des JiTT zu Unit 09
 
 Der Messort am Firmaneiplatz lässt sich als **Punkt** darstellen. Für den Verlauf der Lahn brauchen wir eine **Linie**. Um die Geländehöhe entlang des Flusses und in seiner Umgebung zu zeigen, verwenden wir ein **Raster** aus Zellen mit Höhenwerten. Jede Darstellung hält andere Informationen fest.
 
-Wir kombinieren die Gewässerlinien und das Höhenraster in **QGIS**, einem freien Geoinformationssystem. Dort heißen die beiden Kartenebenen *Layer*. Am Ende öffnen Sie Ihr eigenes Projekt nach einem Neustart von QGIS. Wenn Sie die Linien ausblenden, bleibt das Gelände sichtbar. Beim erneuten Einblenden erscheinen die Linien wieder.
+In **QGIS**, einem freien Geoinformationssystem, kombinieren wir die Station Firmaneiplatz, die Gewässer und das Gelände. Jede Kartenebene heißt *Layer*. Zwei Dateien liefern hier drei Layer. Wenn Sie die Gewässer ausblenden, bleiben die Station und das Gelände sichtbar.
 
 <a href="{{ '/assets/images/unit10/Overview_Unit10.png' | relative_url }}" 
    data-lightbox="Fahrplan Abschnitt 10" 
@@ -57,7 +57,7 @@ Am Ende der gemeinsamen Sitzung sind Studierende in der Lage, ...
 
 * Vektor und Raster als zweckgebundene Datenmodelle zu unterscheiden und für einfache räumliche Fragen ein passendes Modell beziehungsweise einen passenden Vektorgeometrietyp vorzuschlagen,
 * QGIS-Projekt, Layer, Geodatendatei und Datenquelle voneinander zu unterscheiden,
-* die zentralen Bereiche der QGIS-Oberfläche zu nutzen, um einen Vektor- und einen Rasterlayer zu laden, ein- und auszublenden sowie Attribute und CRS-Informationen zu prüfen,
+* die zentralen Bereiche der QGIS-Oberfläche zu nutzen, um zwei Vektorlayer und einen Rasterlayer zu laden, ein- und auszublenden sowie Attribute und CRS-Informationen zu prüfen,
 * ein QGIS-Projekt mit nachvollziehbarer Ordnerstruktur zu speichern, erneut zu öffnen und die Verfügbarkeit seiner Datenquellen zu kontrollieren und
 * lokale Geodatendateien von einem Web Map Service zu unterscheiden und die Einbindung eines vorgegebenen WMS in QGIS nachzuvollziehen.
 
@@ -73,21 +73,24 @@ Die ausführlichen Unterseiten ermöglichen außerdem, ...
 
 ## Organisatorisches
 
-Für die erste praktische Sitzung verwenden wir **QGIS 3.44.15 „Solothurn“** und das [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}). Entpacken Sie das ZIP in einen beschreibbaren Ordner. Der Ordner `marburg_geodaten` mit der `README.md` ist Ihr Arbeitsordner. Die README beschreibt den Inhalt des Pakets, wie Sie es aus Unit 07 kennen. Die Quellenangaben finden Sie in `documentation/quellen.md`. Ihre eigenen Arbeitsschritte halten Sie in `documentation/processing_notes.md` fest.
+Für die erste praktische Sitzung verwenden wir **QGIS 3.44.15 „Solothurn“** und das [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}). Entpacken Sie das ZIP in einen beschreibbaren Ordner. Der Ordner `marburg_geodaten` mit der `README.txt` ist Ihr Arbeitsordner. Öffnen Sie `documentation/unit10.txt` mit dem Editor (Notepad). Tragen Sie Ihre Antworten ein und speichern Sie mit **Strg+S**. Die Quellen stehen in `documentation/quellen.txt`.
 
 ## Ablauf der Sitzung
 
 Nach dem Rückblick und der Modellwahl arbeiten Sie in zwei Schritten an Ihrem Projekt.
 
-1. **Die Karte aufbauen.** Laden Sie die Gewässerlinien und das digitale Geländemodell (DGM). Prüfen Sie die Reihenfolge der Layer, indem Sie die Linien aus- und wieder einblenden.
-2. **Die Karte prüfen und sichern.** Finden Sie zu einer selbst gewählten Linie die passende Tabellenzeile. Dokumentieren Sie die Eigenschaften beider Layer und das Ergebnis des Öffnungstests.
+1. **Die Karte aufbauen.** Laden Sie den Stationspunkt Firmaneiplatz, die Gewässerlinien und das digitale Geländemodell (DGM). Prüfen Sie die Reihenfolge der Layer, indem Sie die Linien aus- und wieder einblenden.
+2. **Die Karte prüfen und sichern.** Finden Sie zu einer selbst gewählten Linie die passende Tabellenzeile. Dokumentieren Sie die Eigenschaften von Gewässern und Höhenraster und das Ergebnis des Öffnungstests.
 
 Im Plenum vergleichen wir die Ergebnisse und ergänzen die Karte in einer gemeinsamen Vorführung um Schutzgebiete aus einem Webdienst. Die Einrichtung des Dienstes am eigenen Gerät ist freiwillig.
+
+<a id="transfer-für-lehramtsstudierende"></a>
+<a id="gemeinsam-datenmodelle-auswählen"></a>
 
 ### Schwerpunkt und Umfang
 
 * **Datenmodell:** An [fünf Beispielen](unit10-01_datenmodelle.html#kurze-übung) sehen Sie, welches Modell die für eine Frage benötigte Information liefert.
-* **Lokales Projekt:** Die [Schrittfolge zum Nacharbeiten](unit10-02_qgigs.html#praktische-übung) führt zu `unit10_einstieg.qgz`. Beim erneuten Öffnen sollen die Gewässerlinien über dem digitalen Geländemodell (DGM) sichtbar sein.
+* **Lokales Projekt:** Die [Schrittfolge zum Nacharbeiten](unit10-02_qgigs.html#praktische-übung) führt zu `unit10_einstieg.qgz`. Beim erneuten Öffnen sollen die Station und die Gewässerlinien über dem digitalen Geländemodell (DGM) sichtbar sein.
 * **Webdienst:** Die [WMS-Demonstration](unit10-03_datenquellen.html#einen-wms-in-qgis-einbinden) verwendet die Naturschutzgebietskarte des Landes Hessen. Sie können die Verbindung auf Ihrem Gerät freiwillig nachvollziehen. Das Übungspaket enthält auch ein gespeichertes Kartenbild.
 
 Zur Nachbereitung zwischen den Terminen beantworten Sie die [JiTT-Fragen zu Unit 10](unit10-04_assignment.html). Eine eigene Geoportalsuche und weitere Ladewege sind freiwillige Vertiefungen.
@@ -96,13 +99,7 @@ Zur Nachbereitung zwischen den Terminen beantworten Sie die [JiTT-Fragen zu Unit
 
 **Was müssen Sie weitergeben, damit eine andere Person Ihre Karte öffnen kann?**
 
-Die Projektdatei `unit10_einstieg.qgz` hält fest, welche Layer QGIS anzeigen soll, in welcher Reihenfolge und in welchem Ausschnitt. Die Gewässergeometrien liegen in `data_raw/marburg_basis.gpkg`, die Höhenwerte in `data_raw/dgm_marburg_10m.tif`. Geben Sie den vollständigen Ordner `marburg_geodaten` weiter. Bei [relativen Datenpfaden](unit10-02_qgigs.html#projekt-layer-und-datendatei) findet QGIS beide Dateien auch am neuen Speicherort, solange die Ordnerstruktur erhalten bleibt. Bewahren Sie den Ordner mit Ihren Notizen auf. Nach der Winterpause arbeiten Sie in Unit 11 darin weiter.
-
-<a id="transfer-für-lehramtsstudierende"></a>
-
-## Gemeinsam Datenmodelle auswählen
-
-Um zu entscheiden, ob ein Fundort **innerhalb** eines Schutzgebiets liegt, brauchen wir dessen Fläche samt Grenze. Ein Polygon hält beides fest. Eine Linie kann den Grenzverlauf beschreiben. Für die Frage nach der Geländehöhe im Gebiet brauchen wir Höhenwerte an vielen Stellen. Ein Höhenraster speichert diese Werte Zelle für Zelle.
+Die Projektdatei `unit10_einstieg.qgz` hält fest, welche Layer QGIS anzeigen soll, in welcher Reihenfolge und in welchem Ausschnitt. Der Stationspunkt und die Gewässerlinien liegen in `data_raw/marburg_basis.gpkg`, die Höhenwerte in `data_raw/dgm_marburg_10m.tif`. Geben Sie den vollständigen Ordner `marburg_geodaten` weiter. Bei [relativen Datenpfaden](unit10-02_qgigs.html#projekt-layer-und-datendatei) findet QGIS beide Dateien auch am neuen Speicherort, solange die Ordnerstruktur erhalten bleibt. Bewahren Sie den Ordner mit Ihren Notizen auf. Nach der Winterpause arbeiten Sie in Unit 11 darin weiter.
 
 ## Folien zu dieser Unit
 

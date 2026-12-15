@@ -7,6 +7,7 @@ helpers are loaded from the Unit 10 builder so both decks stay consistent.
 """
 from pathlib import Path
 import importlib.util
+import shutil
 import subprocess
 import tempfile
 import time
@@ -22,7 +23,7 @@ FB19 = ROOT/'slides/Vorlagen/fb19-praesentationsvorlage_16-9-format.pot'
 FB19_IMAGE = OUT/'assets/fb19-marburg-europa.png'
 PACKAGE = ROOT/'assets/data/marburg/marburg_geodaten.zip'
 COURSE = 'https://geomoer.github.io/moer-bsc-geodaten/unit11/'
-QDOC = 'https://docs.qgis.org/3.40/en/docs/user_manual/'
+QDOC = 'https://docs.qgis.org/3.44/de/docs/user_manual/'
 GBIF = 'https://www.gbif.org/'
 DATASET = 'https://doi.org/10.15468/uc1apo'
 RECORDS = []
@@ -85,8 +86,8 @@ def build():
 
     p = slide('Punktdaten, GBIF und Datenqualität', 'Unit 11', 0, 0,
         'Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. '
-        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.40 und das vollständig entpackte Marburger Übungspaket müssen vor Sitzungsbeginn verfügbar sein. '
-        'Alle Studierenden bearbeiten denselben Kernpfad. Die Folien unterscheiden bewusst Nachweis, Punktgeometrie und Verbreitung.', str(TEMPLATE), kind='title')
+        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.44.15 und das vollständig entpackte Marburger Übungspaket müssen vor Sitzungsbeginn verfügbar sein. '
+        'Alle Studierenden bearbeiten denselben Kernpfad. Die Folien unterscheiden bewusst Nachweis, Punktgeometrie und Verbreitung.', TEMPLATE.name, kind='title')
     picture(p, FB19_IMAGE, 44, 350, 539, 539*135/394)
     text(p, 625, 285, 850, 300, 'Punktdaten, GBIF\nund Datenqualität', 44, WHITE)
     text(p, 625, 614, 840, 70, 'Unit 11', 28, WHITE)
@@ -297,7 +298,7 @@ def build():
               ('Sichern', 'Rohdatenlayer deaktivieren und Projekt speichern.')], y=240, gap=170)
     band(p, 'Fallback: ersatz/unit11_results.gpkg · gbif_checked', size=23)
 
-    p = slide('Die Qualitätsentscheidung dokumentieren', 'Dokumentation · Reproduzierbarkeit', 75, 78,
+    p = slide('Die Qualitätsentscheidung dokumentieren', 'Protokoll · documentation/unit11.txt', 75, 78,
         'Die Gruppe nennt die Angaben, die eine andere Person zum Nachvollziehen braucht. Anschließend die Liste zeigen. '
         'Der Datensatz-DOI ist nicht als eigener GBIF-Download-DOI auszugeben.', qgis+'\n'+DATASET)
     table(p, ['Dokumentieren', 'Heute'], [
@@ -362,18 +363,18 @@ def build():
              ('Punktdaten', points),
              ('GBIF und Datenqualität', gbif),
              ('Punktdaten in QGIS', qgis),
-             ('QGIS 3.40 · Benutzerhandbuch', QDOC),
+             ('QGIS 3.44 · Benutzerhandbuch', QDOC),
              ('NABU|naturgucker · Datensatz-DOI', DATASET)]
     for i, (label, url) in enumerate(links):
         shape = text(p, 110, 220+i*69, 1380, 58, label, 24, TEAL, True)
         hyperlink(shape, url)
     text(p, 110, 675, 1390, 126,
-         'Paketstand: 08.09.2026 · Abgleich der Folien: 09.09.2026\n'
+         'Übungspaket vom 15.12.2026 · Datenabruf am 08.09.2026\n'
          'Layout: Universität-Marburg-Vorlage · Titel-/Abschlussbild: FB19-Vorlage\n'
          'Lehrabbildungen: vorhandene SVGs der Units 10 und 11', 17, MUTED)
 
     p = slide('Vielen Dank für Ihre Aufmerksamkeit', 'Abschluss', 90, 90,
-        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', str(TEMPLATE), kind='closing')
+        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', TEMPLATE.name, kind='closing')
     box(p, 44, 44, 809, 807, 0xF7DEED)
     picture(p, FB19_IMAGE, 915, 350, 640, 640*135/394)
     text(p, 100, 380, 700, 250, 'Vielen Dank für Ihre Aufmerksamkeit', 41, INK)
@@ -431,6 +432,7 @@ def main():
             DOC.storeToURL((OUT/'unit11_praesenz.pdf').as_uri(), (prop('FilterName', 'impress_pdf_Export'), prop('Overwrite', True),
                 prop('FilterData', (prop('ExportNotesPages', False), prop('ExportHiddenSlides', True), prop('UseTaggedPDF', True)))))
             DOC.close(True)
+            shutil.copyfile(OUT/'unit11_praesenz.pdf', ROOT/'assets/pdfs/Geodaten_Slides_Unit11.pdf')
             with (OUT/'moderation.md').open('w') as fp:
                 fp.write('# Unit 11 – Moderation\n\nTitelfolie, 32 Hauptfolien für 90 Minuten, zwei Reserve-/Quellenfolien und eine Abschlussfolie. Zeitangaben stehen nur in diesen Notizen.\n\n')
                 for record in RECORDS:

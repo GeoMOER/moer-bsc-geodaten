@@ -1,0 +1,16 @@
+Unit 12 – Welche Objekte schneiden FFH-Gebiete?
+Ergänzen Sie die Zeilen und speichern Sie mit Strg+S.
+
+Eingabe   gbif_checked aus Unit 11, schutzgebiete und gewaesser
+          aus marburg_basis.gpkg
+Ausgabe   data_output/unit12_results.gpkg
+Projekt und Ausgaben   EPSG:25832
+
+Anzahl der Gebiete mit kategorie = 'FFH' (schutzgebiete_auswahl):
+Räumliche Auswahlregel:
+Anzahl der Punkte (gbif_in_schutzgebieten):
+Anzahl der Gewässerabschnitte (gewaesser_an_schutzgebieten):
+Muss eine ausgewählte Linie ganz im Gebiet liegen? Begründen Sie.
+
+Stimmen die Anzahlen nach erneutem Laden aller drei Layer?
+Falls Sie Ersatzdaten verwendet haben, warum?

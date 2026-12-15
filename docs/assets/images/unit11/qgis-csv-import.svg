@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title desc">
-  <title id="title">CSV-Punktimport im QGIS-3.40-Dialog Getrennte Texte</title>
+  <title id="title">CSV-Punktimport im QGIS-Dialog Getrennte Texte</title>
   <desc id="desc">Eine schematische Dialogansicht markiert die verbindlichen Einstellungen: Datei gbif_feuersalamander_marburg.csv, UTF-8, Komma als Trennzeichen, decimalLongitude als x-Feld, decimalLatitude als y-Feld und WGS 84 EPSG 4326 als Geometrie-CRS. Eine Vorschau zeigt zwei reale Zeilen des Kurssnapshots in getrennten Spalten.</desc>
   <rect width="1000" height="570" fill="#f7f8fa"/>
   <g font-family="sans-serif" fill="#263238">
     <text x="35" y="42" font-size="27" font-weight="700">Getrennte Texte: die sechs verbindlichen Einstellungen</text>
     <rect x="35" y="65" width="650" height="465" rx="8" fill="#fff" stroke="#546e7a" stroke-width="2"/>
     <rect x="35" y="65" width="650" height="42" rx="8" fill="#e9ecef"/>
-    <text x="55" y="93" font-size="18" font-weight="700">QGIS 3.40 · Datenquellenverwaltung · Getrennte Texte</text>
+    <text x="55" y="93" font-size="18" font-weight="700">QGIS · Datenquellenverwaltung · Getrennte Texte</text>
     <g font-size="16">
       <text x="55" y="137" font-weight="700">Dateiname</text><rect x="185" y="116" width="470" height="30" rx="3" fill="#fff" stroke="#90a4ae"/><text x="197" y="137">gbif_feuersalamander_marburg.csv</text>
       <text x="55" y="178" font-weight="700">Kodierung</text><rect x="185" y="157" width="180" height="30" rx="3" fill="#fff" stroke="#90a4ae"/><text x="197" y="178">UTF-8</text>

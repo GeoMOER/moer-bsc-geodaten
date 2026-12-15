@@ -79,7 +79,7 @@ Die ausführlichen Unterseiten ermöglichen außerdem, ...
 
 ## Organisatorisches
 
-[Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}). Entpacken Sie das gesamte Paket in einen lokalen Arbeitsordner. Alle folgenden Dateipfade beziehen sich auf diesen Ordner; Quellen und vorbereitete Dokumentationsvorlagen liegen in `documentation/`.
+Arbeiten Sie im bereits entpackten Ordner `marburg_geodaten` aus Unit 10 weiter. Öffnen Sie `documentation/unit12.txt` im Editor und ergänzen Sie Ihre Antworten. Falls Ihnen der Ordner fehlt, entpacken Sie das [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) vollständig.
 
 Für die praktische Arbeit benötigen Sie QGIS, den geprüften GBIF-Punktlayer aus Unit 11 sowie die bereitgestellten Linien- und Polygondaten. Falls Ihr Ergebnis aus Unit 11 nicht verfügbar ist, wird ein einheitlicher Ersatzlayer bereitgestellt.
 
