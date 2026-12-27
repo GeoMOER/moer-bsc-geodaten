@@ -31,25 +31,25 @@ Verwenden Sie ab Unit 10 denselben entpackten Ordner aus dem [Marburger Übungsp
 <a id="unit11"></a>
 ## Unit 11: Tabelle in geprüfte Punkte überführen
 
-Öffnen Sie `documentation/unit11.txt` im Editor.
+Öffnen Sie `documentation/unit11.txt` im Editor. [Ausführliche Anleitung]({{ '/unit11/unit11-03_punkte_qgis.html' | relative_url }})
 
-- [ ] Nach der Winterpause QGIS öffnen und Browser, Layer-Bereich, Kartenansicht und Projekt-CRS kurz wiederfinden.
-- [ ] Projekt als `unit11_punktdaten.qgz` speichern und die CSV-Struktur prüfen.
-- [ ] `decimalLongitude` als x und `decimalLatitude` als y mit dem Import-CRS `EPSG:4326` verwenden.
-- [ ] Lage und wichtige Attribute der 79 importierten Records prüfen.
-- [ ] Mit `"coordinateUncertaintyInMeters" > 0 AND "coordinateUncertaintyInMeters" <= 100` auswählen.
-- [ ] Die 56 ausgewählten Records in `EPSG:25832` in die Datei `data_output/unit11_results.gpkg` exportieren. Den Layer `gbif_checked` erneut laden.
-- [ ] Quelle, DOI, Auswahlregel sowie ein- und ausgeschlossene Recordzahlen dokumentieren.
+- [ ] Neues Projekt `unit11_punktdaten.qgz` mit `EPSG:25832` anlegen. Aus `data_raw/marburg_basis.gpkg` den Layer `untersuchungsgebiet` laden.
+- [ ] `data_raw/gbif_feuersalamander_marburg.csv` samt benachbarter CSVT über **Getrennte Texte** öffnen. UTF-8, Komma, Dezimalpunkt, x = `decimalLongitude`, y = `decimalLatitude`, Geometrie-CRS `EPSG:4326`.
+- [ ] Lage im Rechteck und 79 Tabellenzeilen prüfen. Unsicherheit muss eine Zahl sein.
+- [ ] Mit `"coordinateUncertaintyInMeters" > 0 AND "coordinateUncertaintyInMeters" <= 100` auswählen. 56 markiert, 23 ausgeschlossen.
+- [ ] Nur die 56 ausgewählten Objekte in `EPSG:25832` nach `data_output/unit11_results.gpkg` als `gbif_checked` exportieren.
+- [ ] CSV ausblenden, gespeicherten Layer erneut laden. Quelle, CRS, Lage und 56 Zeilen kontrollieren.
+- [ ] Herkunft, DOI und Lizenz prüfen. Zahlen, Begründung und Aussage zur Kartenlücke ergänzen. Protokoll und Projekt speichern.
 
-**Fertig:** `gbif_checked` enthält 56 Punkte im gemeinsamen Schema. Wenn Import oder Export nicht rechtzeitig gelingt, laden Sie den Layer `gbif_checked` aus `ersatz/unit11_results.gpkg`.
+**Fertig** · Für Units 12 und 13 benötigen Sie jeweils den vollständigen Layer `gbif_checked`. Bei Problemen laden Sie ihn aus `ersatz/unit11_results.gpkg` und notieren den Grund.
 
 <a id="unit12"></a>
 ## Unit 12: Räumliche Auswahlen speichern
 
-Öffnen Sie `documentation/unit12.txt` im Editor.
+Öffnen Sie `documentation/unit12.txt` im Editor. [Ausführliche Anleitung]({{ '/unit12/unit12-03_vektoren_qgis.html' | relative_url }})
 
-- [ ] `gbif_checked`, `gewaesser` und `schutzgebiete` laden und Geometrietyp sowie CRS prüfen; erwartet werden 56 Punkte, 412 Gewässer-Features und 22 Schutzgebiets-Features.
-- [ ] Mit `"kategorie" = 'FFH'` zehn Schutzgebiete auswählen und als `schutzgebiete_auswahl` speichern.
+- [ ] `unit12_vectors.qgz` im Paketordner anlegen. Aus `data_output/unit11_results.gpkg` den Layer `gbif_checked`, aus `data_raw/marburg_basis.gpkg` die Layer `gewaesser` und `schutzgebiete` laden und Geometrietyp sowie CRS prüfen; erwartet werden 56 Punkte, 412 Gewässer-Features und 22 Schutzgebiets-Features.
+- [ ] Mit `"kategorie" = 'FFH'` zehn Schutzgebiete auswählen und als `schutzgebiete_auswahl` in `data_output/unit12_results.gpkg` speichern. Weitere Layer derselben Datei hinzufügen.
 - [ ] GBIF-Punkte mit **schneidet** gegen `schutzgebiete_auswahl` auswählen und vier Treffer als `gbif_in_schutzgebieten` speichern.
 - [ ] Gewässer ebenso auswählen und 106 Treffer als `gewaesser_an_schutzgebieten` speichern.
 - [ ] Alle drei Layer in `data_output/unit12_results.gpkg` erneut laden und prüfen.
@@ -60,12 +60,12 @@ Verwenden Sie ab Unit 10 denselben entpackten Ordner aus dem [Marburger Übungsp
 <a id="unit13"></a>
 ## Unit 13: Höhenwerte an Punkte übertragen
 
-Öffnen Sie `documentation/unit13.txt` im Editor.
+Öffnen Sie `documentation/unit13.txt` im Editor. [Ausführliche Anleitung]({{ '/unit13/unit13-03_raster_qgis.html' | relative_url }})
 
-- [ ] DGM und `gbif_checked` laden; Zellgröße, Ausdehnung, CRS, Einheit und NoData prüfen.
+- [ ] In `unit13_raster.qgz` das DGM `data_raw/dgm_marburg_10m.tif` und **alle 56** Nachweise aus `data_output/unit11_results.gpkg` (`gbif_checked`) laden. Zellgröße, Ausdehnung, CRS, Einheit und NoData prüfen.
 - [ ] Einen gültigen Rasterwert und einen NoData-Fall abfragen.
-- [ ] Rasterwerte an den Punkten abtasten und das Ergebnisfeld kontrolliert `hoehe_m` nennen.
-- [ ] Das Ergebnis als Layer `gbif_mit_hoehe` in der Datei `data_output/unit13_results.gpkg` speichern.
+- [ ] **Rasterwerte abtasten** mit Präfix `hoehe_` temporär ausführen. Im Ergebnis mit **Feld umbenennen** aus `hoehe_1` das Dezimalfeld `hoehe_m` machen.
+- [ ] Den umbenannten Layer mit allen Zeilen als `gbif_mit_hoehe` nach `data_output/unit13_results.gpkg` exportieren. Temporäre Layer entfernen, Datei neu laden und `hoehe_m` prüfen.
 - [ ] 56 Records prüfen: 35 mit gültiger Höhe und 21 mit `NULL`.
 - [ ] Je einen gültigen und fehlenden Wert kontrollieren sowie Raster- und Koordinatenunsicherheit dokumentieren.
 
@@ -74,14 +74,14 @@ Verwenden Sie ab Unit 10 denselben entpackten Ordner aus dem [Marburger Übungsp
 <a id="unit14"></a>
 ## Unit 14: Karte vergleichen, ausarbeiten und exportieren
 
-Öffnen Sie `documentation/unit14.txt` im Editor.
+Öffnen Sie `documentation/unit14.txt` im Editor. [Ausführliche Anleitung]({{ '/unit14/unit14-03_kartenlayout.html' | relative_url }}) · [Gesamter Arbeitsweg]({{ '/unit14/unit14-05_workflow.html' | relative_url }})
 
 - [ ] `unit14_start.qgz` öffnen und sofort als `unit14_abschluss.qgz` speichern.
 - [ ] Die beiden Bilder in `ersatz/` vergleichen: gleiche Intervalle und Quantile, jeweils fünf Klassen.
 - [ ] Eine der beiden Methoden begründet auf `hoehe_m` anwenden; Klassengrenzen prüfen.
-- [ ] Titel und Legende überarbeiten; Kartenausschnitt, Maßstab und Quellen kontrollieren.
-- [ ] Als `figures/abschlusskarte_unit14.pdf` und als PNG mit 150 dpi exportieren; beide Dateien öffnen und in vorgesehener Größe prüfen.
-- [ ] Partnercheck durchführen, eine begründete Korrektur einarbeiten und eine Aussagegrenze dokumentieren.
+- [ ] Im Layout `abschlusskarte_unit14` Titel, Methodenangabe und Legende mit fünf Klassen abgleichen. Kartenausschnitt, Maßstab und Quellen kontrollieren.
+- [ ] Als `figures/abschlusskarte_unit14.pdf` und als `figures/abschlusskarte_unit14.png` mit 150 dpi exportieren; beide Dateien öffnen und in vorgesehener Größe prüfen.
+- [ ] Partnercheck durchführen, eine begründete Korrektur einarbeiten, Projekt speichern und beide Exporte erneut prüfen. 35 Meldungen an 34 Positionen, 21 ausgelassene und eine Aussagegrenze dokumentieren.
 
 **Fertig** · Projekt, PDF, PNG und kurze Begründung liegen vor. Bei Problemen mit der Arbeitskopie öffnen Sie `unit14_start.qgz` erneut und speichern eine neue Kopie.
 

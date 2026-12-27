@@ -8,83 +8,42 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Eine tabellarische GBIF-Auswahl kontrolliert in einen Punktlayer überführen. -->
-
-> **Verbindlicher Praxisweg:** Die [QGIS-Kurzcheckliste für Unit 11]({{ '/material/qgis-kernpfade.html#unit11' | relative_url }}) bündelt Import, Qualitätsauswahl, Export und Kontrolle. Weitere Filter und Symbolisierungen sind freiwillige Vertiefung.
-
 ## Kurzer Wiedereinstieg nach der Winterpause
 
-Öffnen Sie QGIS und finden Sie gemeinsam vier Bereiche wieder: Browser, Layer-Bereich, Kartenansicht und die Anzeige des Projekt-CRS. Legen Sie anschließend den entpackten Ordner `marburg_geodaten/` im Browser als Favoriten ab. Dieser kurze Wiederstart gehört zum Praxisweg; eine erneute vollständige Einführung in die Oberfläche ist nicht nötig.
+Verwenden Sie QGIS 3.44.15. Links im **Browser** finden Sie die Dateien, im **Layerbereich** die geladenen Daten. Fehlt einer der Bereiche, blenden Sie ihn über **Ansicht → Bedienfelder** wieder ein. Unten rechts steht das Koordinatenreferenzsystem (CRS) des Projekts.
 
 ## Von der Tabelle zur Karte
 
-Der vorbereitete GBIF-Datensatz enthält für jeden Nachweis eine Tabellenzeile. Die Spalten `decimalLongitude` und `decimalLatitude` beschreiben die räumliche Position. QGIS kann daraus Punktgeometrien erzeugen.
-
-Für einen korrekten Import müssen wir eindeutig festlegen:
-
-* welches Zeichen die Spalten trennt,
-* welche Spalte die x-Koordinate enthält,
-* welche Spalte die y-Koordinate enthält und
-* in welchem CRS die Koordinaten gespeichert sind.
-
-Für die GBIF-Koordinaten dieser Übung gilt:
-
-| Einstellung | Wert |
-|---|---|
-| x-Feld | `decimalLongitude` |
-| y-Feld | `decimalLatitude` |
-| Koordinateneinheit | Dezimalgrad |
-| Geometrie-CRS | WGS 84 – `EPSG:4326` |
-
-> **Merksatz:** Beim Import wird das CRS der vorhandenen Koordinaten angegeben – nicht das CRS, das später für die Karte oder Analyse gewünscht ist.
+Die Datei enthält 79 Meldungen. Sie prüfen zuerst, ob QGIS sie an der erwarteten Stelle anzeigt. Danach entscheiden Sie anhand der Ortsunsicherheit, welche Meldungen Sie für die Übersichtskarte übernehmen. Beim Speichern entsteht ein eigener Layer für die nächsten beiden Units.
 
 ## Arbeitsordner vorbereiten
 
-Verwenden Sie den entpackten Ordner aus dem [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}). Speichern Sie das neue Projekt im Hauptordner:
-
-```text
-marburg_geodaten/
-  data_raw/
-  data_output/
-  documentation/
-  unit11_punktdaten.qgz
-```
-
-* `data_raw` enthält den unveränderten GBIF-Download oder die bereitgestellte Teilmenge.
-* `data_output` enthält von Ihnen erzeugte Geodaten.
-* `documentation` enthält Quelldatensatz-DOI, Zitation, Filterbeschreibung und eigene Bearbeitungsnotizen.
-
-Verändern Sie die Originaldatei in `data_raw` nicht. Korrekturen und Ausschlüsse werden in einer neuen Datei beziehungsweise einem neuen Layer gespeichert.
+Öffnen Sie den entpackten Ordner `marburg_geodaten` aus Unit 10 oder entpacken Sie das [Übungspaket]({{ '/material/marburg.html' | relative_url }}) vollständig. Öffnen Sie `documentation/unit11.txt` im Texteditor und speichern Sie Ihre Einträge jeweils mit **Strg+S**. Die Herkunft der Daten steht in `documentation/quellen.txt`.
 
 ## Datensatz vor dem Import prüfen
 
-Öffnen Sie die bereitgestellte Textdatei zunächst in einem Texteditor oder einer Tabellenansicht und prüfen Sie:
+Lassen Sie `data_raw/gbif_feuersalamander_marburg.csv` und die gleichnamige Datei mit der Endung `.csvt` nebeneinander liegen. Die zweite Datei gibt die Spaltentypen vor. Öffnen Sie die CSV zur Kontrolle im Texteditor und lassen Sie die Originaldatei unverändert.
 
-* Wie heißt die Datei?
-* Welches Zeichen trennt die Spalten: Tabulator, Komma oder Semikolon?
-* Besitzt die erste Zeile eindeutige Spaltennamen?
-* Werden Dezimalzahlen mit einem Punkt geschrieben?
-* Sind `decimalLongitude` und `decimalLatitude` vorhanden?
-* Sind fehlende Werte leer oder durch einen bestimmten Code gekennzeichnet?
-* Welche der auf der GBIF-Seite besprochenen Attribute sind enthalten?
+| Merkmal | Erwartung in dieser Datei |
+|---|---|
+| Erste Zeile | 13 Feldnamen, beginnend mit `gbifID` |
+| Spalten und Zahlen | Komma trennt Felder, Punkt trennt Nachkommastellen |
+| Erste Meldung | `5012616638`, x = `8.817572`, y = `50.807076` |
+| Datentypen | `gbifID` und `occurrenceID` als Text, Koordinaten und Unsicherheit als Zahlen |
 
-GBIF stellt einfache Occurrence-Downloads häufig als tabulatorgetrennte Textdaten bereit. Die für den Kurs vorbereitete Datei kann jedoch bereits als kleinere CSV-Datei vorliegen. Entscheidend ist deshalb die tatsächliche Struktur der bereitgestellten Datei.
+Der wissenschaftliche Name enthält selbst ein Komma. Die Anführungszeichen halten den Namen in einer Spalte.
 
 ## Neues QGIS-Projekt anlegen
 
-1. Starten Sie QGIS.
-2. Erstellen Sie ein neues Projekt.
-3. Speichern Sie es als `unit11_punktdaten.qgz` im Arbeitsordner.
-4. Stellen Sie das seit Unit 10 verwendete Projekt-CRS ein: `EPSG:25832`.
-5. Laden Sie aus `data_raw/marburg_basis.gpkg` den Layer `untersuchungsgebiet`. Er zeigt das didaktische Untersuchungsrechteck, keine Verwaltungsgrenze.
-
-Der Grenzlayer hilft, die Lage der importierten Punkte unmittelbar auf Plausibilität zu prüfen.
+1. Wählen Sie **Projekt → Neu**. Stellen Sie unten rechts **ETRS89 / UTM Zone 32N** (`EPSG:25832`) ein.
+2. Speichern Sie im Hauptordner `marburg_geodaten` unter `unit11_punktdaten.qgz`.
+3. Klappen Sie im Browser `data_raw/marburg_basis.gpkg` auf. Laden Sie `untersuchungsgebiet` per Doppelklick und wählen Sie mit der rechten Maustaste **Auf Layer zoomen**. Das Rechteck zeigt den Gebietsausschnitt um Marburg.
 
 ## Textdatei als Punktlayer importieren
 
 ### 1. Datenquellenmanager öffnen
 
-Öffnen Sie den **Datenquellenmanager** und wählen Sie **Getrennte Texte** beziehungsweise **Delimited Text**.
+Öffnen Sie die Datenquellenverwaltung über **Layer → Layer hinzufügen → Getrennte Textdatei als Layer hinzufügen** oder wählen Sie dort **Getrennte Texte**.
 
 ![Schematische Ansicht des QGIS-Dialogs „Getrennte Texte“: Für die CSV-Datei sind UTF-8 und Komma eingestellt; die Vorschau zeigt getrennte Spalten. Als Punktkoordinaten sind decimalLongitude für x und decimalLatitude für y sowie EPSG:4326 als Geometrie-CRS gewählt.]({{ '/assets/images/unit11/qgis-csv-import.svg' | relative_url }})
 
@@ -92,239 +51,109 @@ Der Grenzlayer hilft, die Lage der importierten Punkte unmittelbar auf Plausibil
 
 ### 2. Datei und Zeichencodierung wählen
 
-1. Wählen Sie `data_raw/gbif_feuersalamander_marburg.csv` aus. Lassen Sie die gleichnamige CSVT-Datei daneben liegen.
-2. Verwenden Sie, sofern nicht anders angegeben, `UTF-8` als Zeichencodierung.
-3. Wählen Sie **Komma** als Trennzeichen und aktivieren Sie die Erkennung der Feldtypen. Koordinaten und `coordinateUncertaintyInMeters` müssen Dezimalzahlen sein; `gbifID` und `occurrenceID` sind Kennungen.
-4. Prüfen Sie in der Vorschau, ob jede Variable in einer eigenen Spalte erscheint.
-
-Wenn die gesamte Zeile in einer einzigen Spalte steht, wurde sehr wahrscheinlich das falsche Trennzeichen gewählt.
+Wählen Sie die CSV aus `data_raw`, **UTF-8**, **CSV** mit **Komma** und die erste Zeile als Feldnamen. Lassen Sie die Felddatentypen erkennen. Die Option **Dezimaltrennzeichen ist Komma** bleibt aus. Kontrollieren Sie die Spalten in der Vorschau.
 
 ### 3. Geometrie definieren
 
-Wählen Sie **Punktkoordinaten** und tragen Sie ein:
-
-* x-Feld: `decimalLongitude`
-* y-Feld: `decimalLatitude`
-* Geometrie-CRS: `EPSG:4326`
-
-Prüfen Sie nochmals, dass Länge und Breite nicht vertauscht sind.
+Wählen Sie **Punktkoordinaten**. Für das **X-Feld** nehmen Sie `decimalLongitude` (Längengrad), für das **Y-Feld** `decimalLatitude` (Breitengrad). Geben Sie als **Geometrie-CRS** WGS 84 (`EPSG:4326`) an. Die Werte in der CSV sind Gradangaben. QGIS rechnet sie für die Anzeige im Projekt um.
 
 ### 4. Layer hinzufügen
 
-Fügen Sie die Datei als Layer zum Projekt hinzu. Geben Sie dem Layer einen eindeutigen Anzeigenamen, beispielsweise:
-
-> `gbif_feuersalamander_raw`
-
-Zoomen Sie anschließend auf die Layerausdehnung.
+Klicken Sie auf **Hinzufügen** und schließen Sie den Dialog. Schieben Sie den Punktlayer über das Untersuchungsgebiet. Speichern Sie das Projekt.
 
 ## Lage der Punkte prüfen
 
-Vergleichen Sie die Punkte mit dem Grenzlayer und beantworten Sie:
-
-* Liegt die Mehrzahl der Punkte im erwarteten Untersuchungsgebiet?
-* Gibt es Punkte bei `(0, 0)` oder weit außerhalb des Gebietes?
-* Liegen auffällig viele Punkte exakt auf demselben Ort?
-* Passt die räumliche Ausdehnung zum verwendeten GBIF-Filter?
-* Werden Punkte durch den Grenzlayer oder einen anderen Layer verdeckt?
-
-Ein einzelner weit entfernter Punkt kann die Layerausdehnung stark vergrößern. Untersuchen Sie solche Features über Karte und Attributtabelle, bevor Sie eine Entscheidung treffen.
-
-> **Wichtig:** Entfernen Sie auffällige Records nicht direkt aus dem Rohdatensatz. Identifizieren Sie sie über `gbifID` und dokumentieren Sie Ihre Beurteilung.
+Zoomen Sie auf das Untersuchungsgebiet. Die Punkte müssen im Rechteck liegen. Wenn Sie auf den Punktlayer zoomen müssen und das Rechteck verschwindet, prüfen Sie zuerst x, y und das Geometrie-CRS. Vertauschte Werte wie 50,81° Ost und 8,82° Nord sind weltweit möglich, passen aber nicht zu Marburg. Entfernen Sie bei einem Importfehler nur den Textlayer aus dem Projekt und wiederholen Sie den Import.
 
 ## Attribute untersuchen
 
-Öffnen Sie die Attributtabelle und prüfen Sie mindestens:
-
-* Anzahl der Records,
-* `gbifID` und `occurrenceID`,
-* `scientificName` und `species`,
-* `basisOfRecord`,
-* `eventDate` beziehungsweise `year`,
-* `decimalLongitude` und `decimalLatitude`,
-* `coordinateUncertaintyInMeters`,
-* `datasetKey`,
-* `license` und
-* `issue`.
-
-Wählen Sie einige Punkte in der Karte aus und vergleichen Sie die zugehörigen Zeilen. Öffnen Sie insbesondere:
-
-* einen räumlich plausiblen Punkt,
-* einen Punkt mit hoher oder fehlender Koordinatenunsicherheit und
-* einen Record mit einem Eintrag im Feld `issue`.
+Öffnen Sie per Rechtsklick auf den Textlayer die **Attributtabelle** und lassen Sie alle Objekte anzeigen. Vergleichen Sie die **79 Zeilen** mit dem Protokoll und tragen Sie die Zahl ein. Suchen Sie die erste Meldung anhand der Kennung. Ihre Ortsunsicherheit beträgt 25 m. Prüfen Sie unter **Layereigenschaften → Felder** die Datentypen aus der Tabelle oben.
 
 ## Datensätze mit Ausdrücken auswählen
 
-QGIS kann Features anhand ihrer Attribute auswählen oder den angezeigten Layer filtern. Ein **Ausdruck** beschreibt die gewünschte Bedingung.
+Unsere Übersichtskarte soll grob verortete Meldungen ausschließen. Wir nehmen für diese Übung einen positiven Unsicherheitsradius von höchstens 100 m in Kauf. Ein fehlender Wert lässt die Unsicherheit offen. Die Grenze ist eine fachliche Entscheidung für diese Karte.
 
-### Fehlende Koordinaten finden
+Öffnen Sie in der Attributtabelle **Objekte nach Ausdruck wählen**. Kopieren Sie den folgenden Ausdruck und ersetzen Sie damit die bisherige Auswahl.
 
-```text
-"decimalLongitude" IS NULL OR "decimalLatitude" IS NULL
-```
-
-### Records ab dem Jahr 2000 auswählen
-
-```text
-"year" >= 2000
-```
-
-### Records mit Qualitätsflags finden
-
-```text
-"issue" IS NOT NULL AND "issue" != ''
-```
-
-### Records mit angegebener Koordinatenunsicherheit auswählen
-
-```text
-"coordinateUncertaintyInMeters" IS NOT NULL
-```
-
-Die genaue Feldbezeichnung und der erkannte Datentyp müssen zum bereitgestellten Datensatz passen. Wird `year` fälschlich als Text eingelesen, kann ein numerischer Vergleich zu unerwarteten Ergebnissen führen.
-
-> **Auswahl ist nicht Löschung:** Eine Auswahl markiert Features. Ein Filter beeinflusst die Anzeige. Erst ein Export kann daraus einen neuen dauerhaft gespeicherten Teildatensatz erzeugen.
-
-## Eine Qualitätsentscheidung dokumentieren
-
-Für den gemeinsamen räumlichen Vergleich verwenden wir die Regel:
-
-```text
+```sql
 "coordinateUncertaintyInMeters" > 0 AND "coordinateUncertaintyInMeters" <= 100
 ```
 
-Damit wählen wir 56 der 79 Records aus; 23 Records mit 250 m angegebener Unsicherheit bleiben im Original erhalten. Die Schwelle ist eine begründbare Übungsentscheidung, kein allgemeingültiger Qualitätsstandard. Die vorhandenen Qualitätsflags werden besprochen und nicht pauschal als Ausschlussgrund verwendet. Weitere Regeln in der folgenden Tabelle sind freiwillige Vertiefung.
+Wählen Sie **Objekte wählen** und schließen Sie den Ausdrucksdialog. Die ausgewählten Zeilen sind markiert. Alle übrigen bleiben in der Tabelle. Eine gefilterte Tabellenansicht allein markiert keine Objekte für den Export.
 
-Definieren Sie vor einem Ausschluss nachvollziehbare Regeln. Ein einfaches Prüfprotokoll kann so aussehen:
+## Eine Qualitätsentscheidung dokumentieren
 
-| Regel | betroffene Records | Entscheidung | Begründung |
-|---|---:|---|---|
-| Koordinaten fehlen |  |  |  |
-| Position außerhalb des Untersuchungsgebietes |  |  |  |
-| Koordinatenunsicherheit fehlt |  |  |  |
-| Koordinatenunsicherheit überschreitet Grenzwert |  |  |  |
-| GBIF-Issue vorhanden |  |  |  |
-| möglicher doppelter Record |  |  |  |
+| Unsicherheit | Anzahl | Entscheidung |
+|---|---:|---|
+| 25 m | 56 | übernehmen |
+| 250 m | 23 | für diese Karte ausschließen |
 
-Ein fehlender Unsicherheitswert ist nicht gleichbedeutend mit geringer Unsicherheit. Ebenso bedeutet ein vorhandenes Issue nicht automatisch, dass der Record ausgeschlossen werden muss.
-
-## Punkte symbolisieren
-
-Für eine erste Karte genügt eine einfache, gut sichtbare Punktsymbolisierung.
-
-1. Öffnen Sie die Layerdarstellung.
-2. Wählen Sie eine kontrastreiche Farbe.
-3. Stellen Sie eine angemessene Symbolgröße ein.
-4. Verwenden Sie gegebenenfalls eine leichte Transparenz, damit überlagerte Punkte erkennbar bleiben.
-
-Anschließend können Sie testweise nach einem Attribut kategorisieren, beispielsweise:
-
-* `basisOfRecord` oder
-* gruppiertem Zeitraum.
-
-Verwenden Sie nicht zu viele Kategorien. Die Symbolisierung soll eine konkrete Frage unterstützen und darf nicht den Eindruck erwecken, die Symbolfläche entspreche der tatsächlichen Ausdehnung eines Vorkommens.
+Tragen Sie beide Zahlen und Ihre Begründung in `documentation/unit11.txt` ein. Die Regel begrenzt die gemeldete Ortsunsicherheit, lässt aber möglicherweise Lücken entstehen. Ein Hinweis auf Rundung im Feld `issue` verdient eine Prüfung, auch wenn der Wert die Regel erfüllt.
 
 ## Gefilterte Records als GeoPackage speichern
 
-Der importierte Textlayer verweist weiterhin auf die Ausgangsdatei. Speichern Sie den für die weitere Arbeit vorgesehenen Punktlayer deshalb als GeoPackage.
-
-1. Wählen beziehungsweise filtern Sie die Records nach den für die Übung festgelegten Kriterien.
-2. Öffnen Sie im Kontextmenü des Layers **Exportieren → Objekte speichern als**.
-3. Wählen Sie das Format **GeoPackage**.
-4. Speichern Sie die Datei als `data_output/unit11_results.gpkg`.
-5. Verwenden Sie den verbindlichen Layernamen `gbif_checked`.
-6. Verwenden Sie das gemeinsame Ausgabe-CRS: `EPSG:25832`.
-7. Prüfen Sie, ob nur ausgewählte Features oder alle aktuell gefilterten Features exportiert werden sollen.
-8. Fügen Sie den gespeicherten Layer dem Projekt hinzu.
-
-Deaktivieren Sie anschließend testweise den Rohdatenlayer. Der neue GeoPackage-Layer sollte weiterhin sichtbar und vollständig nutzbar sein.
-
-Das Import-CRS `EPSG:4326` beschreibt die vorhandenen Tabellenkoordinaten. Das Ausgabe-CRS beschreibt dagegen die exportierte Geometrie. Eine Transformation muss bewusst gewählt und dokumentiert werden; ein CRS darf nicht nur neu zugewiesen werden.
+1. Prüfen Sie, ob noch **56 von 79** Objekten ausgewählt sind. Klicken Sie mit der rechten Maustaste auf den **CSV-Layer** und wählen Sie **Exportieren → Gewählte Objekte speichern als …**. Bei **Objekte speichern als …** aktivieren Sie **Nur gewählte Objekte speichern**.
+2. Wählen Sie **GeoPackage** und über den Dateidialog `data_output/unit11_results.gpkg` im Arbeitsordner. Tragen Sie als Layernamen `gbif_checked` ein. Behalten Sie alle Felder bei.
+3. Stellen Sie im Exportdialog **EPSG:25832** ein und bestätigen Sie. Beim Export berechnet QGIS neue Koordinaten in Metern. Eine bloße Änderung der CRS-Zuweisung würde die Gradwerte falsch deuten.
+4. Blenden Sie die CSV aus. Falls QGIS den Export sofort hinzugefügt hat, entfernen Sie den neuen Layer aus dem Projekt. Aktualisieren Sie den Browser, klappen Sie die Datei in `data_output` auf und laden Sie `gbif_checked` erneut.
+5. Prüfen Sie in der Attributtabelle **56 Zeilen** und in den Layereigenschaften **Quelle, Punktgeometrie und EPSG:25832**. Die Punkte bleiben im Untersuchungsgebiet. Die ursprünglichen Längen- und Breitengrade stehen weiterhin als Attribute in der Tabelle. Speichern Sie Projekt und Protokoll.
 
 ## Quelle und Verarbeitung dokumentieren
 
-Speichern Sie im Ordner `documentation` eine kurze Textdatei mit:
-
-* Quelldatensatz-DOI `10.15468/uc1apo`, Quellenangabe und Hinweis auf den API-Snapshot ohne eigenen Download-DOI,
-* Datum des Zugriffs,
-* ursprünglichem Dateinamen,
-* verwendeten GBIF-Filtern,
-* CRS der Ausgangskoordinaten,
-* Anzahl der importierten Records,
-* angewendeten Qualitätsregeln,
-* Anzahl ausgeschlossener Records,
-* Ausgabeformat und Ausgabe-CRS sowie
-* Namen des erzeugten GeoPackage-Layers.
-
-Damit bleibt nachvollziehbar, wie aus dem GBIF-Download der verwendete Punktlayer entstanden ist.
+Vergleichen Sie die vorbereiteten Angaben zu Quelle, DOI, Abrufdatum und Lizenz mit `documentation/quellen.txt`. Ergänzen Sie den Arbeitsweg und die Kontrolle nach dem erneuten Laden. Erklären Sie in einem Satz, warum Sie für die Übersichtskarte die Unsicherheit begrenzen und welche Folge das hat.
 
 ## Kleine Forschungsfrage
 
-Untersuchen Sie mit dem erzeugten Layer:
+**Was lässt sich aus einer Kartenlücke schließen?** Schreiben Sie eine Aussage mit einer möglichen Erklärung in Ihr Protokoll. Vergleichen Sie anschließend beide Sätze und die Zahlen mit dem Beispiel.
 
-> **Wo wurden Feuersalamander im gewählten Gebiet und Zeitraum dokumentiert?**
+<details markdown="1">
+<summary>Beispiel für das ausgefüllte Protokoll</summary>
 
-Beschreiben Sie:
+NABU&#124;naturgucker über GBIF, [Datensatz-DOI 10.15468/uc1apo](https://doi.org/10.15468/uc1apo), CC BY 4.0. Abruf der GBIF-Suche am 08.09.2026 ohne eigenen Download-DOI. 79 Meldungen aus der CSV in EPSG:4326.
 
-* erkennbare räumliche Schwerpunkte,
-* größere Gebiete ohne Records,
-* mögliche Einflüsse von Städten, Wegen oder Beobachtungsaktivität und
-* Grenzen der Interpretation.
+**Auswahl.** Damit sich die gemeldeten Orte auf der Übersichtskarte räumlich eingrenzen lassen, akzeptieren wir Unsicherheitsradien über 0 bis einschließlich 100 m. Wir übernehmen 56 Meldungen und verlieren dadurch 23 gröber verortete Nachweise für diese Karte.
 
-Formulieren Sie das Ergebnis als Beschreibung der **dokumentierten Nachweise**, nicht als vollständige Verbreitungskarte.
+**Aussage.** In der Lücke liegt in unserer Auswahl kein Nachweis vor. Vielleicht hat dort niemand gesucht oder eine Meldung fiel wegen ihrer Ortsunsicherheit heraus.
+
+**Kontrolle.** Nach dem erneuten Laden aus `data_output/unit11_results.gpkg` enthält `gbif_checked` 56 Nachweise in EPSG:25832. Falls Sie Ersatzdaten verwendet haben, nennen Sie den Grund und den tatsächlichen Pfad.
+
+</details>
 
 ## Typische Probleme
 
-| Problem | mögliche Ursache | erster Prüfschritt |
-|---|---|---|
-| gesamte Zeile erscheint in einer Spalte | falsches Trennzeichen | Dateivorschau und Separator prüfen |
-| keine Punktgeometrie entsteht | falsche Geometrieoption oder Koordinatenfelder | Punktkoordinaten sowie x/y prüfen |
-| Punkte liegen an falscher Stelle | x/y vertauscht oder falsches Import-CRS | `decimalLongitude`, `decimalLatitude` und EPSG:4326 prüfen |
-| Punkte erscheinen vor Westafrika | fehlende Werte wurden als `(0, 0)` interpretiert | entsprechende Tabellenzeilen prüfen |
-| Jahresfilter funktioniert nicht | Feld wurde als Text importiert | erkannten Datentyp kontrollieren |
-| sehr großer Kartenausschnitt | einzelner Ausreißer liegt weit entfernt | auf Auswahl zoomen und Record prüfen |
-| exportierter Layer enthält zu viele oder zu wenige Punkte | Auswahl- beziehungsweise Filteroption falsch | Exportdialog und Recordzahl prüfen |
+| Beobachtung | Nächster Schritt |
+|---|---|
+| Eine lange Spalte oder falsche Zahlen | Komma als Feldtrenner, Dezimalpunkt und CSVT prüfen. |
+| 79 Zeilen im Export | Fehlerhaften Export aus dem Projekt entfernen. Auswahl und Exportoption prüfen. Beim erneuten Export nur den fehlerhaften Layer `gbif_checked` im vorgesehenen GeoPackage ersetzen. Genau diesen Layer neu laden und auf 56 Zeilen prüfen. |
+| Weniger Symbole als Datensätze | Die 56 Zeilen haben 45 verschiedene Koordinatenpaare. Prüfen Sie die Zeilenzahl. |
+| Kein nutzbarer Export | Laden Sie `gbif_checked` aus `ersatz/unit11_results.gpkg`. Vermerken Sie den Grund und die tatsächlich verwendete Quelle im Protokoll. |
 
 ## Zusammenfassung
 
-* Koordinatenhaltige Textdateien können in QGIS als Punktlayer geladen werden.
-* Für GBIF-Daten gilt `decimalLongitude` als x, `decimalLatitude` als y und WGS 84 (`EPSG:4326`) als CRS der geographischen Koordinaten.
-* Trennzeichen, Datentypen, fehlende Werte, Lage und CRS müssen beim Import geprüft werden.
-* Karte und Attributtabelle sind miteinander verknüpft und ermöglichen die Untersuchung einzelner Records.
-* Auswahlen und Filter müssen von dauerhaften Datenänderungen unterschieden werden.
-* Qualitätsentscheidungen werden regelbasiert getroffen und dokumentiert.
-* Ein GeoPackage speichert den geprüften Punktlayer dauerhaft für die weitere Arbeit.
-* Die Karte beschreibt dokumentierte Nachweise, nicht automatisch die vollständige Artverbreitung.
+Für **Unit 12 und Unit 13** benötigen Sie jeweils alle 56 Nachweise in `gbif_checked`. Bewahren Sie den Ordner zusammen mit dem Protokoll auf. Die räumliche Teilauswahl aus Unit 12 dient einer eigenen Fragestellung.
+
+## Punkte symbolisieren
+
+**Freiwillig.** Vergleichen Sie am CSV-Layer unter **Eigenschaften → Symbolisierung → Kategorisiert** die beiden Werte von `coordinateUncertaintyInMeters`. Wählen Sie unterschiedliche Farben und Formen und klicken Sie auf **Klassifizieren**. So sehen Sie, wo Meldungen durch die Auswahl entfallen.
+
+### Fehlende Koordinaten finden
+
+`"decimalLongitude" IS NULL OR "decimalLatitude" IS NULL` sucht leere Koordinatenfelder in der Ausgangstabelle. Prüfen Sie diese vor dem Punktimport, da Zeilen ohne Geometrie dabei fehlen können.
+
+### Records ab dem Jahr 2000 auswählen
+
+`"year" >= 2000` setzt eine zusätzliche zeitliche Grenze.
+
+### Records mit Qualitätsflags finden
+
+`"issue" IS NOT NULL AND "issue" <> ''` zeigt Einträge mit Prüfhinweisen.
+
+### Records mit angegebener Koordinatenunsicherheit auswählen
+
+`"coordinateUncertaintyInMeters" IS NOT NULL` prüft nur, ob eine Angabe vorliegt. Die 250-m-Meldungen erfüllen diese Bedingung ebenfalls. Wenden Sie diese Beispiele erst nach dem Export an, da eine neue Auswahl die bisherige ersetzen kann.
 
 ## Weiterführende Informationen
 
 * [QGIS: Getrennte Textdateien und Koordinatenfelder](https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/supported_data.html#delimited-text-files)
 * [QGIS: Daten öffnen](https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/opening_data.html)
 * [QGIS: Vektorlayer in einem anderen CRS speichern](https://docs.qgis.org/latest/en/docs/training_manual/vector_analysis/reproject_transform.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Vor Durchführung ergänzen:
-- bereitgestellte GBIF-Datei und tatsächliches Trennzeichen
-- Grenzlayer
-- Projekt- und Ausgabe-CRS
-- konkrete Qualitätsregeln und gegebenenfalls Grenzwert für coordinateUncertaintyInMeters
-- erwartete Recordzahlen vor und nach dem Filter
-- Hintergrundkarte beziehungsweise WMS
-
-Benötigte Screenshots:
-- Delimited-Text-Dialog mit x/y und EPSG:4326
-- Punktlayer über Deutschlandgrenze
-- Attributtabelle mit wichtigen GBIF-Feldern
-- Ausdrucksdialog
-- Export als GeoPackage
-
-Didaktisch wichtig:
-- Rohdaten unverändert lassen.
-- Fehlen von coordinateUncertaintyInMeters nicht als Unsicherheit von null interpretieren.
-- vorhandenes Issue nicht pauschal mit Ausschluss gleichsetzen.
-- Recordzahlen nur in Aufgabenlösung, nicht dauerhaft im allgemeinen Erklärungstext festschreiben.
-
-Anschluss an unit11-04_assignment.md:
-- Zur Nachbereitung ausschließlich auf die JiTT-Fragen zu Unit 11 in ILIAS verweisen.
--->

@@ -10,10 +10,14 @@ header:
 
 ## Übungsaufgabe: JiTT-Fragen zu Unit 12
 
-Beantworten Sie zwischen diesem und dem nächsten Kurstermin die **JiTT-Fragen zu Unit 12 im ILIAS-Kurs**. Die Beantwortung dieser Fragen ist Ihre einzige Übungsaufgabe zu dieser Unit.
+Öffnen Sie nach der Freigabe den ILIAS-Ordner [Übungsaufgaben - JITT Fragen](https://ilias.uni-marburg.de/goto.php/fold/4850916) und wählen Sie **Test Unit 12**. Die zehn Fragen zu Vektorgeometrien, Datenquellen und räumlicher Auswahl gehören zur unbenoteten Studienleistung. Ab 50 % der Punkte ist die Übungsaufgabe bestanden. Ihre Antworten greifen wir zu Beginn von Unit 13 auf.
 
-Mit den Fragen bereiten Sie die Inhalte zu Linien- und Polygondaten, Geoportalen und der räumlichen Auswahl nach. Ihre Antworten zeigen uns, welche Verständnisfragen wir zu Beginn des nächsten Präsenztermins gemeinsam klären sollten.
+**Frist für Test Unit 12** · Sonntag, 24. Januar 2027, 23:59 Uhr.
 
-Die Fragen und die Bearbeitungsfrist finden Sie im ILIAS-Kurs.
+## Prüfungsleistung · Portfolio-Test 4
 
-**[PLATZHALTER: Link zu den JiTT-Fragen für Unit 12 im ILIAS-Kurs]**
+Portfolio-Test 4 umfasst die **Termine 12 bis 14 einschließlich Termin 13**. Er wird nach Termin 14 am 3. Februar 2027 freigeschaltet und zählt zu einem Viertel für das Portfolio. Die Frist für diesen zusätzlichen Test endet am **Sonntag, 7. Februar 2027, um 23:59 Uhr**. Zur Wiederholung eignen sich die drei Schritte vom räumlichen Vergleich über die Höhenabfrage zur Kartenaussage.
+
+Sie haben für jeden Test **einen eigenen Versuch mit höchstens 30 Minuten**. Planen Sie beide Versuche vor der jeweiligen Frist ein. Eine zusätzliche Abgabe der QGIS-Dateien ist nicht vorgesehen.
+
+[Prüfungs- und Studienleistungen]({{ '/unit00/unit00-02_Leistungen.html' | relative_url }})

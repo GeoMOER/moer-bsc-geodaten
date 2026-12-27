@@ -8,8 +8,6 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Reale Punktdaten anhand einer wissenschaftlich relevanten Dateninfrastruktur kennenlernen. -->
-
 ## Was ist GBIF?
 
 ![Der Kurs verwendet einen dokumentierten GBIF-API-Snapshot ohne eigenen Download-DOI. Der DOI 10.15468/uc1apo bezeichnet den Quelldatensatz; ein optionaler eigener Occurrence Download würde einen eigenen DOI erhalten. Danach folgen Tabellenprüfung, Punktimport, Qualitätsregel und dokumentierter Export.]({{ '/assets/images/unit11/gbif-workflow.svg' | relative_url }})
@@ -97,6 +95,8 @@ Ein GBIF-Download kann daher sowohl:
 enthalten. Die Interpretation erleichtert die gemeinsame Nutzung, ersetzt aber nicht die fachliche Prüfung. Bei auffälligen Records sollte nach Möglichkeit auch die ursprüngliche Angabe und der veröffentlichende Datensatz betrachtet werden.
 
 ## Nach einer Art suchen
+
+**Freiwillige Vertiefung.** Für die Sitzung liegt die Auswahl bereits vor. Sie können direkt zur [Prüfung der Qualitätsangaben](#gbif-issues-und-qualitätsflags) springen.
 
 Als Beispiel verwenden wir den **Feuersalamander** (*Salamandra salamandra*).
 
@@ -188,7 +188,7 @@ Außerdem gilt:
 
 Für wissenschaftliche Arbeiten sollte eine gefilterte Auswahl als dokumentierter **GBIF Occurrence Download** erzeugt werden. Dafür ist ein GBIF-Benutzerkonto erforderlich. Der Download wird vorbereitet und erhält eine dauerhafte Kennung in Form eines **DOI**.
 
-Für die Lehrveranstaltung verwenden wir einen kleinen, festgehaltenen **API-Snapshot** aus einem Quelldatensatz. Er lässt sich ohne GBIF-Benutzerkonto als Bestandteil des [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}) herunterladen.
+Für die Lehrveranstaltung verwenden wir einen kleinen, festgehaltenen **API-Snapshot** aus einem Quelldatensatz. Er lässt sich ohne GBIF-Benutzerkonto als Bestandteil des [Marburger Übungspakets]({{ '/material/marburg.html' | relative_url }}) herunterladen.
 
 | Angabe | Wert |
 |---|---|
@@ -224,45 +224,18 @@ Unabhängig von der konkreten Lizenz gehören zu guter wissenschaftlicher Praxis
 * Dokumentation eigener Filter und Veränderungen sowie
 * Beachtung möglicher Einschränkungen für sensible Daten.
 
-## Kurze Übung
+<a id="kurze-übung"></a>
+<a id="1-einen-record-lesen"></a>
+<a id="2-filter-bewerten"></a>
+<a id="3-aussage-formulieren"></a>
 
-In der Sitzung lesen wir einen bereitgestellten Record gemeinsam. Eigene Recordsuchen und weitere Filtervarianten dienen der freiwilligen Vertiefung.
+## Einen Nachweis aus Marburg lesen
 
-### 1. Einen Record lesen
+Die Zeile mit der `gbifID` **5012616638** beschreibt eine menschliche Beobachtung (`HUMAN_OBSERVATION`) von *Salamandra salamandra* am 10.04.2012. Die Tabelle nennt 8.817572° Ost und 50.807076° Nord. Der Wert 25 in `coordinateUncertaintyInMeters` beschreibt einen Unsicherheitsradius in Metern. Die sechs Nachkommastellen belegen keine zentimetergenaue Position.
 
-Wählen Sie einen GBIF-Record des Feuersalamanders und dokumentieren Sie:
+Im Feld `issue` steht unter anderem `COORDINATE_ROUNDED`. Die Koordinaten wurden gerundet. Für die Übersichtskarte erfüllt die Meldung unsere Regel von über 0 bis einschließlich 100 m. Für die Frage, auf welcher Seite eines schmalen Weges das Tier saß, reicht diese Ortsangabe kaum aus.
 
-* wissenschaftlichen Namen,
-* Grundlage des Nachweises,
-* Datum,
-* Koordinaten,
-* Koordinatenunsicherheit,
-* Datensatz und herausgebende Stelle,
-* Lizenz und
-* gemeldete Issues.
-
-### 2. Filter bewerten
-
-Sie möchten Feuersalamander-Nachweise in Deutschland seit dem Jahr 2000 kartieren. Welche Filter würden Sie bereits im GBIF-Portal setzen? Welche Qualitätsprüfungen müssten nach dem Download trotzdem noch erfolgen?
-
-### 3. Aussage formulieren
-
-Welche der folgenden Aussagen ist fachlich angemessener? Begründen Sie.
-
-1. „Die Karte zeigt, wo der Feuersalamander in Deutschland lebt.“
-2. „Die Karte zeigt die in der verwendeten GBIF-Auswahl dokumentierten Nachweise des Feuersalamanders.“
-
-<!-- Lösungshinweise für Lehrende:
-Übung 1:
-- Antwort hängt vom ausgewählten Record ab; entscheidend ist die vollständige Quellen- und Qualitätsprüfung.
-
-Übung 2:
-- mögliche Portalfilter: Taxon, Land Deutschland, Jahr ab 2000, Koordinaten vorhanden, gegebenenfalls Präsenzstatus und räumliche Issues.
-- zusätzliche Prüfung: Plausibilität der Position, Koordinatenunsicherheit, Dubletten, taxonomische Bestimmung, Basis of Record, zeitliche Vollständigkeit, sensible/generalisierten Daten und räumlicher Beobachtungsbias.
-
-Übung 3:
-- Aussage 2 ist angemessener, da die Records Nachweise aus einer gefilterten, heterogenen und räumlich verzerrten Datengrundlage darstellen.
--->
+Die Meldung stammt aus dem oben genannten Datensatz von NABU&#124;naturgucker. Für das Protokoll sind Datensatz-DOI, Lizenz, Abrufdatum und die eigene Auswahl wichtig. Die [QGIS-Anleitung]({{ '/unit11/unit11-03_punkte_qgis.html' | relative_url }}) zeigt den gesamten Weg.
 
 ## Zusammenfassung
 
@@ -281,24 +254,3 @@ Welche der folgenden Aussagen ist fachlich angemessener? Begründen Sie.
 * [GBIF Citation Guidelines](https://www.gbif.org/citation-guidelines)
 * [GBIF: Occurrence issues and flags](https://techdocs.gbif.org/en/data-use/occurrence-issues-and-flags)
 * [GBIF: Download formats](https://techdocs.gbif.org/en/data-use/download-formats)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Vor Durchführung zwingend ergänzen:
-- tatsächliche GBIF-Filter
-- Download-Datum und DOI
-- Dateiname und gegebenenfalls entpackte Teildatei
-- Lizenz- und Zitationsdateien des Downloads
-- Entscheidung, ob Deutschland oder ein kleineres Untersuchungsgebiet verwendet wird
-
-Didaktische Hinweise:
-- Zuerst einzelne Records öffnen, erst danach die große Punktwolke zeigen.
-- basisOfRecord an zwei unterschiedlichen Beispielen vergleichen.
-- einen Record mit Issue und einen ohne Issue gegenüberstellen.
-- einen Punkt mit hoher coordinateUncertaintyInMeters diskutieren.
-- dynamische Recordzahl nicht fest in den Text schreiben.
-
-Anschluss an unit11-03_punkte_qgis.md:
-- Wie wird aus der tabellarischen GBIF-Auswahl ein korrekt referenzierter, geprüfter und dauerhaft gespeicherter Punktlayer in QGIS?
--->

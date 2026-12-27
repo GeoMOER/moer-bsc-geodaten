@@ -8,8 +8,6 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Punktdaten als ersten konkreten Geometrietyp des Vektormodells einführen. -->
-
 ## Ein Ort als Punkt
 
 Ein **Punkt** ist die einfachste Geometrie des Vektormodells. Er beschreibt eine einzelne Position durch Koordinaten. In einer Karte kann ein Punkt beispielsweise eine Messstation, einen Fundort oder eine Haltestelle repräsentieren.
@@ -60,16 +58,7 @@ Ein Punktfeature verbindet eine Geometrie mit Sachdaten:
 * Die **Geometrie** enthält die räumliche Position.
 * Die **Attribute** beschreiben das Feature oder die zugrunde liegende Beobachtung.
 
-Eine vereinfachte Tabelle mit Artenbeobachtungen könnte so aussehen:
-
-| observation_id | species | event_date | longitude | latitude | observer |
-|---|---|---|---:|---:|---|
-| obs_001 | Salamandra salamandra | 2026-04-18 | 8.77 | 50.81 | Person A |
-| obs_002 | Salamandra salamandra | 2026-05-02 | 9.49 | 51.31 | Person B |
-
-Aus `longitude` und `latitude` kann eine GIS-Software die Punktgeometrie erzeugen. Die übrigen Spalten werden als Attribute übernommen.
-
-<!-- Beispieldaten sind didaktisch und vor Veröffentlichung gegebenenfalls durch reale, lizenzkonforme Daten ersetzen. -->
+Beim Nachweis vom 10.04.2012 im Marburger Übungspaket erzeugt QGIS die Geometrie aus `decimalLongitude` und `decimalLatitude`. Art, Datum und Kennung beschreiben den Nachweis. Die beiden ursprünglichen Koordinatenspalten bleiben ebenfalls als Attribute erhalten.
 
 ## Eine Zeile – ein Feature
 
@@ -194,43 +183,21 @@ Ob ein Objekt sinnvoll als Punkt dargestellt wird, hängt vom Maßstab ab. Eine 
 
 Auch die Symbolgröße verändert sich beim Zoomen nicht zwingend wie ein reales Objekt. Ein großes Punktsymbol dient häufig nur der Lesbarkeit. Es darf nicht als räumliche Ausdehnung der Beobachtung interpretiert werden.
 
-## Kurze Übung
+<a id="kurze-übung"></a>
+<a id="1-ist-ein-punkt-geeignet"></a>
+<a id="2-beobachtungen-beurteilen"></a>
+<a id="3-aussage-einer-punktkarte"></a>
 
-### 1. Ist ein Punkt geeignet?
+## Ein Ort, zwei Meldungen
 
-Entscheiden Sie für jede Fragestellung, ob ein Punktmodell geeignet ist:
+Im Kursdatensatz von NABU&#124;naturgucker über GBIF ([Datensatz-DOI](https://doi.org/10.15468/uc1apo), CC BY 4.0) stehen unter anderem diese beiden Zeilen. Die Tabelle zeigt einen Auszug mit gekürzter Datumsangabe.
 
-1. Wo befinden sich Wetterstationen in Hessen?
-2. Wie groß sind die hessischen Naturschutzgebiete?
-3. Wo wurden Feuersalamander beobachtet?
-4. Wie verläuft die Lahn?
-5. Wo wurden Bodenproben entnommen?
+| gbifID | Datum | decimalLongitude | decimalLatitude |
+|---|---|---:|---:|
+| 5019080611 | 09.10.2019 | 8.822284 | 50.889030 |
+| 5017740591 | 06.10.2020 | 8.822284 | 50.889030 |
 
-Begründen Sie Ihre Entscheidung und nennen Sie bei ungeeigneten Beispielen einen besseren Geometrietyp.
-
-### 2. Beobachtungen beurteilen
-
-Zwei Datensätze besitzen dieselben Koordinaten und denselben Artnamen, aber unterschiedliche Beobachtungsdaten. Handelt es sich sicher um Dubletten? Welche zusätzlichen Attribute würden Sie prüfen?
-
-### 3. Aussage einer Punktkarte
-
-Formulieren Sie eine fachlich vorsichtige Bildunterschrift für eine Karte mit GBIF-Nachweisen des Feuersalamanders. Vermeiden Sie die unbelegte Aussage, die Karte zeige die vollständige Verbreitung der Art.
-
-<!-- Lösungshinweise für Lehrende:
-Übung 1:
-1. Punkt geeignet.
-2. Polygon erforderlich, wenn Flächen berechnet werden sollen.
-3. Punkt geeignet für einzelne Nachweise.
-4. Linie geeignet; bei detaillierter Betrachtung kann auch ein Polygon sinnvoll sein.
-5. Punkt geeignet.
-
-Übung 2:
-- Unterschiedliche Daten können echte Wiederholungsbeobachtungen sein.
-- Zu prüfen sind unter anderem occurrenceID/gbifID, Uhrzeit, Beobachter, Datensatz, Grundlage des Nachweises und Erfassungsmethode.
-
-Übung 3, Beispiel:
-- „In GBIF dokumentierte Nachweise von Salamandra salamandra im ausgewählten Zeitraum; Punktdichte beschreibt sowohl Vorkommen als auch Erfassungs- und Meldeaktivität.“
--->
+QGIS erzeugt zwei Punktfeatures. Bei gleicher Darstellung sehen Sie ein Symbol. Die Datumsangaben unterscheiden sich. Allein nach den Koordinaten zu löschen würde einen Nachweis entfernen. Für die Prüfung möglicher Dubletten vergleichen Sie auch Kennung, Datum und Ursprung der Meldung.
 
 ## Zusammenfassung
 
@@ -241,21 +208,3 @@ Formulieren Sie eine fachlich vorsichtige Bildunterschrift für eine Karte mit G
 * Viele Dezimalstellen bedeuten nicht automatisch eine hohe räumliche Genauigkeit.
 * Zeit, Erhebungsmethode, Datenquelle und eindeutige IDs sind für die Interpretation von Beobachtungspunkten wichtig.
 * Punktkarten mit Nachweisen zeigen nicht automatisch die vollständige Verbreitung oder Abwesenheit einer Art.
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Mögliche Abbildungen:
-- reales Objekt → Datensatz → Punktfeature → Kartensymbol
-- Tabelle mit Koordinaten → Punktlayer
-- große und kleine Symbolgröße bei identischer Punktgeometrie
-- Beobachtungsdichte entlang von Städten und Wegen als Beispiel für Erfassungsbias
-
-Didaktisch wichtig:
-- numerische Präzision und tatsächliche Positionsgenauigkeit unterscheiden
-- wiederholte Beobachtung und Dublette nicht gleichsetzen
-- Punktdichte nicht vorschnell biologisch interpretieren
-
-Anschluss an unit11-02_gbif.md:
-- Wie sehen reale Biodiversitätsbeobachtungen aus, welche Felder stellt GBIF bereit und welche Qualitätsinformationen müssen berücksichtigt werden?
--->

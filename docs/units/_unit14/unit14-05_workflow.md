@@ -8,22 +8,20 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Die bisher einzeln erlernten Schritte zu einem vollständigen, nachvollziehbaren Geo-Workflow verbinden. -->
-
 ## Der vollständige Workflow
 
-Diese Seite bündelt den gesamten Arbeitsweg als Nachschlagewerk. In der 90-Minuten-Sitzung wiederholen wir die Analysen aus Units 11–13 nicht. Wir verwenden das [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) und das Projekt `unit14_start.qgz`. Darin liegen die 35 Nachweise mit gültiger Höhe bereits als Ersatzdaten vor. Die folgenden ausführlichen Schritte dienen auch der freiwilligen Vertiefung und eigenen Weiterarbeit.
+Diese Seite verbindet die [Klassifizierung]({{ '/unit14/unit14-02_klassifizierung.html' | relative_url }}) mit dem [Kartenlayout]({{ '/unit14/unit14-03_kartenlayout.html' | relative_url }}). Die vorbereitete Arbeitsgrundlage umfasst die 35 Meldungen mit gültiger Höhe aus Unit 13. Die vier FFH-Treffer aus Unit 12 beantworten eine eigenständige Frage.
 
 ### Verbindlicher Weg in der gemeinsamen Sitzung
 
 1. `unit14_start.qgz` öffnen und als `unit14_abschluss.qgz` speichern,
 2. die beiden vorbereiteten Klassifizierungen vergleichen und eine Methode mit fünf Klassen umsetzen,
-3. Titel und Legende im vorhandenen Layout überarbeiten sowie Kartenausschnitt, Maßstab und Quellen kontrollieren,
+3. Titel, Methodenangabe und Legende im vorhandenen Layout überarbeiten sowie Kartenausschnitt, Maßstab und Quellen kontrollieren,
 4. `abschlusskarte_unit14.pdf` und `abschlusskarte_unit14.png` (150 dpi) exportieren und öffnen,
-5. im Partnercheck eine wichtige Verbesserung übernehmen und den betroffenen Export erneuern und
+5. im Partnercheck eine wichtige Verbesserung übernehmen und beide Exporte erneuern und prüfen und
 6. Klassifizierung, Quellen und eine Aussagegrenze in der Textdatei `documentation/unit14.txt` festhalten.
 
-Die Schritte 1–7 des vollständigen Workflows unten beschreiben, wie die vorbereiteten Eingangsdaten entstanden sind. Ihre eigenständige Wiederholung sowie ein neu angelegtes Kartenlayout sind Vertiefung.
+**Freiwillige Vertiefung.** Der ausführliche Weg unten dient als Nachschlagewerk. Die Analysen aus Units 11 bis 13, ein neues Projekt und ein eigenes Layout sind für die Sitzung bereits vorbereitet.
 
 In den vorherigen Units haben wir einzelne Bestandteile räumlicher Datenarbeit kennengelernt:
 
@@ -48,7 +46,7 @@ Das Ziel ist nicht, jeden verfügbaren Layer zu verwenden. Das Ziel ist eine nac
 
 Unsere Leitfrage lautet:
 
-> **Wie verteilen sich die dokumentierten Beobachtungen einer Art im Untersuchungsgebiet, und in welchen Höhenlagen liegen sie?**
+> **Wo liegen die dokumentierten Feuersalamandernachweise bei Marburg und welche Geländehöhen sind ihnen zugeordnet?**
 
 Diese Formulierung ist bewusst vorsichtig:
 
@@ -93,15 +91,15 @@ Verwenden Sie eine vollständige Projektstruktur:
 ```text
 marburg_geodaten/
   data_raw/
-  data_intermediate/
+  ersatz/
   data_output/
   documentation/
   figures/
-  unit14_workflow.qgz
+  unit14_vertiefung.qgz
 ```
 
 * `data_raw/`: unveränderte Eingangsdaten,
-* `data_intermediate/`: geprüfte oder bearbeitete Zwischenergebnisse,
+* `ersatz/` enthält die vorbereiteten Vergleichsdaten,
 * `data_output/`: finale Datenprodukte,
 * `documentation/`: Quellen, Metadaten und Arbeitsschritte,
 * `figures/`: exportierte Karten.
@@ -110,7 +108,7 @@ Verändern Sie die Originaldaten nicht direkt.
 
 ## 4. Dateninventar erstellen
 
-Verbindlicher Eingang für die Hauptinformation ist `unit13_results.gpkg/gbif_mit_hoehe` mit dem numerischen Feld `hoehe_m`. Falls Sie den Ersatzlayer verwenden, muss er dasselbe Schema besitzen.
+Wenn Sie den Weg selbst rekonstruieren, verwenden Sie `unit13_results.gpkg/gbif_mit_hoehe` mit dem numerischen Feld `hoehe_m`. Falls Sie den Ersatzlayer verwenden, muss er dasselbe Schema besitzen.
 
 Dokumentieren Sie alle tatsächlich verwendeten Daten:
 
@@ -133,7 +131,7 @@ Prüfen Sie für jeden Layer:
 ## 5. QGIS-Projekt einrichten
 
 1. Erstellen Sie ein neues QGIS-Projekt.
-2. Speichern Sie es als `unit14_workflow.qgz`.
+2. Speichern Sie es als `unit14_vertiefung.qgz`.
 3. Stellen Sie das seit Unit 10 verwendete Projekt-CRS ein: **`EPSG:25832`**.
 4. Verwenden Sie relative Datenpfade, damit der gesamte Arbeitsordner verschoben werden kann.
 5. Laden Sie zunächst nur die notwendigen Layer.
@@ -336,6 +334,8 @@ Führen Sie vor Abschluss vier getrennte Prüfungen durch:
 
 ## Peer-Check
 
+Kontrollieren Sie am Export besonders die Übereinstimmung von Methodenangabe, fünf Legendeneinträgen und Karte. Die 35 Zeilen liegen an 34 Positionen. 21 weitere Meldungen fehlen wegen unbekannter Höhe. Stimmen diese Angaben mit dem Protokoll überein?
+
 Tauschen Sie die exportierte Karte mit einer anderen Person. Ohne zusätzliche Erklärung beantwortet diese:
 
 1. Was ist die Hauptaussage der Karte?
@@ -344,7 +344,7 @@ Tauschen Sie die exportierte Karte mit einer anderen Person. Ohne zusätzliche E
 4. Woher stammen die Daten?
 5. Was ist unklar oder schwer lesbar?
 
-Überarbeiten Sie die Karte anhand der Rückmeldung, wenn die beabsichtigte Aussage nicht erkennbar ist.
+Übernehmen Sie eine begründete Verbesserung aus der Rückmeldung. Speichern Sie die Arbeitskopie, exportieren Sie PDF und PNG erneut und prüfen Sie die Änderung in beiden Dateien.
 
 ## Zusammenfassung
 
@@ -362,22 +362,3 @@ Tauschen Sie die exportierte Karte mit einer anderen Person. Ohne zusätzliche E
 * [QGIS-Dokumentation: Vektorsymbolisierung](https://docs.qgis.org/latest/en/docs/user_manual/working_with_vector/vector_properties.html)
 * [QGIS-Dokumentation: Drucklayout](https://docs.qgis.org/latest/en/docs/user_manual/print_layout/overview_layout.html)
 * [QGIS-Dokumentation: Kartenexport](https://docs.qgis.org/latest/en/docs/user_manual/print_layout/create_output.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-TODO Lehrende vor Durchführung:
-- finale Leitfrage, Art, Untersuchungsgebiet und Zielgruppe vorgeben.
-- Ersatzdatensätze und verbindliches Projekt-CRS bereitstellen.
-- Feldname des Höhenwertes und zulässige Datenqualitätsfilter ergänzen.
-- Seitenformat und Exportauflösung festlegen.
-- Quellenangaben für alle bereitgestellten Daten vorbereiten.
-- Musterprojekt und vollständige Musterkarte erstellen.
-- Peer-Check zeitlich in die Sitzung einplanen.
-
-Didaktisch wichtig:
-- Workflow nicht als lineare Einbahnstraße darstellen: Kontrollen können Rücksprünge erfordern.
-- nicht verlangen, alle Layer aus Units 11–13 sichtbar zu verwenden.
-- Kriterien für das Weglassen von Daten ebenso bewerten wie das Hinzufügen.
-- klare Trennung zwischen beobachtetem Muster und ökologischer Erklärung.
--->

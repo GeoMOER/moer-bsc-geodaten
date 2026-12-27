@@ -8,8 +8,6 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Zeigen, dass Klassengrenzen das sichtbare Muster und damit die Interpretation einer Karte beeinflussen. -->
-
 ## Warum Werte klassifizieren?
 
 Numerische Daten können viele unterschiedliche Werte enthalten. In einer **Klassifizierung** werden Wertebereiche zu Klassen zusammengefasst. Jede Klasse erhält anschließend ein Symbol oder eine Farbe.
@@ -220,24 +218,22 @@ Für einzelne GBIF-Punkte mit bereits abgetasteter Höhe ist keine Normalisierun
 
 ## Klassifizierung in QGIS
 
-Für das Höhenfeld des vorbereiteten Punktlayers beziehungsweise in der Vertiefung für `unit13_results.gpkg/gbif_mit_hoehe`:
+Speichern Sie `unit14_start.qgz` als `unit14_abschluss.qgz`. Verwenden Sie den Layer **Geländehöhe am Nachweisort [m]**. Das Startprojekt enthält die 35 Zeilen mit gültiger Höhe.
 
 1. Öffnen Sie **Layereigenschaften → Symbolisierung**.
 2. Wählen Sie **Abgestuft** beziehungsweise **Graduated**.
 3. Wählen Sie das verbindliche Höhenfeld `hoehe_m`.
 4. Verwenden Sie eine sequentielle Farbpalette.
 5. Stellen Sie fünf Klassen ein.
-6. Wählen Sie eine Klassifizierungsmethode.
+6. Wählen Sie **Gleiches Intervall** oder **Quantil** anhand der beiden Vergleichskarten unten.
 7. Klicken Sie auf **Klassifizieren**.
 8. Prüfen Sie Grenzen, Anzahl der Features je Klasse und Legendenbeschriftungen.
 
-Speichern Sie vor dem Vergleich gegebenenfalls Screenshots oder notieren Sie die Klassengrenzen.
-
-<!-- Lehrende: Feldname an den tatsächlichen Ergebnislayer aus Unit 13 anpassen. -->
+Bestätigen Sie mit **Anwenden**. Halten Sie Methode, Grenzen und den Grund Ihrer Wahl in `documentation/unit14.txt` fest. Speichern Sie das Projekt.
 
 ## Methoden vergleichen
 
-In der Sitzung vergleichen wir `ersatz/klassifizierung_intervalle.png` und `ersatz/klassifizierung_quantile.png` aus dem [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}). Beide zeigen dieselben 35 Nachweise mit fünf Klassen und derselben Farbpalette. Dadurch untersuchen wir gezielt den Einfluss der Methode. Anschließend setzen wir eine der beiden Methoden mit ebenfalls fünf Klassen in QGIS um; weitere Varianten gehören nicht zum Pflichtumfang.
+In der Sitzung vergleichen wir `ersatz/klassifizierung_intervalle.png` und `ersatz/klassifizierung_quantile.png` aus dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}). Beide zeigen dieselben 35 Nachweise mit fünf Klassen und derselben Farbpalette. Dadurch untersuchen wir gezielt den Einfluss der Methode. Anschließend setzen wir eine der beiden Methoden mit ebenfalls fünf Klassen in QGIS um; weitere Varianten gehören nicht zum Pflichtumfang.
 
 <style>
 .classification-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
@@ -264,29 +260,16 @@ In der Sitzung vergleichen wir `ersatz/klassifizierung_intervalle.png` und `ersa
 
 *Auf schmalen Bildschirmen stehen die Karten untereinander. Öffnen Sie eine Karte für die vollständige Größe. Beide Exporte stammen unverändert aus dem Übungspaket; Daten, Ausschnitt, Symbolgröße und Farbpalette sind identisch.*
 
-Vergleichen Sie einen Nachweis, dessen Farbe sich verändert: Hat sich seine Höhe geändert oder nur seine Zuordnung zu einer Farbklasse? Prüfen Sie dazu die beiden Legenden. Die 21 geprüften Nachweise ohne gültige Höhe sind in beiden Karten nicht dargestellt.
+### Dieselben 35 Meldungen, zwei Einteilungen
 
-Als freiwillige Vertiefung können Sie für denselben Punktlayer drei Varianten erstellen:
+| Methode | Klassengrenzen in m (gerundet) | Anzahl je Klasse von niedrig nach hoch |
+|---|---|---|
+| Gleiche Intervalle | 178,5 · 207,6 · 236,7 · 265,8 · 294,8 · 323,9 | 7 · 12 · 9 · 4 · 3 |
+| Quantile | 178,5 · 214,3 · 230,0 · 245,0 · 267,7 · 323,9 | 7 · 7 · 7 · 7 · 7 |
 
-1. gleiche Intervalle,
-2. Quantile,
-3. natürliche Unterbrechungen.
+Die erste Klasse enthält den kleinsten Wert. Ein Wert genau auf einer inneren Grenze gehört in diesen Karten zur niedrigeren Klasse. QGIS rechnet mit den ungerundeten Grenzen. Runden Sie nur die Beschriftung. Die 35 Meldungen verteilen sich auf 34 Positionen. Ermitteln Sie die Häufigkeiten aus den Zeilen der Tabelle.
 
-Dokumentieren Sie:
-
-| Methode | Klassengrenzen | Features je Klasse | sichtbare Wirkung |
-|---|---|---|---|
-| gleiche Intervalle | `[eintragen]` | `[eintragen]` | `[eintragen]` |
-| Quantile | `[eintragen]` | `[eintragen]` | `[eintragen]` |
-| natürliche Unterbrechungen | `[eintragen]` | `[eintragen]` | `[eintragen]` |
-
-Beantworten Sie:
-
-1. Bei welcher Methode sind die Klassen ähnlich stark besetzt?
-2. Bei welcher Methode sind die Wertebereiche gleich breit?
-3. Welche Methode erzeugt die auffälligsten räumlichen Gruppen?
-4. Welche Variante beantwortet die Leitfrage am verständlichsten?
-5. Welche Einschränkung besitzt Ihre bevorzugte Variante?
+**Entscheidungshilfe.** Gleiche Intervalle zeigen gleich große Höhenschritte von rund 29,1 m. Für den Vergleich der Rangpositionen eignen sich Quantile. Gleiche Werte an einer Grenze können eine gleichmäßige Aufteilung verhindern. Die 21 Meldungen ohne gültige Höhe bleiben bei beiden Methoden außen vor.
 
 ## Vergleichbarkeit sichern
 
@@ -330,23 +313,11 @@ Damit bleibt nachvollziehbar, wie das sichtbare Muster erzeugt wurde.
 | leere oder fast leere Klassen | Legende enthält wenig Information | Grenzen und Methode prüfen |
 | NoData wird mitklassifiziert | ungültige Werte erscheinen als Klasse | fehlende Werte korrekt behandeln |
 
-## Kurze Übung
+<a id="kurze-übung"></a>
 
-Eine Höhenverteilung enthält viele Beobachtungen zwischen 180 und 260 Metern, wenige zwischen 260 und 400 Metern und einen Punkt bei 620 Metern.
+## Am Marburger Beispiel
 
-1. Wie könnte der einzelne hohe Wert gleiche Intervalle beeinflussen?
-2. Wie würden Quantile mit der ungleichen Verteilung umgehen?
-3. Warum könnten natürliche Unterbrechungen eine eigene hohe Klasse erzeugen?
-4. Welche Methode würden Sie für eine einmalige Übersicht wählen?
-5. Welche Methode wäre sinnvoll, wenn dieselben Höhenklassen für mehrere Arten verglichen werden sollen?
-
-<!-- Lösungshinweise für Lehrende:
-- keine einzelne Methode ist immer richtig; Begründung zählt.
-- gleicher Intervallbereich kann in oberen Klassen sehr wenige Features enthalten.
-- Quantile verteilen Features ungefähr gleich, erzeugen aber ungleiche Wertebereiche.
-- Natural Breaks kann die Lücke vor dem Extremwert aufgreifen.
-- für mehrere Arten sind gemeinsame manuelle oder gleiche fachliche Grenzen häufig besser vergleichbar.
--->
+Eine Meldung auf 291,8 m gehört bei gleichen Intervallen in Klasse 4 und bei Quantilen in Klasse 5. Die beiden Farben zeigen unterschiedliche Klassengrenzen. Der gespeicherte Höhenwert bleibt gleich.
 
 ## Zusammenfassung
 
@@ -364,20 +335,3 @@ Eine Höhenverteilung enthält viele Beobachtungen zwischen 180 und 260 Metern, 
 * [QGIS-Dokumentation: Vektorsymbolisierung](https://docs.qgis.org/latest/en/docs/user_manual/working_with_vector/vector_properties.html)
 * [QGIS-Übung: Klassifizierung](https://docs.qgis.org/latest/en/docs/training_manual/vector_classification/classification.html)
 * [QGIS-Dokumentation: Rasterklassifizierung und Farbverläufe](https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_properties.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Mögliche Abbildungen:
-- derselbe Punktdatensatz mit gleichen Intervallen, Quantilen und Natural Breaks
-- Histogramm mit eingezeichneten Klassengrenzen
-- Beispiel für eindeutige und überlappende Klassenbeschriftungen
-- Vergleichskarten mit identischen versus neu berechneten Grenzen
-
-Didaktisch wichtig:
-- nicht nach der einen „richtigen“ technischen Methode suchen lassen.
-- jede Wahl an Frage, Verteilung und Vergleichsziel binden.
-- Natural Breaks nicht als Entdeckung fachlich realer Gruppen darstellen.
-- bei Punkt-Höhenwerten Farbe bevorzugen; Größenvariation optional vergleichen.
-- für die Abschlussaufgabe mindestens zwei Methoden vergleichen, aber nur eine begründet verwenden.
--->

@@ -8,8 +8,6 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Von der QGIS-Kartenansicht zum zielgerichteten, exportierbaren Kartenlayout. -->
-
 > **Verbindlicher Praxisweg:** Die [QGIS-Kurzcheckliste für Unit 14]({{ '/material/qgis-kernpfade.html#unit14' | relative_url }}) bündelt Arbeitskopie, Klassifikationsvergleich, Layoutkontrolle, Export und Partnercheck. Das neue Anlegen eines Layouts bleibt Vertiefung.
 
 ## Kartenansicht und Kartenlayout
@@ -63,11 +61,17 @@ Unnötige Layer sollten nicht allein deshalb sichtbar bleiben, weil sie im Proje
 
 ## Vorbereitetes Drucklayout verwenden
 
-Für die gemeinsame Sitzung öffnen Sie `unit14_start.qgz` aus dem [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}) und speichern sofort eine Arbeitskopie als `unit14_abschluss.qgz` im selben Hauptordner. Öffnen Sie darin das vorhandene Layout `abschlusskarte_unit14`. Es verwendet die vorbereitete Auswahl mit gültigen Höhenwerten aus `ersatz/unit14_results.gpkg`.
+Für die gemeinsame Sitzung öffnen Sie `unit14_start.qgz` aus dem [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) und speichern sofort eine Arbeitskopie als `unit14_abschluss.qgz` im selben Hauptordner. Das vorhandene Layout `abschlusskarte_unit14` verwendet die vorbereitete Auswahl mit gültigen Höhenwerten aus `ersatz/unit14_results.gpkg`.
 
-Verändern Sie in der Sitzung die Klassifizierung, den Titel und die Legende. Kontrollieren Sie Kartenausschnitt, Maßstab und Quellen und korrigieren Sie diese nur, wenn Sie einen konkreten Fehler feststellen. Fügen Sie keine weiteren Layer oder Layoutelemente hinzu. So bleibt genügend Zeit, beide Exporte zu prüfen und eine Rückmeldung einzuarbeiten.
+1. Öffnen Sie nach der [Klassifizierung]({{ '/unit14/unit14-02_klassifizierung.html' | relative_url }}#klassifizierung-in-qgis) über **Projekt → Layouts** das Layout `abschlusskarte_unit14`. Es ist bereits im A4-Querformat eingerichtet.
+2. Wählen Sie den Titel an. Ändern Sie unter **Elementeigenschaften** den Text, etwa in „Feuersalamandernachweise bei Marburg nach Geländehöhe“. Prüfen Sie, ob der Titel in den Rahmen passt.
+3. Das Textfeld **Klassifizierung wählen und begründen** ist unabhängig von der Legende. Ersetzen Sie es durch „Gleiche Intervalle · 5 Klassen“ oder „Quantile · 5 Klassen“, passend zu Ihrer tatsächlich gewählten Methode.
+4. Wählen Sie die Legende an. Prüfen Sie unter **Elementeigenschaften → Legendenelemente** die fünf Farben und Grenzen. Falls noch das einfache Symbol erscheint, aktualisieren Sie den Eintrag des Punktlayers. Behalten Sie nur den Höhenlayer in der Legende. Geben Sie ihm eine lesbare Bezeichnung mit der Einheit m.
+5. Kontrollieren Sie Ausschnitt, Maßstabsbalken, Quellenblock und die Hinweise auf 35 dargestellte und 21 ausgelassene Nachweise. Speichern Sie die Arbeitskopie.
 
-Die Verwendung eigener Ergebnisse ist freiwillige Vertiefung: Wählen Sie im Layer `unit13_results.gpkg/gbif_mit_hoehe` zunächst `"hoehe_m" IS NOT NULL` aus und exportieren Sie nur diese Auswahl nach `data_output/unit14_results.gpkg` als `gbif_mit_hoehe_final`. Ersetzen Sie dann die Datenquelle des vorbereiteten Punktlayers durch diesen Layer und prüfen Sie Karte, Legende und die angegebenen Recordzahlen. Der ursprüngliche Unit-13-Layer mit den fehlenden Werten bleibt erhalten.
+[Weiter zum Export](#export)
+
+**Freiwillige Vertiefung mit eigenen Ergebnissen.** Wählen Sie im Layer `unit13_results.gpkg/gbif_mit_hoehe` zunächst `"hoehe_m" IS NOT NULL` aus und exportieren Sie nur diese Auswahl nach `data_output/unit14_results.gpkg` als `gbif_mit_hoehe_final`. Ersetzen Sie dann die Datenquelle des vorbereiteten Punktlayers durch diesen Layer und prüfen Sie Karte, Legende und die angegebenen Recordzahlen. Der ursprüngliche Unit-13-Layer mit den fehlenden Werten bleibt erhalten.
 
 <a id="neues-drucklayout-anlegen"></a>
 
@@ -137,15 +141,7 @@ Die Legende erklärt Symbole, Farben und Klassen. Sie sollte nur Inhalte enthalt
 * Reihenfolge an die Kartenlogik anpassen und
 * unnötige Überschriften vermeiden.
 
-Beispiel:
-
-```text
-Beobachtungen nach Geländehöhe
-  150 bis unter 250 m
-  250 bis unter 350 m
-  350 bis unter 450 m
-  ab 450 m
-```
+Für die Karte mit gleichen Intervallen beginnt die Legende beispielsweise mit „178,5 bis 207,6 m“ und „über 207,6 bis 236,7 m“. Die Beschriftung ist gerundet.
 
 Die Legende soll die tatsächliche Symbolisierung exakt wiedergeben.
 
@@ -215,6 +211,14 @@ Das verwendete CRS kann in der Quellen- oder Methodenangabe genannt werden, beso
 * die Projektion die sichtbare Form deutlich beeinflusst.
 
 Ein EPSG-Code allein ist für viele Zielgruppen wenig verständlich. Kombinieren Sie ihn gegebenenfalls mit dem Namen des Koordinatenreferenzsystems.
+
+### Freiwilliger Vergleich mit Unit 09
+
+Eine modellierte Wegkreuzung bei 8,77° Ost und 50,81° Nord hat zwei je 50 m lange Schenkel mit den Anfangsrichtungen 45° und 135° gegen geografisch Nord. Der Ausgangswinkel ist 90°. Welches Gitter bewahrt ihn?
+
+![Gleiche modellierte Kreuzung bei Marburg. Im UTM-Gitter beträgt der Winkel rund 90 Grad, in der flächentreuen Vergleichsprojektion 56,2 Grad.]({{ '/assets/images/unit14/wegkreuzung.svg' | relative_url }})
+
+Das lokale UTM-Gitter erhält den Winkel hier praktisch vollständig. Im flächentreuen Gitter EPSG:6933 ergibt sich in der Karte ein Winkel von rund 56,2°. Die Aussage zur Winkeltreue gilt lokal an der Kreuzung. Sie garantiert keine unverzerrten Flächen oder Strecken über das ganze Kartenblatt.
 
 ## Koordinatengitter und Übersichtskarte
 
@@ -291,14 +295,14 @@ Geeignet für:
 
 Exportieren Sie das PNG in der gemeinsamen Sitzung mit **150 dpi**. Das genügt für Bildschirmdarstellung und hält den Export zügig. Für eine spätere druckfähige Ausgabe können beispielsweise **300 dpi** sinnvoll sein.
 
-Exportieren Sie die Abschlusskarte beispielsweise als:
+Wählen Sie im Layout **Als PDF exportieren** und danach **Als Bild exportieren** mit dem Dateityp PNG. Verwenden Sie diese beiden Pfade im Arbeitsordner.
 
 ```text
 figures/abschlusskarte_unit14.pdf
 figures/abschlusskarte_unit14.png
 ```
 
-Öffnen und prüfen Sie beide exportierten Dateien. Ein erfolgreicher Export bedeutet nicht automatisch, dass Schrift, Legende und Farben lesbar sind.
+Öffnen Sie beide Dateien außerhalb von QGIS in der vorgesehenen Größe. Lassen Sie eine zweite Person ohne Erklärung eine Punktfarbe deuten und Methode, Einheit und Auslassungen nennen. Übernehmen Sie eine begründete Korrektur. Speichern Sie die Arbeitskopie, exportieren und öffnen Sie beide Dateien erneut. Halten Sie die Änderung und eine Aussagegrenze in `documentation/unit14.txt` fest. [Vollständiger Workflow und Qualitätskontrolle]({{ '/unit14/unit14-05_workflow.html' | relative_url }})
 
 ## Häufige Probleme
 
@@ -313,25 +317,11 @@ figures/abschlusskarte_unit14.png
 | Schrift erst beim Zoomen lesbar | Karte funktioniert in Ausgabegröße nicht | tatsächliche Größe prüfen |
 | Export wird nicht geöffnet | abgeschnittene oder fehlende Elemente bleiben unbemerkt | Exportdatei kontrollieren |
 
-## Kurze Übung
+<a id="kurze-übung"></a>
 
-Überarbeiten Sie das vorbereitete A4-Layout mit:
+## Am Marburger Beispiel
 
-* einem Kartenelement,
-* einem aussagekräftigen Titel,
-* einer überarbeiteten Legende,
-* einem Maßstabsbalken,
-* einer Quellenangabe.
-
-Titel und Legende werden aktiv verändert. Kartenelement, Maßstabsbalken und Quellenangabe werden anhand der Leitfrage kontrolliert. Das Hinzufügen eines Nordpfeils oder weiterer Elemente gehört zur freiwilligen Vertiefung.
-
-Beantworten Sie anschließend:
-
-1. Welche Information soll zuerst auffallen?
-2. Welches Element haben Sie bewusst weggelassen?
-3. Ist jede Legendenposition zum Verständnis nötig?
-4. Sind Datenquelle, Einheit und Datenstand erkennbar?
-5. Bleibt die Karte in der exportierten Größe lesbar?
+Steht über fünf gleich breiten Wertebereichen noch „Quantile“, führt die Karte in die Irre. Vergleichen Sie den Text mit der gewählten Methode und den tatsächlichen Grenzen. Korrigieren Sie das Layout, speichern Sie das Projekt und prüfen Sie beide neuen Dateien.
 
 ## Zusammenfassung
 
@@ -349,27 +339,3 @@ Beantworten Sie anschließend:
 * [QGIS-Dokumentation: Legenden im Drucklayout](https://docs.qgis.org/latest/en/docs/user_manual/print_layout/layout_items/layout_legend.html)
 * [QGIS-Dokumentation: Maßstabsbalken](https://docs.qgis.org/latest/en/docs/user_manual/print_layout/layout_items/layout_scale_bar.html)
 * [QGIS-Dokumentation: Karten exportieren](https://docs.qgis.org/latest/en/docs/user_manual/print_layout/create_output.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Mögliche Abbildungen:
-- Kartenansicht und fertiges Drucklayout nebeneinander
-- automatische und fachlich überarbeitete Legende
-- überladenes und reduziertes Layout
-- Beispiel für visuelle Hierarchie und Weißraum
-- Exportkontrolle bei 100 Prozent Ansicht
-
-Didaktisch wichtig:
-- Kartenelemente nicht als starre Pflichtliste lehren.
-- Legende immer aktiv überarbeiten lassen.
-- Titel muss Beobachtungen statt vollständiger Artverbreitung benennen.
-- Quellenangabe bereits im Template verbindlich vorsehen.
-- Kartenexport im Unterricht tatsächlich öffnen und prüfen lassen.
-
-TODO Lehrende vor Durchführung:
-- Seitenformat, Ausrichtung und gewünschte Exportauflösung festlegen.
-- verbindliche Quellenformulierung für die bereitgestellten Daten vorbereiten.
-- Musterlayout mit finalen Layernamen und Klassen erstellen.
-- prüfen, ob PDF, PNG oder beide Formate abgegeben werden sollen.
--->

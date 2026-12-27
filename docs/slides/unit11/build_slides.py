@@ -23,8 +23,6 @@ FB19 = ROOT/'slides/Vorlagen/fb19-praesentationsvorlage_16-9-format.pot'
 FB19_IMAGE = OUT/'assets/fb19-marburg-europa.png'
 PACKAGE = ROOT/'assets/data/marburg/marburg_geodaten.zip'
 COURSE = 'https://geomoer.github.io/moer-bsc-geodaten/unit11/'
-QDOC = 'https://docs.qgis.org/3.44/de/docs/user_manual/'
-GBIF = 'https://www.gbif.org/'
 DATASET = 'https://doi.org/10.15468/uc1apo'
 RECORDS = []
 
@@ -41,7 +39,7 @@ hyperlink, picture = base.hyperlink, base.picture
 band, card, steps, table = base.band, base.card, base.steps, base.table
 
 
-def slide(title, section, start, end, notes, source='', reserve=False, kind='content'):
+def slide(title, section, notes, source='', kind='content'):
     n = len(RECORDS) + 1
     pages = DOC.getDrawPages()
     page = pages.getByIndex(0) if n == 1 else pages.insertNewByIndex(n - 1)
@@ -55,15 +53,11 @@ def slide(title, section, start, end, notes, source='', reserve=False, kind='con
     page.Name = f'{n:02d} {title}'
     if kind == 'content':
         text(page, 100, 48, 1400, 114, title, 34, bold=True)
-        text(page, 100, 173, 1400, 30, section.upper(), 12, TEAL, True)
+        text(page, 100, 173, 1400, 30, section, 12, TEAL, True)
         text(page, 100, 852, 1100, 30,
              'Universität Marburg | Fachbereich 19 · Geographie | Geodaten · Unit 11', 10, MUTED)
         text(page, 1512, 850, 42, 25, str(n), 10, INK, False, 'CENTER')
-    timing = ('Reserve; nicht zusätzlich in die 90 Minuten einplanen.' if reserve else
-              'Titelfolie vor dem Einstieg zeigen.' if kind == 'title' else
-              'Abschluss nach der Nachbereitung; kein zusätzlicher Zeitblock.' if kind == 'closing' else
-              f'Zeitfenster: Minute {start}–{end} ({end-start} Minuten).')
-    note_text = timing + '\n\n' + notes
+    note_text = notes
     if source:
         note_text += '\n\nQuellen / Anschluss an die HTML-Lernumgebung:\n' + source
     notes_page = page.getNotesPage()
@@ -71,310 +65,231 @@ def slide(title, section, start, end, notes, source='', reserve=False, kind='con
         shape = notes_page.getByIndex(i)
         if shape.ShapeType == 'com.sun.star.presentation.NotesShape':
             shape.String = note_text
-    RECORDS.append(dict(number=n, title=title, section=section, start=start, end=end,
-                        reserve=reserve, kind=kind, notes=note_text))
+    RECORDS.append(dict(number=n, title=title, notes=note_text))
     return page
 
 
-def build():
-    overview = COURSE+'unit11-00_overview.html'
-    points = COURSE+'unit11-01_punktdaten.html'
-    gbif = COURSE+'unit11-02_gbif.html'
-    qgis = COURSE+'unit11-03_punkte_qgis.html'
-    assignment = COURSE+'unit11-04_assignment.html'
-    core = 'https://geomoer.github.io/moer-bsc-geodaten/material/qgis-kernpfade.html#unit11'
+def plot_points(p, x, y, side):
+    """Use the projected coordinates of the checked classroom layer at equal scale."""
+    import sqlite3
+    import struct
+    with ZipFile(PACKAGE) as z:
+        data = z.read('marburg_geodaten/ersatz/unit11_results.gpkg')
+    db = sqlite3.connect(':memory:')
+    db.deserialize(data)
+    geometries = db.execute('SELECT geom FROM gbif_checked').fetchall()
+    db.close()
+    # GeoPackage header without envelope, then little-endian WKB Point.
+    assert all(g[:4] == b'GP\x00\x01' and struct.unpack_from('<II', g, 4) == (25832, 257)
+               for g, in geometries)
+    points = [struct.unpack_from('<dd', g, 13) for g, in geometries]
+    assert len(points) == 56 and len(set(points)) == 45
+    box(p, x, y, side, side, PALE, TEAL)
+    for k in range(1, 4):
+        d = side * k / 4
+        line(p, x+d, y, x+d, y+side, GRID, 20)
+        line(p, x, y+d, x+side, y+d, GRID, 20)
+    for east, north in points:
+        px = x + (east-474000) / 20000 * side
+        py = y + (5639000-north) / 20000 * side
+        box(p, px-6, py-6, 12, 12, TEAL, ellipse=True)
+    text(p, x, y+side+10, side+100, 50, 'Norden oben · Gitterweite 5 km', 17, MUTED)
 
-    p = slide('Punktdaten, GBIF und Datenqualität', 'Unit 11', 0, 0,
-        'Titelfolie beim Ankommen zeigen. Die Sitzung ist für 90 Minuten mit 100–150 Bachelor- und Lehramtsstudierenden ausgelegt. '
-        'Vorbereitendes Lesen wird nicht vorausgesetzt. QGIS 3.44.15 und das vollständig entpackte Marburger Übungspaket müssen vor Sitzungsbeginn verfügbar sein. '
-        'Alle Studierenden bearbeiten denselben Kernpfad. Die Folien unterscheiden bewusst Nachweis, Punktgeometrie und Verbreitung.', TEMPLATE.name, kind='title')
+
+def build():
+    overview = COURSE + 'unit11-00_overview.html'
+    points = COURSE + 'unit11-01_punktdaten.html'
+    gbif = COURSE + 'unit11-02_gbif.html'
+    practice = COURSE + 'unit11-03_punkte_qgis.html'
+    assignment = COURSE + 'unit11-04_assignment.html'
+    site = COURSE.removesuffix('unit11/')
+    core = site + 'material/qgis-kernpfade.html#unit11'
+    media = ROOT/'assets/images/unit11'
+    credit = 'NABU|naturgucker über GBIF · 08.09.2026 · CC BY 4.0 · doi:10.15468/uc1apo'
+    data = gbif + '\n' + credit + '\n' + DATASET
+    previous = site + 'unit10/unit10-01_datenmodelle.html'
+
+    def source(p, label=credit):
+        text(p, 95, 805, 1410, 40, label, 14, MUTED)
+
+    def task(title, section, items, share, notes):
+        p = slide(title, section, notes, practice+'\n'+core)
+        for i, (heading, instruction) in enumerate(items):
+            y = 219 + 160*i
+            box(p, 85, y, 61, 61, TEAL, ellipse=True)
+            text(p, 85, y+7, 61, 48, str(i+1), 25, WHITE, True, 'CENTER')
+            text(p, 180, y, 1320, 52, heading, 27, bold=True)
+            text(p, 180, y+57, 1320, 100, instruction, 22, MUTED)
+        band(p, share, y=710, size=21)
+        hyperlink(text(p, 95, 798, 780, 42, 'Anleitung mit allen Schritten', 17, TEAL, True), practice)
+        hyperlink(text(p, 970, 798, 525, 42, 'Kurzweg · Unit 11', 17, TEAL, True), core)
+
+    p = slide('Arbeiten mit Geodaten – Punktdaten und GBIF', 'Unit 11',
+              'Von der Beobachtung des Feuersalamanders zum geprüften Punktlayer.', overview, kind='title')
     picture(p, FB19_IMAGE, 44, 350, 539, 539*135/394)
-    text(p, 625, 285, 850, 300, 'Punktdaten, GBIF\nund Datenqualität', 44, WHITE)
+    text(p, 625, 285, 850, 300, 'Arbeiten mit Geodaten\n– Punktdaten und GBIF', 36, WHITE)
     text(p, 625, 614, 840, 70, 'Unit 11', 28, WHITE)
     text(p, 625, 744, 840, 100, 'Fachbereich 19 · Geographie\nPhilipps-Universität Marburg', 19, WHITE)
 
-    p = slide('JiTT · Rückblick auf Unit 10', 'Platzhalter · vollständig austauschbar', 0, 10,
-        'VOR DEM TERMIN: Den gesamten Platzhalter durch die aktuelle JiTT-Auswertung zu Unit 10 ersetzen. '
-        'Bei Bedarf die Folie duplizieren. Nur tatsächliche, zusammengefasste und anonymisierte Rückmeldungen einsetzen. '
-        'Die gesamte Phase dauert zehn Minuten. Verständnisfragen zu Datenmodellen, Layern, Datenquellen oder CRS klären.')
-    shape = box(p, 100, 237, 1400, 545, PALE, GRID)
-    shape.Name = 'JiTT – vollständigen Block ersetzen'
-    text(p, 180, 430, 1240, 130, '[Hier den vollständigen\nJiTT-Block einfügen]', 38, TEAL, False, 'CENTER')
+    p = slide('JiTT zu Unit 10 · Rückblick', 'Offene Fragen zu Datenmodellen und QGIS',
+              'Temperaturmessungen an Station 24, Firmaneiplatz in Marburg. Ein Messort kommt in mehreren Zeilen vor.', previous)
+    table(p, ['Datum', 'Temperatur', 'Station'], [
+        ['09.07.2026', '23,65 °C', 'Firmaneiplatz'], ['10.07.2026', '22,98 °C', 'Firmaneiplatz'],
+        ['11.07.2026', '24,57 °C', 'Firmaneiplatz'], ['12.07.2026', '25,43 °C', 'Firmaneiplatz']],
+        [295, 280, 325], row_h=85, size=22)
+    card(p, 1030, 235, 480, 424, 'Station 24', 'Wie viele Messorte zeigt die Tabelle?\n\nWelche Datei braucht QGIS, um die Station anzuzeigen?', size=23)
+    band(p, 'Welche Fragen sind beim Test zu Unit 10 offen geblieben?')
 
-    p = slide('Vom Nachweis zum geprüften Punktlayer', 'Unit 11 · Orientierung', 10, 11,
-        'Den roten Faden ankündigen: Bedeutung von Punktdaten klären, den dokumentierten GBIF-Snapshot als CSV importieren, eine begründete Qualitätsregel anwenden und das Ergebnis reproduzierbar exportieren.', overview)
-    picture(p, ROOT/'assets/images/unit11/hero-unit11.jpg', 85, 225, 1430, 1430/6)
-    for x, label, body in [(85, 'Nachweis lesen', 'Record, Position und\nUnsicherheit trennen'),
-                           (570, 'Qualität prüfen', 'Regel anwenden und\nAusnahmen dokumentieren'),
-                           (1055, 'Ergebnis sichern', '56 Punkte exportieren\nund dokumentieren')]:
-        card(p, x, 495, 460, 205, label, body, size=22)
-    band(p, 'Verbindliches Ergebnis: unit11_results.gpkg · Layer gbif_checked', size=22)
+    p = slide('Vier Messungen an einem Ort', 'Rückblick · Auflösung',
+              'Die Projektdatei hält Verweise auf die Datenquellen fest. Der Ordner aus Unit 10 bleibt zusammen.', previous+'\n'+site+'material/marburg.html')
+    steps(p, [('Ein Messort', 'Die Station bleibt am Firmaneiplatz. Datum und Temperatur wechseln.'),
+              ('Ein Punktlayer', 'In data_raw/marburg_basis.gpkg liegt der Layer firmaneiplatz.'),
+              ('Ein Projekt', 'unit10_einstieg.qgz speichert die Darstellung und den Verweis auf die Datei. Beim Kopieren brauchen Sie den ganzen Ordner.')])
+    band(p, 'Was passiert, wenn jede Beobachtung einen eigenen Punkt erhält?', size=23)
 
-    p = slide('Ein Punkt ist eine Repräsentation', 'Punktdaten · Begriffe trennen', 11, 14,
-        'Die vier Ebenen nacheinander benennen. Der sichtbare Kreis auf der Karte ist nicht die räumliche Ausdehnung des Tiers. '
-        'Die Unsicherheit beschreibt die Lageangabe, nicht das Streifgebiet. Diese Trennung später beim Import wieder aufnehmen.', points+'\nBild: assets/images/unit11/punkt-beobachtung-unsicherheit.svg')
-    picture(p, ROOT/'assets/images/unit11/punkt-beobachtung-unsicherheit.svg', 485, 215, 515, 515*714/640)
-    text(p, 1115, 280, 350, 240, 'Beobachtung\n≠ Koordinate\n≠ Punktsymbol', 29, TEAL, True, 'CENTER')
-    text(p, 1115, 565, 350, 125, 'Unsicherheit\n≠ Lebensraum', 26, ORANGE, True, 'CENTER')
+    p = slide('Wo stehen wir heute im Kurs?', 'Kursfahrplan · Punktdaten',
+              'Auf die Punktdaten folgen räumliche Auswahlen mit Linien und Polygonen.', overview)
+    picture(p, media/'Overview_Unit11-14.png', 85, 215, 1040, 585)
+    box(p, 1167, 265, 8, 213, ORANGE)
+    text(p, 1195, 264, 325, 60, 'Heute · Unit 11', 24, ORANGE, True)
+    text(p, 1195, 330, 325, 166, 'Nachweise als Punkte laden und prüfen', 21, bold=True)
+    text(p, 1195, 555, 325, 55, 'Danach · Unit 12', 19, MUTED, True)
+    text(p, 1195, 616, 325, 142, 'Lage zu Schutzgebieten untersuchen', 20, MUTED)
 
-    p = slide('Ein Record ist nicht automatisch ein Tier', 'Punktdaten · Datenmodell', 14, 17,
-        'Kurze Nachbarschaftsfrage: Was könnte eine Tabellenzeile repräsentieren? Danach die Ebenen aufdecken. '
-        'Ein Occurrence Record dokumentiert einen Nachweis. Mehrere Records können dasselbe Individuum, denselben Ort oder verschiedene Ereignisse betreffen.', points)
-    for x, label, body in [(85, 'Ereignis', 'Ein Organismus wird\nerfasst oder belegt.'),
-                           (455, 'Record', 'Eine Zeile hält Angaben\nzum Nachweis fest.'),
-                           (825, 'Feature', 'Koordinaten werden als\nGeometrie interpretiert.'),
-                           (1195, 'Symbol', 'Darstellung mit Farbe\nund sichtbarer Größe.')]:
-        card(p, x, 260, 330, 330, label, body, size=21)
-    band(p, 'Prüffrage: Was ist hier gezählt – Individuen, Ereignisse oder Records?', size=22)
+    p = slide('Drei Leitfragen für Unit 11', 'Orientierung · Vom Fund zur Karte',
+              'Die drei Leitfragen verbinden Beobachtung, Auswahl und Speicherung.', overview)
+    steps(p, [('Was stellt ein Punkt auf der Karte dar?', ''),
+              ('Welche Nachweise eignen sich für unsere Karte?', ''),
+              ('Wie entsteht aus einer CSV-Datei ein geprüfter Punktlayer?', '')], y=276, gap=164)
 
-    p = slide('Drei Records können wie zwei Punkte aussehen', 'Punktdaten · Überlagerung', 17, 20,
-        'Zuerst nur die Grafik lesen lassen. A und B besitzen dieselben Koordinaten, aber verschiedene Daten. Sie überlagern sich in der Karte, bleiben jedoch zwei Records. '
-        'Daraus folgt: gleiche Koordinaten sind kein ausreichender Grund zum Löschen.', points+'\nBild: assets/images/unit11/beobachtungen-gleicher-ort.svg')
-    picture(p, ROOT/'assets/images/unit11/beobachtungen-gleicher-ort.svg', 430, 215, 495, 495*750/640)
-    card(p, 990, 280, 470, 175, 'Karte', 'zwei sichtbare Positionen', size=22)
-    card(p, 990, 500, 470, 175, 'Tabelle', 'drei unterscheidbare Records', color=ORANGE, size=22)
+    p = slide('Was Sie am Ende können', 'Lernziele · Unser Weg durch die Sitzung',
+              'Am Ende liegen ein geprüfter Punktlayer und ein Protokoll mit Herkunft, Entscheidung und Aussage vor.', overview)
+    steps(p, [('Einen Nachweis lesen', 'Sie unterscheiden die Position von den Angaben zur Beobachtung.'),
+              ('Punkte laden und auswählen', 'Sie prüfen Koordinaten und Lage in QGIS. Sie begründen anhand der Ortsunsicherheit, welche Meldungen Sie übernehmen.'),
+              ('Das Ergebnis sichern und deuten', 'Sie rechnen die Geometrien um, speichern die Auswahl und prüfen sie erneut. Sie halten Quelle, Lizenz, Auswahl und Kartenaussage fest.')], y=222, gap=157)
+    band(p, 'Ihre Ergebnisse im Arbeitsordner · gbif_checked und unit11.txt', size=23)
 
-    p = slide('Was dokumentiert ein GBIF Occurrence Record?', 'GBIF · Bedeutung', 20, 22,
-        'GBIF als internationale Dateninfrastruktur und Aggregator erklären. Der Record kann auf Beobachtung, Beleg, Probe oder anderer Grundlage beruhen. '
-        'Das Feld basisOfRecord muss gelesen werden. GBIF bleibt nicht automatisch die ursprüngliche Quelle.', gbif+'\n'+GBIF)
-    table(p, ['Ebene', 'Frage'], [
-        ['Record', 'Welcher Nachweis wird dokumentiert?'],
-        ['Datensatz', 'Zu welcher Veröffentlichung gehört er?'],
-        ['Herausgeber', 'Wer stellte die Daten bereit?'],
-        ['GBIF', 'Wie wurde der Record vereinheitlicht und auffindbar?']], [390, 1040], y=245, row_h=96, size=23)
-    band(p, 'Occurrence ist weiter als „direkte Beobachtung eines lebenden Tiers“.', size=22)
+    p = slide('Zwei Meldungen am selben Ort', 'Punktdaten · Feuersalamander bei Marburg',
+              'Auszug aus der Kurstabelle. Die Kennungen bezeichnen verschiedene Records. Eine Prüfung auf Dubletten erfordert weitere Angaben.', points+'\n'+data)
+    table(p, ['gbifID', 'Datum', 'Länge in Grad', 'Breite in Grad'], [
+        ['5019080611', '09.10.2019', '8.822284', '50.889030'],
+        ['5017740591', '06.10.2020', '8.822284', '50.889030']], [340, 330, 380, 380], row_h=84)
+    box(p, 124, 548, 42, 42, TEAL, ellipse=True)
+    text(p, 197, 524, 1270, 137, 'Zwei Zeilen erzeugen zwei Punktfeatures. Die Geometrien liegen genau übereinander. Datum und Kennung bleiben als Attribute erhalten.', 25)
+    band(p, 'Wie viele verschiedene Tiere das waren, bleibt offen.', y=701)
+    source(p)
 
-    p = slide('Welche Felder brauchen wir heute?', 'GBIF · Record lesen', 22, 23,
-        'Die sechs Gruppen kurz anreißen. Nicht alle GBIF-Spalten im Plenum erklären. Für den Praxisweg sind Kennung, Taxon, Zeitpunkt, Koordinaten, Unsicherheit, Herkunft und Prüfhinweise zentral.', gbif)
-    items = [('Kennung', 'gbifID'), ('Taxon', 'species'), ('Grundlage', 'basisOfRecord'),
-             ('Zeit', 'eventDate'), ('Ort', 'decimalLongitude\ndecimalLatitude'), ('Qualität', 'coordinateUncertaintyInMeters')]
-    for i, (label, body) in enumerate(items):
-        x = 85 + (i % 3)*490
-        y = 245 + (i // 3)*235
-        card(p, x, y, 460, 190, label, body, color=ORANGE if label == 'Qualität' else TEAL, size=21)
+    p = slide('Was steckt in einer Meldung?', 'Global Biodiversity Information Facility · GBIF',
+              'GBIF bündelt Nachweise aus vielen Quellen. Ein Occurrence Record kann auch auf einem Sammlungsbeleg beruhen.', data)
+    table(p, ['Feld', 'Wert aus der CSV', 'Bedeutung'], [
+        ['gbifID', '5012616638', 'Kennung der Meldung'],
+        ['species', 'Salamandra salamandra', 'Feuersalamander'],
+        ['basisOfRecord', 'HUMAN_OBSERVATION', 'Menschliche Beobachtung'],
+        ['eventDate', '2012-04-10T00:00', '10. April 2012']], [355, 542, 533], row_h=83, size=22)
+    band(p, 'Ein solcher Nachweis heißt bei GBIF „Occurrence Record“.', y=694, size=24)
+    source(p)
 
-    p = slide('Kurz prüfen: Was zeigt eine Punktkarte?', 'Punktdaten · Nachbarschaftsgespräch', 22, 23,
-        '30 Sekunden zu zweit: Die Aussage bewerten. Danach Handzeichen für „belegt“, „nicht belegt“ oder „unsicher“. Noch nicht ausführlich auflösen; die Aussage am Ende mit dem Qualitätslayer erneut aufgreifen.', points)
-    text(p, 160, 260, 1280, 190, '„In Bereichen ohne Punkte kommt der\nFeuersalamander nicht vor.“', 37, INK, True, 'CENTER')
-    band(p, 'Belegt · nicht belegt · unsicher? Begründen Sie mit einem Satz.', y=600, size=24)
+    p = slide('Wie genau ist der Fundort bekannt?', 'Ortsunsicherheit · Eintrag 5012616638',
+              'Der gemeldete Radius beträgt 25 m. Die Symbolgröße ist frei wählbar. Der Hinweis COORDINATE_ROUNDED verweist auf eine Rundung.', data)
+    box(p, 190, 262, 370, 370, PALE, TEAL, ellipse=True)
+    line(p, 375, 447, 560, 447, ORANGE, 75)
+    box(p, 363, 435, 24, 24, TEAL, ellipse=True)
+    text(p, 434, 380, 117, 56, '25 m', 22, ORANGE, True)
+    text(p, 112, 642, 600, 46, 'Gemeldete Position und Radius', 18, MUTED)
+    card(p, 722, 238, 777, 416, 'Sechs Nachkommastellen',
+         '8.817572° Ost und 50.807076° Nord\n\nDer Unsicherheitsradius beträgt 25 m. Auf welcher Seite eines schmalen Weges das Tier saß, bleibt unklar.', size=23)
+    band(p, 'Ein größeres Kartensymbol verändert den Unsicherheitsradius nicht.', y=705, size=22)
+    source(p)
 
-    p = slide('Die Karte zeigt dokumentierte Nachweise', 'Punktdaten · Zwischenfazit', 22, 23,
-        'Knapp auflösen: Die Punkte belegen Records in der gewählten Auswahl. Fehlende Punkte können fehlende Beobachtung oder fehlende Meldung bedeuten. '
-        'Die genauere Formulierung folgt in Minute 83. Diese Folie höchstens 30 Sekunden zeigen.', points)
-    text(p, 150, 280, 1300, 100, 'Punkte vorhanden', 31, TEAL, True, 'CENTER')
-    text(p, 150, 390, 1300, 70, '→ dokumentierte Nachweise im Datenausschnitt', 28, INK, False, 'CENTER')
-    line(p, 260, 500, 1340, 500, GRID, 70)
-    text(p, 150, 555, 1300, 100, 'Keine Punkte vorhanden', 31, ORANGE, True, 'CENTER')
-    text(p, 150, 665, 1300, 70, '↛ automatisch Abwesenheit der Art', 28, INK, False, 'CENTER')
+    p = slide('Der Arbeitsordner aus Unit 10', 'QGIS 3.44.15 · Wiedereinstieg',
+              'Das Untersuchungsgebiet ist ein für die Lehre festgelegtes Rechteck von 20 mal 20 km um Marburg.', practice)
+    steps(p, [('Neues Projekt im Ordner marburg_geodaten', 'Öffnen Sie QGIS. Stellen Sie unten rechts EPSG:25832 ein. Speichern Sie das neue Projekt als unit11_punktdaten.qgz.'),
+              ('Das Untersuchungsgebiet laden', 'Klappen Sie im Browser data_raw/marburg_basis.gpkg auf. Doppelklick auf untersuchungsgebiet, dann Rechtsklick → Auf Layer zoomen.'),
+              ('Das Protokoll öffnen', 'Öffnen Sie documentation/unit11.txt im Editor. Dort stehen Quelle, Lizenz und die Felder für Ihre Ergebnisse.')], y=216, gap=163)
+    hyperlink(text(p, 100, 738, 1360, 53, 'Zum Marburger Übungspaket und zur Ordnerübersicht', 23, TEAL, True), site+'material/marburg.html')
 
-    p = slide('QGIS-Wiedereinstieg nach der Pause', 'QGIS · Oberfläche', 23, 26,
-        'QGIS öffnen lassen und vier Elemente per Handzeichen oder Zuruf wiederholen: Browser, Layerfenster, Kartenfenster und Projekt-CRS. '
-        'Die Abbildung stammt aus Unit 10. Keine vollständige Wiederholung der Oberfläche.', core+'\nBild: assets/images/unit10/qgis-oberflaeche.svg')
-    picture(p, ROOT/'assets/images/unit10/qgis-oberflaeche.svg', 300, 215, 1000, 570)
+    p = slide('Wie liest QGIS die Tabelle?', 'CSV · Getrennte Texte',
+              'Die Datei neben der CSV mit der Endung .csvt legt Feldtypen fest. Kennungen bleiben Text, Koordinaten und Unsicherheit sind Zahlen.', practice)
+    picture(p, media/'qgis-csv-import.svg', 80, 222, 1030, 587)
+    card(p, 1131, 244, 395, 521, 'Erste Zeile', 'x ≈ 8,82° Ost\ny ≈ 50,81° Nord\n\nDie CSV enthält Gradwerte. Ihr Geometrie-CRS ist EPSG:4326.', size=21)
 
-    p = slide('Projekt anlegen und Basis laden', 'QGIS · Startzustand', 26, 28,
-        'Alle führen die drei Schritte gleichzeitig aus. Wenn ein Pfad scheitert, Paketordner prüfen und nicht frei im Dateisystem suchen lassen. '
-        'Das Untersuchungsgebiet ist ein didaktisches Rechteck und keine Verwaltungsgrenze.', qgis+'\n'+core)
-    steps(p, [('Projekt speichern', 'Als unit11_punktdaten.qgz im eigenen Arbeitsordner.'),
-              ('Projekt-CRS setzen', 'EPSG:25832 · ETRS89 / UTM zone 32N.'),
-              ('Basis laden', 'data_raw/marburg_basis.gpkg · Layer untersuchungsgebiet.')], y=250, gap=170)
-    band(p, 'Kontrolle: Projektname sichtbar · EPSG:25832 · Rechteck im Kartenfenster', size=22)
+    task('A · Laden Sie die Nachweise als Punkte', 'Einzelarbeit · 15 Minuten · QGIS und documentation/unit11.txt',
+         [('Öffnen Sie unter „Getrennte Texte“ die Datei', 'data_raw/gbif_feuersalamander_marburg.csv · CSVT daneben lassen. UTF-8, Komma als Feldtrenner, Dezimalpunkt und Feldnamen prüfen.'),
+          ('Erzeugen Sie Punkte in EPSG:4326', 'X = decimalLongitude, Y = decimalLatitude. Fügen Sie den Layer über dem Untersuchungsgebiet ein.'),
+          ('Prüfen Sie Karte und Tabelle', 'Liegen die Punkte im Rechteck? Ist die Unsicherheit eine Zahl? Notieren Sie in unit11.txt die Zahl aller Zeilen und speichern Sie.')],
+         'Eine Person nennt x, y und Zeilenzahl. Alle vergleichen die Lage im Rechteck.',
+         'Das Ergebnis ist ein Punktlayer über dem Untersuchungsgebiet und die Zahl der importierten Zeilen im Protokoll.')
 
-    p = slide('Woher kommen die heutigen 79 Records?', 'GBIF · Dokumentierter Snapshot', 28, 30,
-        'Den Ablauf von links nach rechts lesen. Der Kurs nutzt einen dokumentierten API-Snapshot ohne eigenen Download-DOI. '
-        'Der DOI 10.15468/uc1apo gehört zum Quelldatensatz NABU|naturgucker. Eine eigene GBIF-Occurrence-Auswahl würde einen separaten DOI erhalten.', gbif+'\nBild: assets/images/unit11/gbif-workflow.svg\n'+DATASET)
-    picture(p, ROOT/'assets/images/unit11/gbif-workflow.svg', 315, 220, 970, 970*470/1000)
-    band(p, 'Heute: bereitgestellter Snapshot → Qualitätsregel → dokumentierter Export', size=22)
+    p = slide('A · Die Lage spricht für den Import', 'Auflösung · 79 Tabellenzeilen',
+              'Vertauschte Längen- und Breitengrade können gültige Zahlen sein. Die Lagekontrolle deckt die Verwechslung auf.', practice)
+    table(p, ['Prüfung', 'Ergebnis', 'Begründung'], [
+        ['Erste Position', '8,82° O und 50,81° N', 'passt zu Marburg'],
+        ['Vertauschte Felder', '50,81° O und 8,82° N', 'weit außerhalb des Gebiets'],
+        ['Zahl der Zeilen', '79 Nachweise', 'alle Meldungen geladen'],
+        ['Unsicherheit', '25 oder 250 m', 'als Zahl vergleichbar']], [424, 495, 511], row_h=88, size=21)
+    band(p, 'Bei einem Fehler den Textlayer entfernen und die CSV neu laden.', size=22)
 
-    p = slide('CSV zuerst als Tabelle lesen', 'Import · Struktur prüfen', 30, 33,
-        'Die Datei nicht in einer Tabellenkalkulation speichern oder verändern. Gemeinsam Kopfzeile und erste Zeile lesen. '
-        'Die leere occurrenceID ist zulässig; gbifID dient als Kennung. Koordinaten liegen in Dezimalgrad vor. CSV und CSVT bleiben nebeneinander.', qgis)
-    table(p, ['Feld', 'Beispiel', 'Bedeutung'], [
-        ['gbifID', '5012616638', 'Kennung'],
-        ['species', 'Salamandra salamandra', 'Art'],
-        ['decimalLongitude', '8.817572', 'x · Länge'],
-        ['decimalLatitude', '50.807076', 'y · Breite'],
-        ['coordinateUncertainty…', '25.0', 'Unsicherheit in m']], [410, 480, 540], y=220, row_h=80, size=20)
-    band(p, 'Datei: data_raw/gbif_feuersalamander_marburg.csv · 79 Zeilen', size=21)
+    p = slide('Welche Ortsangaben reichen aus?', 'Datenqualität · Auswahl für die Übersichtskarte',
+              'Die vereinbarte Grenze ist eine Entscheidung für diese Karte. Fehlende Angaben belegen keine Genauigkeit. Ein Flag ist ein Prüfhinweis.', data)
+    for x, radius, label in [(272, 15, '25 m'), (726, 150, '250 m')]:
+        box(p, x-radius, 422-radius, 2*radius, 2*radius, PALE, TEAL, ellipse=True)
+        box(p, x-6, 416, 12, 12, TEAL, ellipse=True)
+        text(p, x-120, 598, 240, 56, label, 24, TEAL, True, 'CENTER')
+    card(p, 958, 233, 553, 439, 'Gleicher Maßstab', 'Beim größeren Kreis ist der Radius zehnmal so groß.\n\nFür diese Karte akzeptieren wir über 0 bis einschließlich 100 m.', size=22)
+    band(p, 'Das Feld coordinateUncertaintyInMeters gibt den Radius in Metern an.', y=704, size=21)
+    source(p)
 
-    p = slide('Textdatei als Punktlayer importieren', 'Import · Dialog', 33, 37,
-        'Den Dialog am Beamer schrittweise zeigen und genug Zeit zum Nachvollziehen lassen. Die Abbildung entspricht dem Kursweg. '
-        'Wichtig: x und y nicht vertauschen; das Geometrie-CRS beschreibt die Koordinaten in der Datei.', qgis+'\nBild: assets/images/unit11/qgis-csv-import.svg')
-    picture(p, ROOT/'assets/images/unit11/qgis-csv-import.svg', 300, 215, 1000, 570)
+    task('B · Begründen Sie Ihre Auswahl', 'Einzelarbeit · 10 Minuten · CSV-Layer und documentation/unit11.txt',
+         [('Öffnen Sie „Objekte nach Ausdruck wählen“', 'Wählen Sie in der Attributtabelle des CSV-Layers alle Meldungen mit einem positiven Unsicherheitsradius bis einschließlich 100 m.'),
+          ('Ersetzen Sie die Auswahl mit diesem Ausdruck', '"coordinateUncertaintyInMeters" > 0 AND\n"coordinateUncertaintyInMeters" <= 100'),
+          ('Halten Sie das Ergebnis in unit11.txt fest', 'Notieren Sie beide Anzahlen und begründen Sie die Grenze in einem Satz. Lassen Sie die Auswahl bestehen.')],
+         'Eine Person begründet die Regel. Alle prüfen, ob die Summe 79 ergibt.',
+         'Der Ausdruck markiert geeignete Objekte. Eine gefilterte Tabellenansicht allein erzeugt keine Auswahl.')
 
-    p = slide('Vier Importangaben müssen zusammenpassen', 'Import · Einstellungen', 37, 40,
-        'Die vier Angaben per Zuruf kontrollieren. EPSG:4326 ist das CRS der Eingangskoordinaten; das Projekt bleibt EPSG:25832. '
-        'QGIS transformiert die Anzeige zunächst dynamisch. Den temporären Layer gbif_feuersalamander_raw nennen.', qgis)
-    table(p, ['Angabe', 'Wert'], [
-        ['Kodierung / Trennzeichen', 'UTF-8 / Komma'],
-        ['x-Feld', 'decimalLongitude'],
-        ['y-Feld', 'decimalLatitude'],
-        ['Geometrie-CRS', 'EPSG:4326 · WGS 84']], [570, 860], y=235, row_h=90, size=23)
-    band(p, 'Import-CRS = Bedeutung der Zahlen · nicht gewünschtes Ausgabe-CRS', size=23)
+    p = slide('B · 56 übernehmen, 23 ausschließen', 'Auflösung · Die 79 Zeilen der CSV bleiben erhalten',
+              'Der Grenzwert 100 ist eingeschlossen. Null und fehlende Werte wären ausgeschlossen. Im Ausschnitt kommen nur 25 und 250 m vor.', practice)
+    table(p, ['Radius', 'Anzahl', 'Entscheidung für diese Karte'], [
+        ['25 m', '56', 'Die Ortsangabe erfüllt die Regel.'],
+        ['250 m', '23', 'Der mögliche Bereich ist zu groß.']], [310, 260, 860])
+    text(p, 100, 538, 1390, 140, 'Der Hinweis COORDINATE_ROUNDED im Feld issue bedeutet, dass die Koordinaten gerundet wurden. Prüfen Sie, ob der angegebene Radius für Ihre Frage genügt.', 24)
+    band(p, 'Eine fehlende Angabe wäre kein Beleg für eine genaue Position.', size=22)
 
-    p = slide('Erstkontrolle nach dem Import', 'Import · Plausibilität', 40, 43,
-        'Nicht sofort weiterarbeiten. Zuerst Anzahl, Lage und Attribute kontrollieren. Erwartet werden 79 Records innerhalb beziehungsweise nahe dem Untersuchungsrechteck. '
-        'Bei Punkten im Meer oder außerhalb Europas zuerst x/y und EPSG:4326 prüfen.', qgis)
-    steps(p, [('Anzahl', '79 Records im Layer gbif_feuersalamander_raw.'),
-              ('Lage', 'Auf Layer zoomen; Punkte liegen im Marburger Ausschnitt.'),
-              ('Attribute', 'gbifID, Art, Koordinaten und Unsicherheit stichprobenartig lesen.')], y=250, gap=170)
-    band(p, 'Fehlerbild weit weg? Meist sind x/y vertauscht oder das Import-CRS falsch.', size=21)
+    p = slide('Was ändert sich beim Export?', 'Koordinatenreferenzsystem · Beispiel derselben Meldung',
+              'Die Geometrie wird beim Export transformiert. Die ursprünglichen Koordinatenfelder bleiben Attribute. Ein Wechsel des Projekt-CRS ändert die Datei nicht.', practice+'\n'+data)
+    card(p, 85, 237, 680, 413, 'CSV · EPSG:4326', 'Koordinaten in Grad\n\n8.817572° Ost\n50.807076° Nord', size=25)
+    card(p, 806, 237, 700, 413, 'GeoPackage · EPSG:25832', 'Geometrie in Metern, gerundet\n\n487 146 m Rechtswert\n5 628 387 m Hochwert', size=25)
+    band(p, 'QGIS rechnet die Geometrie um. Der Ort auf der Karte bleibt gleich.', y=698, size=22)
+    source(p)
 
-    p = slide('Was bedeutet Koordinatenunsicherheit?', 'Qualität · Raumbezug', 43, 47,
-        'Die Grafik erneut fachlich lesen: Der gespeicherte Punkt ist eine Lageangabe. Der Unsicherheitsbereich beschreibt, wo der tatsächliche Ort im Rahmen der Angabe liegen kann. '
-        'Er ist weder Symbolgröße noch Lebensraum. 0 m wird für die Kursauswahl nicht als belastbare Angabe akzeptiert.', gbif+'\nBild: assets/images/unit11/punkt-beobachtung-unsicherheit.svg')
-    picture(p, ROOT/'assets/images/unit11/punkt-beobachtung-unsicherheit.svg', 280, 215, 515, 515*714/640)
-    card(p, 900, 285, 560, 180, 'Heute akzeptiert', '> 0 m und ≤ 100 m', color=TEAL, size=25)
-    card(p, 900, 515, 560, 180, 'Ausgeschlossen', 'fehlend, 0 m oder > 100 m', color=ORANGE, size=23)
+    task('C · Sichern und deuten Sie die Auswahl', 'Einzelarbeit · 15 Minuten · CSV-Layer und documentation/unit11.txt',
+         [('Exportieren Sie nur die 56 gewählten Objekte', 'Rechtsklick auf CSV → Exportieren → Gewählte Objekte speichern als …\nGeoPackage · data_output/unit11_results.gpkg · gbif_checked · EPSG:25832'),
+          ('Laden Sie gbif_checked erneut aus der Datei', 'CSV ausblenden. Export aus dem Projekt entfernen und im Browser neu laden. Quelle, Lage, CRS und Zeilenzahl prüfen.'),
+          ('Vervollständigen Sie unit11.txt', 'Quelle, DOI und Lizenz prüfen, Zeilenzahl eintragen. Belegt eine Lücke, dass dort keine Tiere leben? Begründen Sie. Projekt und Text speichern.')],
+         'Zwei Personen zeigen Layer und Satz. Alle prüfen die Begründung.',
+         'Bei Problemen steht gbif_checked in ersatz/unit11_results.gpkg bereit. Grund im Protokoll angeben.')
 
-    p = slide('Eine Qualitätsregel braucht eine Begründung', 'Qualität · Entscheidung', 47, 51,
-        'Grenzwerte sind keine universellen Naturgesetze. Für die kleinräumige Kursaufgabe wird eine dokumentierte, positive Unsicherheit bis 100 m verlangt. '
-        'Andere Fragestellungen können eine andere Schwelle erfordern. Die Originaldaten werden nicht gelöscht.', qgis)
-    card(p, 85, 260, 440, 310, 'Fragestellung', 'kleinräumige Darstellung\nim Marburger Ausschnitt', size=23)
-    card(p, 580, 260, 440, 310, 'Regel', '0 < Unsicherheit\n≤ 100 m', color=ORANGE, size=28)
-    card(p, 1075, 260, 440, 310, 'Dokumentation', 'Schwelle, Anzahl und\nAusschlüsse festhalten', size=23)
-    band(p, 'Transparent und reproduzierbar ist wichtiger als „perfekt bereinigt“.', size=22)
+    p = slide('C · Was wurde tatsächlich gespeichert?', 'Auflösung · Kontrolle nach dem erneuten Laden',
+              'Die 56 geprüften Nachweise sind der Ausgangspunkt für Unit 12 und nochmals für Unit 13.', practice+'\n'+data)
+    steps(p, [('Quelle des Layers', 'data_output/unit11_results.gpkg → gbif_checked. Mit ausgeblendeter CSV bleiben die Punkte im Rechteck.'),
+              ('Geometrie und Zahl der Nachweise', 'Die Layereigenschaften zeigen Punktgeometrie in EPSG:25832. Die Tabelle hat 56 Zeilen. Bei 79 Zeilen wurde die ganze CSV exportiert.'),
+              ('Herkunft im Protokoll', 'NABU|naturgucker über GBIF · CC BY 4.0 · Abruf vom 08.09.2026. Der DOI 10.15468/uc1apo bezeichnet den Quelldatensatz.')], y=212, gap=161)
+    band(p, 'Falls nötig, laden Sie gbif_checked aus ersatz/unit11_results.gpkg.', size=22)
 
-    p = slide('Auswahl mit einem Ausdruck', 'Qualität · QGIS-Auswahl', 51, 55,
-        'Attributtabelle öffnen und „Objekte über Ausdruck wählen“ verwenden. Den Ausdruck genau übernehmen. '
-        'NULL-Werte erfüllen beide Bedingungen nicht. Die Auswahl bleibt sichtbar und kontrollierbar; noch nichts exportieren.', qgis)
-    box(p, 135, 280, 1330, 210, 0xF4F4F4, GRID)
-    text(p, 175, 330, 1250, 110, '"coordinateUncertaintyInMeters" > 0\nAND "coordinateUncertaintyInMeters" <= 100', 29, INK, True, 'CENTER')
-    band(p, 'Logik: positive Angabe UND höchstens 100 Meter', y=595, size=25)
+    p = slide('C · Was belegt eine Lücke auf der Karte?', 'Abschlussfrage · Feuersalamander im Raum Marburg',
+              'Eigene Darstellung der Auswahl aus dem Kurspaket in EPSG:25832. Die 56 Zeilen liegen an 45 verschiedenen Positionen.', points+'\n'+data)
+    plot_points(p, 130, 219, 502)
+    card(p, 730, 228, 781, 533, '56 Nachweise an 45 Positionen',
+         '„Hier liegt in unserer Auswahl kein Nachweis vor.“\n\nVielleicht hat dort niemand gesucht. Vielleicht entfiel eine Meldung mit 250 m Unsicherheit.\n\nOb dort Tiere leben, bleibt offen.', size=23)
+    source(p, credit + ' · eigene Auswahl und Darstellung')
 
-    p = slide('Prüfwert: 56 ausgewählt, 23 ausgeschlossen', 'Qualität · Ergebnis kontrollieren', 55, 58,
-        'Ergebnis per Handzeichen abfragen, dann zeigen. Bei Abweichung nicht improvisiert weiterexportieren: Feldtyp, Ausdruck und Gesamtzahl prüfen. '
-        'Im Snapshot besitzen die 23 ausgeschlossenen Records jeweils 250 m Unsicherheit.', qgis)
-    card(p, 150, 270, 590, 320, '56', 'ausgewählt\n> 0 m und ≤ 100 m', color=TEAL, size=28)
-    card(p, 860, 270, 590, 320, '23', 'ausgeschlossen\njeweils 250 m', color=ORANGE, size=28)
-    band(p, 'Kontrollsumme: 56 + 23 = 79 Records', size=26)
+    p = slide('Zwei Tests nach Termin 11', 'ILIAS · Je ein Versuch und höchstens 30 Minuten pro Test',
+              'Die Frist folgt der Leistungsseite für den Termin am 13. Januar 2027. Beide Tests werden getrennt bearbeitet.', assignment+'\n'+site+'unit00/unit00-02_Leistungen.html')
+    card(p, 85, 230, 684, 431, 'Studienleistung', 'Test Unit 11\n\nZehn JiTT-Fragen zu Unit 11. Die Übungsaufgabe ist unbenotet und ab 50 % bestanden.', size=23)
+    card(p, 801, 230, 706, 431, 'Prüfungsleistung', 'Portfolio-Test 3\n\nEr umfasst die Termine 8 bis 11 und zählt zu einem Viertel für das Portfolio.', ORANGE, size=23)
+    band(p, 'Beide bis Sonntag, 17. Januar 2027, 23:59 Uhr bearbeiten.', size=24)
 
-    p = slide('Flags und fehlende Werte nicht pauschal behandeln', 'Qualität · Grenzen', 58, 60,
-        'Drei Fehlannahmen vermeiden. GBIF-Issues sind Prüfhinweise und müssen fachlich gelesen werden. '
-        'Ein fehlender Unsicherheitswert ist nicht 0 m. Ein leerer Issue-Eintrag beweist nicht Fehlerfreiheit.', gbif)
-    table(p, ['Fehlannahme', 'Bessere Arbeitsregel'], [
-        ['issue vorhanden → löschen', 'Hinweis lesen und zur Frage bewerten'],
-        ['Unsicherheit fehlt → 0 m', 'fehlend bleibt unbekannt'],
-        ['issue leer → fehlerfrei', 'weitere Plausibilitätsprüfungen bleiben nötig']], [630, 800], y=270, row_h=112, size=23)
-
-    p = slide('Partnercheck vor dem Export', 'Qualität · 2 Minuten', 60, 62,
-        'Je zwei Nachbarinnen oder Nachbarn vergleichen ihren Zustand. In der großen Gruppe nur die drei Kontrollpunkte prüfen. '
-        'Wer fertig ist, hilft beim Lesen der Werte; keine zusätzliche Analyse beginnen.', qgis)
-    steps(p, [('Layer', 'gbif_feuersalamander_raw enthält 79 Records.'),
-              ('Ausdruck', 'positive Unsicherheit und höchstens 100 m.'),
-              ('Auswahl', '56 markiert; 23 nicht ausgewählt.')], y=250, gap=170)
-    band(p, 'Erst bei 79 / 56 / 23 gemeinsam zum Export wechseln.', size=23)
-
-    p = slide('Auswahl exportieren – Rohdaten erhalten', 'Export · Prinzip', 62, 64,
-        'Klarstellen: Es werden nur ausgewählte Features in einen neuen Layer geschrieben. Der Rohdatenlayer bleibt unverändert und kann die Entscheidung später nachvollziehbar machen.', qgis)
-    card(p, 110, 290, 560, 300, 'Rohdaten', 'gbif_feuersalamander_raw\n79 Records · EPSG:4326', size=25)
-    text(p, 720, 390, 160, 80, '→', 48, TEAL, True, 'CENTER')
-    card(p, 930, 290, 560, 300, 'Prüfergebnis', 'gbif_checked\n56 Records · EPSG:25832', color=ORANGE, size=25)
-    band(p, 'Auswahl ist eine dokumentierte Ableitung – kein Ersatz für die Quelle.', size=22)
-
-    p = slide('GeoPackage und Layer eindeutig benennen', 'Export · Einstellungen', 64, 68,
-        'Rechtsklick auf den Rohdatenlayer: Exportieren → Ausgewählte Objekte speichern als. Den Haken für nur ausgewählte Objekte kontrollieren. '
-        'Die Datei im Ordner data_output erzeugen; Layername exakt gbif_checked.', qgis+'\n'+core)
-    table(p, ['Einstellung', 'Wert'], [
-        ['Format', 'GeoPackage'],
-        ['Datei', 'data_output/unit11_results.gpkg'],
-        ['Layername', 'gbif_checked'],
-        ['Nur ausgewählte Objekte', 'ja'],
-        ['CRS', 'EPSG:25832']], [560, 870], y=235, row_h=96, size=24)
-
-    p = slide('Beim Export wird wirklich transformiert', 'Export · CRS', 68, 71,
-        'An Unit 09 anknüpfen: Die Eingangszahlen werden als EPSG:4326 interpretiert. Beim Export nach EPSG:25832 berechnet QGIS neue Koordinaten. '
-        'Nur ein anderes CRS zuzuweisen wäre falsch. Das Projekt-CRS allein ändert die gespeicherten Quelldaten nicht.', qgis)
-    card(p, 110, 280, 520, 280, 'Import', '8.817572 / 50.807076\nals EPSG:4326 verstehen', size=24)
-    text(p, 680, 350, 240, 110, '→', 48, TEAL, True, 'CENTER')
-    card(p, 970, 280, 520, 280, 'Export', 'Koordinaten neu berechnen\nund als EPSG:25832 speichern', color=ORANGE, size=24)
-    band(p, 'Zuordnen ändert nur das Etikett · Transformieren ändert die Koordinatenwerte.', size=22)
-
-    p = slide('Neu laden und Ergebnis kontrollieren', 'Export · Abschluss', 71, 75,
-        'Den neu erzeugten Layer aus dem Browser laden, den temporären Rohdatenlayer deaktivieren und das Projekt speichern. '
-        'Erwartet werden 56 Punkte. Wenn Export scheitert, den Ersatzlayer ersatz/unit11_results.gpkg · gbif_checked laden und den Fehler dokumentieren.', qgis+'\n'+core)
-    steps(p, [('Neu laden', 'data_output/unit11_results.gpkg · gbif_checked.'),
-              ('Kontrollieren', '56 Features · EPSG:25832 · Lage plausibel.'),
-              ('Sichern', 'Rohdatenlayer deaktivieren und Projekt speichern.')], y=240, gap=170)
-    band(p, 'Fallback: ersatz/unit11_results.gpkg · gbif_checked', size=23)
-
-    p = slide('Die Qualitätsentscheidung dokumentieren', 'Protokoll · documentation/unit11.txt', 75, 78,
-        'Die Gruppe nennt die Angaben, die eine andere Person zum Nachvollziehen braucht. Anschließend die Liste zeigen. '
-        'Der Datensatz-DOI ist nicht als eigener GBIF-Download-DOI auszugeben.', qgis+'\n'+DATASET)
-    table(p, ['Dokumentieren', 'Heute'], [
-        ['Quelle / DOI', 'NABU|naturgucker · 10.15468/uc1apo'],
-        ['Snapshot / Abruf', 'GBIF API · 08.09.2026 · 79 Records'],
-        ['Import', 'x/y · EPSG:4326'],
-        ['Regel', '0 < uncertainty ≤ 100 m · 23 ausgeschlossen'],
-        ['Ergebnis', 'gbif_checked · 56 · EPSG:25832']], [510, 920], y=225, row_h=91, size=21)
-
-    p = slide('Viele Punkte können viel Suchaufwand bedeuten', 'Interpretation · Beobachtungsbias', 78, 81,
-        'Die beiden Suchsituationen vergleichen lassen. Das Gedankenexperiment isoliert den Einfluss des Suchaufwands; in realen Daten sind unentdeckte Vorkommen unbekannt. '
-        'Eine hohe Punktdichte kann häufiges Vorkommen, gute Zugänglichkeit oder aktive Meldung widerspiegeln.', gbif+'\nBild: assets/images/unit11/beobachtungsbias.svg')
-    picture(p, ROOT/'assets/images/unit11/beobachtungsbias.svg', 500, 215, 430, 430*858/640)
-    card(p, 1010, 300, 475, 175, 'Punktdichte', 'Vorkommen UND\nBeobachtung/Meldung', size=21)
-    card(p, 1010, 525, 475, 175, 'Leere Fläche', 'keine dokumentierten\nRecords im Ausschnitt', color=ORANGE, size=20)
-
-    p = slide('Die Ausgangsaussage erneut bewerten', 'Interpretation · Nachbarschaftsgespräch', 81, 83,
-        'Noch einmal 45 Sekunden zu zweit formulieren lassen: Was ist an der Aussage zu stark? Danach zwei bis drei Vorschläge hören. '
-        'Die Qualitätsauswahl verbessert die dokumentierte Lagegenauigkeit, erzeugt aber keine systematische Verbreitungserhebung.', gbif)
-    text(p, 160, 260, 1280, 190, '„In Bereichen ohne Punkte kommt der\nFeuersalamander nicht vor.“', 37, INK, True, 'CENTER')
-    band(p, 'Welche Aussage trägt der Layer gbif_checked tatsächlich?', y=600, size=24)
-
-    p = slide('Eine vorsichtige Kartenaussage', 'Interpretation · Auflösung', 83, 85,
-        'Die Formulierung laut lesen. Auf die drei Einschränkungen hinweisen: dokumentierte Records, konkreter Datenausschnitt und angewandte Qualitätsregel. '
-        'Fehlende Punkte dürfen ohne dokumentierte Suche und Erfassungswahrscheinlichkeit nicht als Abwesenheit interpretiert werden.', gbif)
-    box(p, 125, 250, 1350, 330, PALE, GRID)
-    text(p, 180, 315, 1240, 220,
-         '„Der Layer zeigt 56 dokumentierte Feuersalamander-Records\naus dem bereitgestellten GBIF-Snapshot, deren angegebene\nKoordinatenunsicherheit größer als 0 und höchstens 100 m ist.“',
-         29, INK, True, 'CENTER')
-    band(p, 'Er zeigt weder alle Individuen noch die vollständige Verbreitung der Art.', size=23)
-
-    p = slide('Exit Ticket · eine Frage auswählen', 'Sicherung · Einzelarbeit', 85, 88,
-        'Genau eine der drei Fragen auswählen und sichtbar markieren. Zwei Minuten einzeln schreiben lassen, anschließend höchstens eine knappe Antwort einsammeln. '
-        'Nicht alle drei Fragen bearbeiten lassen.', overview)
-    table(p, ['Option', 'Frage'], [
-        ['A', 'Warum ist ein GBIF-Punkt nicht automatisch ein exakt verortetes lebendes Tier?'],
-        ['B', 'Welche drei Angaben müssen beim Import von longitude/latitude stimmen?'],
-        ['C', 'Warum zeigt gbif_checked Nachweise, aber nicht die vollständige Verbreitung?']], [180, 1250], y=235, row_h=130, size=22)
-    band(p, 'Heute ausgewählt: [A / B / C]', size=24)
-
-    p = slide('Nachbereitung · JiTT zu Unit 11', 'Ausblick', 88, 90,
-        'Nur die JiTT-Aufgabe als verbindliche Nachbereitung nennen. Fragen, Frist und endgültiger Link stehen in ILIAS. '
-        'Der Link auf der Kursseite ist noch ein sichtbarer Platzhalter; keinen Wert erfinden. Kurz ankündigen, dass gbif_checked in Unit 12 weiterverwendet wird.', assignment)
-    card(p, 130, 260, 620, 300, 'Einzige Übungsaufgabe', 'JiTT-Fragen zu Unit 11\nim ILIAS-Kurs beantworten', size=27)
-    card(p, 850, 260, 620, 300, 'Nächste Unit', 'gbif_checked als geprüfte\nPunktgrundlage weiterverwenden', color=ORANGE, size=25)
-    band(p, 'Fragen, Frist und Link: ausschließlich die aktuellen Angaben in ILIAS verwenden.', size=21)
-
-    p = slide('GBIF-Felder als Lesehilfe', 'Reserve · Record prüfen', 0, 0,
-        'Nur bei Rückfragen verwenden. Die Tabelle ist keine zusätzliche Pflichtphase. Zeigen, dass technische Felder jeweils eine fachliche Prüffrage unterstützen.', gbif, reserve=True)
-    table(p, ['Feld', 'Prüffrage'], [
-        ['gbifID / occurrenceID', 'Ist der Record eindeutig nachvollziehbar?'],
-        ['basisOfRecord', 'Worauf beruht der Nachweis?'],
-        ['eventDate', 'Wann wurde erfasst?'],
-        ['decimalLongitude / Latitude', 'Wo wird der Record verortet?'],
-        ['coordinateUncertaintyInMeters', 'Passt die Lagegenauigkeit zur Frage?'],
-        ['datasetKey / license / issue', 'Woher stammt er und was ist zu beachten?']], [570, 860], y=220, row_h=86, size=22)
-
-    p = slide('Quellen und Arbeitsstand', 'Reserve · Nachweise', 0, 0,
-        'Nur bei Bedarf zeigen. Die Folie dokumentiert Kursseiten, Softwaredokumentation und Datenquelle. '
-        'Die Live-Erreichbarkeit externer Seiten ist für den Präsenzkern nicht erforderlich.', overview, reserve=True)
-    links = [('Unit 11 · Kursübersicht', overview),
-             ('Punktdaten', points),
-             ('GBIF und Datenqualität', gbif),
-             ('Punktdaten in QGIS', qgis),
-             ('QGIS 3.44 · Benutzerhandbuch', QDOC),
-             ('NABU|naturgucker · Datensatz-DOI', DATASET)]
-    for i, (label, url) in enumerate(links):
-        shape = text(p, 110, 220+i*69, 1380, 58, label, 24, TEAL, True)
-        hyperlink(shape, url)
-    text(p, 110, 675, 1390, 126,
-         'Übungspaket vom 15.12.2026 · Datenabruf am 08.09.2026\n'
-         'Layout: Universität-Marburg-Vorlage · Titel-/Abschlussbild: FB19-Vorlage\n'
-         'Lehrabbildungen: vorhandene SVGs der Units 10 und 11', 17, MUTED)
-
-    p = slide('Vielen Dank für Ihre Aufmerksamkeit', 'Abschluss', 90, 90,
-        'Die Sitzung mit dieser Folie beenden. Die Abschlussgestaltung nutzt den Kontakt-Master der universitären Vorlage sowie das originale Foto-/Kartenmotiv aus der FB19-Titelseite.', TEMPLATE.name, kind='closing')
+    p = slide('Vielen Dank für Ihre Aufmerksamkeit', 'Abschluss',
+              'In Unit 12 prüfen wir die Lage der Nachweise zu Schutzgebieten.', overview, kind='closing')
     box(p, 44, 44, 809, 807, 0xF7DEED)
     picture(p, FB19_IMAGE, 915, 350, 640, 640*135/394)
     text(p, 100, 380, 700, 250, 'Vielen Dank für Ihre Aufmerksamkeit', 41, INK)
@@ -410,7 +325,9 @@ def main():
             (OUT/'assets').mkdir(exist_ok=True)
             with ZipFile(legacy_export) as archive:
                 FB19_IMAGE.write_bytes(archive.read('ppt/media/image2.png'))
-            DOC = desktop.loadComponentFromURL(TEMPLATE.as_uri(), '_blank', 0, (prop('Hidden', True),))
+            template = Path(profile)/TEMPLATE.name
+            shutil.copyfile(TEMPLATE, template)
+            DOC = desktop.loadComponentFromURL(template.as_uri(), '_blank', 0, (prop('Hidden', True),))
             base.DOC = DOC
             masters = DOC.getMasterPages()
             MASTERS = {masters.getByIndex(i).Name: masters.getByIndex(i) for i in range(masters.Count)}
@@ -434,7 +351,7 @@ def main():
             DOC.close(True)
             shutil.copyfile(OUT/'unit11_praesenz.pdf', ROOT/'assets/pdfs/Geodaten_Slides_Unit11.pdf')
             with (OUT/'moderation.md').open('w') as fp:
-                fp.write('# Unit 11 – Moderation\n\nTitelfolie, 32 Hauptfolien für 90 Minuten, zwei Reserve-/Quellenfolien und eine Abschlussfolie. Zeitangaben stehen nur in diesen Notizen.\n\n')
+                fp.write('# Unit 11 – Erläuterungen und Quellen zu den Folien\n\n')
                 for record in RECORDS:
                     fp.write(f"## {record['number']:02d} · {record['title']}\n\n{record['notes']}\n\n")
             print(f'Created {len(RECORDS)} slides: {pptx} and matching PDF', flush=True)

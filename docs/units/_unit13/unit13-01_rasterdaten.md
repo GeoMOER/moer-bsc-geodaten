@@ -8,8 +8,6 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Das bisher behandelte Vektormodell um das Rastermodell ergänzen. -->
-
 ## Vom Objekt zum Wertefeld
 
 Im Vektormodell wird jedes räumliche Objekt durch eine eigene Geometrie beschrieben. Ein Baum kann ein Punkt, ein Fluss eine Linie und ein Schutzgebiet ein Polygon sein.
@@ -200,56 +198,14 @@ Ein Zellwert kann auf unterschiedliche Weise entstanden sein:
 
 Der Zellwert ist deshalb nicht automatisch die fehlerfreie Wahrheit für jeden Punkt innerhalb der Zelle. Um ihn richtig zu interpretieren, benötigen wir Metadaten zur Erhebungs- und Berechnungsmethode.
 
-## Kurze Übung
+<a id="kurze-übung"></a>
+<a id="1-datenmodell-auswählen"></a>
+<a id="2-rastertyp-bestimmen"></a>
+<a id="3-dgm-oder-dom"></a>
 
-### 1. Datenmodell auswählen
+## Am Marburger Beispiel
 
-Entscheiden Sie, welches Datenmodell für die jeweilige Fragestellung besonders geeignet ist:
-
-1. Wo befindet sich eine Wetterstation?
-2. Wie hoch ist das Gelände an jedem Ort eines Untersuchungsgebiets?
-3. Welche Fläche umfasst ein Naturschutzgebiet?
-4. Welche Landbedeckungsklasse besitzt jeder Teil eines Bundeslandes?
-5. Wie verläuft ein Wanderweg?
-
-### 2. Rastertyp bestimmen
-
-Ordnen Sie zu: kontinuierliches Raster, kategoriales Raster oder mehrbändiges Bildraster.
-
-1. jährlicher Niederschlag in Millimetern,
-2. Landbedeckung mit den Klassen Wald, Grünland und Siedlung,
-3. RGB-Luftbild,
-4. Geländehöhe in Metern,
-5. Bodentypen.
-
-### 3. DGM oder DOM?
-
-Welcher Datensatz ist für diese Fragen geeigneter?
-
-1. Auf welcher Geländehöhe wurde eine Pflanzenart beobachtet?
-2. Wie hoch ist die erfasste Oberfläche eines Gebäudedachs?
-3. Welche Bereiche eines Tals liegen unterhalb von 250 Metern Geländehöhe?
-
-<!-- Lösungshinweise für Lehrende:
-Übung 1:
-1. Punktvektor.
-2. kontinuierliches Raster.
-3. Polygonvektor.
-4. kategoriales Raster.
-5. Linienvektor.
-
-Übung 2:
-1. kontinuierlich.
-2. kategorial.
-3. mehrbändiges Bildraster.
-4. kontinuierlich.
-5. kategorial.
-
-Übung 3:
-1. DGM.
-2. DOM.
-3. DGM.
--->
+Ein Schutzgebiet besitzt eine feste Geometrie, die Geländehöhe ändert sich über den Raum. Im DGM steht für jede gültige Zelle ein Höhenwert. Unter einem Baum beschreibt das DGM den Boden, ein digitales Oberflächenmodell (DOM) kann die Baumkrone erfassen. Für die Geländehöhe des Fundorts eignet sich das DGM.
 
 ## Zusammenfassung
 
@@ -267,20 +223,3 @@ Welcher Datensatz ist für diese Fragen geeigneter?
 * [QGIS: Einführung in Rasterdaten](https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html)
 * [Hessen Geodatenmanagement: Digitale Geländemodelle](https://hvbg.hessen.de/landesvermessung/geotopographie/3d-daten/digitale-gelaendemodelle)
 * [Hessen Geodatenmanagement: Digitale Oberflächenmodelle](https://hvbg.hessen.de/landesvermessung/geotopographie/3d-daten/digitale-oberflaechenmodelle)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Mögliche Abbildungen:
-- einfaches Rastergitter mit Zeilen, Spalten und Zellwerten
-- kontinuierliches und kategoriales Raster nebeneinander
-- DGM und DOM als zwei Profile derselben Landschaft
-- Punkt-, Linien- und Polygonvektoren über einem Raster
-- ein mehrbändiges RGB-Raster
-
-Didaktisch wichtig:
-- Zellwert nicht als stets direkt gemessenen Wert darstellen.
-- Rasterzelle und Bildschirm-Pixel begrifflich unterscheiden, ohne die Alltagssprache unnötig zu problematisieren.
-- DGM/DOM nur auf der für die Aufgabe nötigen Ebene behandeln.
-- Räumliche Auflösung und Unsicherheit folgen ausführlich auf der nächsten Seite.
--->

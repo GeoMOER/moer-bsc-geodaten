@@ -8,15 +8,13 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Rückblick: Welche Inhalte aus der vorherigen Seite werden benötigt? -->
-
 ## Rückblick
 
 Auf der vorherigen Seite haben wir das **Vektormodell** kennengelernt. Darin werden räumliche Objekte als Punkte, Linien oder Polygone dargestellt. Jedes Objekt kann zusätzlich Eigenschaften in einer Attributtabelle besitzen.
 
 Nun benötigen wir geeignete Linien- und Polygondaten für unsere Fragestellung:
 
-> **Welche Artenbeobachtungen und Gewässer liegen in beziehungsweise schneiden ausgewählte Schutzgebiete?**
+> **Welche Nachweise und Gewässer schneiden die ausgewählten FFH-Gebiete?**
 
 Solche Daten finden wir häufig in **Geoportalen** von Behörden und anderen öffentlichen Einrichtungen.
 
@@ -95,7 +93,7 @@ Fehlt eine wichtige Angabe, ist das ebenfalls eine Information: Wir können die 
 
 ## Zwei Datensätze für unser Beispiel
 
-Wir betrachten zwei amtliche Quellen gemeinsam. Die lokalen Ausschnitte sind bereits im [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}) enthalten.
+Für die Auswahl brauchen wir zwei amtliche Quellen. Die lokalen Ausschnitte sind bereits im [Marburger Übungspaket]({{ '/material/marburg.html' | relative_url }}) enthalten.
 
 | Merkmal | Schutzgebiete | Gewässer |
 |---|---|---|
@@ -140,7 +138,7 @@ Webdienste können sich verändern oder zeitweise nicht erreichbar sein. Für ei
 Legen Sie heruntergeladene Originaldaten getrennt von später erzeugten Ergebnissen ab:
 
 ```text
-unit12/
+marburg_geodaten/
   data_raw/
   data_output/
   documentation/
@@ -165,21 +163,11 @@ Nach dem Download oder Einbinden kontrollieren wir in QGIS:
 
 Erst danach verwenden wir den Datensatz für eine räumliche Auswertung.
 
-## Übung: Einen Datensatz beurteilen
+<a id="übung-einen-datensatz-beurteilen"></a>
 
-Die eigenständige Suche und der Vergleich unten sind freiwillige Vertiefung. Im Zeitplan der Sitzung beurteilen wir gemeinsam die oben genannten Quellen.
+## Am Marburger Beispiel
 
-Suchen Sie in einem Geoportal nach einem Linien- oder Polygondatensatz für Hessen. Vergleichen Sie zwei Suchergebnisse und beantworten Sie für beide:
-
-1. Wer stellt die Daten bereit?
-2. Welcher Geometrietyp ist zu erwarten?
-3. Welches Gebiet deckt der Datensatz ab?
-4. Wie aktuell ist er?
-5. Gibt es einen Download, WFS oder nur WMS?
-6. Ist die Nutzungslizenz angegeben?
-7. Welcher Datensatz wäre für eine Analyse in QGIS besser geeignet – und warum?
-
-Dokumentieren Sie anschließend den ausgewählten Datensatz in der Tabelle oben.
+Der WMS aus Unit 10 liefert ein Kartenbild. Für die Auswahl nach der Gebietskategorie benötigen Sie zugängliche Attribute und für den Lagevergleich Polygongeometrien. Beides finden Sie im vorbereiteten GeoPackage. Auch ein geeigneter WFS kann solche Objekte liefern. Den Datenstand und die Bedingungen für die Nutzung prüfen Sie separat.
 
 ## Zusammenfassung
 
@@ -195,14 +183,3 @@ Dokumentieren Sie anschließend den ausgewählten Datensatz in der Tabelle oben.
 - [Suche im Geoportal Hessen](https://www.geoportal.hessen.de/search/)
 - [Karten und Daten des Bundesamtes für Naturschutz](https://www.bfn.de/thema/karten-und-daten)
 - [QGIS-Dokumentation: Vektorlayer erstellen und verwalten](https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/create_layers.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-TODO Lehrende vor Durchführung:
-- Konkreten Polygon- und Liniendatensatz auswählen.
-- Metadatenlinks, Lizenz und Datenstand prüfen und in die Tabelle eintragen.
-- Einen kleinen räumlichen Ausschnitt als lokale Sicherung bereitstellen.
-- Screenshots der Portalsuche und Metadatenseiten ergänzen.
-- Feldnamen mit den Aufgaben in unit12-03_vektoren_qgis.md abstimmen.
--->

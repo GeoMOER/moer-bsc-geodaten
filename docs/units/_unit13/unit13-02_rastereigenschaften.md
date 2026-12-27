@@ -8,8 +8,6 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Eigenschaften erklären, die vor Anzeige, Kombination und Interpretation eines Rasters geprüft werden müssen. -->
-
 ## Raster sind mehr als Zellwerte
 
 Damit Rasterwerte räumlich richtig zugeordnet und fachlich sinnvoll interpretiert werden können, benötigen wir weitere Informationen. Besonders wichtig sind:
@@ -148,7 +146,9 @@ Ein Raster kann mehrere Bänder besitzen. Prüfen Sie deshalb:
 
 Bei einem digitalen Geländemodell erwarten wir gewöhnlich ein Band mit Höhenwerten. Bei Satellitendaten können dagegen viele spektrale Bänder enthalten sein.
 
-## NoData ist nicht null
+<a id="nodata-ist-nicht-null"></a>
+
+## NoData, NULL und der Wert 0
 
 Ein **NoData-Wert** kennzeichnet Zellen, für die kein gültiger fachlicher Wert vorliegt.
 
@@ -167,7 +167,7 @@ Der Zahlenwert `0` kann dagegen ein gültiger Wert sein:
 * 0 Grad Celsius oder
 * eine gültige Kategorie mit dem Code 0.
 
-> **NoData bedeutet „kein gültiger Wert“. Null bedeutet „der gültige Wert ist 0“.**
+> **NoData bedeutet „kein gültiger Wert“. In der Ergebnistabelle steht dafür `NULL`. Eine numerische 0 ist ein gültiger Wert.**
 
 Manche Dateiformate speichern für NoData einen besonderen Zahlenwert wie `-9999`. QGIS muss wissen, dass dieser Wert nicht in Berechnungen oder Farbskalen einbezogen werden soll.
 
@@ -244,33 +244,11 @@ Dokumentieren Sie für einen Rasterdatensatz mindestens:
 | Genauigkeit | Welche Unsicherheiten werden angegeben? |
 | Lizenz | Wie dürfen die Daten verwendet werden? |
 
-## Übung: Zwei Raster vergleichen
+<a id="übung-zwei-raster-vergleichen"></a>
 
-Vergleichen Sie zwei gedachte Höhenraster desselben Gebietes:
+## Am Marburger Beispiel
 
-| Eigenschaft | Raster A | Raster B |
-|---|---:|---:|
-| Zellgröße | 10 m | 100 m |
-| Zeilen | 5.000 | 500 |
-| Spalten | 5.000 | 500 |
-| Datentyp | Ganzzahl | Fließkommazahl |
-| NoData | -9999 | nicht dokumentiert |
-
-Beantworten Sie:
-
-1. Welches Raster besitzt das feinere Gitter?
-2. Wie viele Zellen besitzt jedes Raster?
-3. Welches Raster ist vermutlich größer? Welche weitere Information wäre für eine genaue Aussage nötig?
-4. Können wir allein aus der Zellgröße schließen, welches Raster genauere Höhenwerte besitzt?
-5. Welches Problem entsteht bei Raster B durch die fehlende NoData-Dokumentation?
-
-<!-- Lösungshinweise für Lehrende:
-1. Raster A.
-2. A: 25.000.000; B: 250.000 Zellen.
-3. Vermutlich A; zusätzlich sind unter anderem Datentyp, Kompression und Zahl der Bänder nötig.
-4. Nein, Wert- und Lagegenauigkeit sowie Entstehungsmethode fehlen.
-5. Fehlende Werte könnten als gültige Höhen interpretiert werden; Statistiken und Darstellung können dadurch falsch sein.
--->
+Ein Quadrat von 20 km Seitenlänge mit 2 000 Spalten hat 10 m breite Zellen. Ein zweites Raster kann dieselbe Zellgröße haben und trotzdem um 5 m versetzt beginnen. Für einen zellweisen Vergleich prüfen Sie daher auch den Ursprung und die Ausdehnung.
 
 ## Zusammenfassung
 
@@ -288,20 +266,3 @@ Beantworten Sie:
 * [QGIS-Dokumentation: Rastereigenschaften](https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_properties.html)
 * [QGIS-Dokumentation: Rasterdaten](https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/raster_data.html)
 * [Hessen Geodatenmanagement: Open Data](https://hvbg.hessen.de/geoinformation/open-data)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Mögliche Abbildungen:
-- dasselbe Gebiet mit grobem und feinem Rastergitter
-- zwei gleich große, aber gegeneinander verschobene Rastergitter
-- gültiger Wert 0 neben NoData-Zellen
-- kategoriales Resampling mit falschem Zwischenwert
-- unveränderte Zellwerte mit zwei verschiedenen Farbskalen
-
-Didaktisch wichtig:
-- „hohe Auflösung“ ist mehrdeutig; besser konkrete Zellgröße nennen.
-- Auflösung, Genauigkeit und Präzision nicht vermischen.
-- Resampling nur konzeptionell behandeln; in der Praxisübung ist keine eigenständige Reprojektion erforderlich.
-- Speicherbedarf nicht allein aus Zellzahl ableiten; Datentyp, Bänder und Kompression erwähnen.
--->

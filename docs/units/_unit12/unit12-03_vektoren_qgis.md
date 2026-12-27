@@ -8,196 +8,69 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Rückblick: Welche Inhalte aus den vorherigen Seiten werden benötigt? -->
-
-> **Verbindlicher Praxisweg:** Die [QGIS-Kurzcheckliste für Unit 12]({{ '/material/qgis-kernpfade.html#unit12' | relative_url }}) bündelt die Attributauswahl, beide räumlichen Auswahlen und die drei zu speichernden Ergebnislayer.
-
 ## Rückblick
 
-Wir kennen nun drei Vektorgeometrien:
-
-- **Punkte** für einzelne Positionen,
-- **Linien** für längliche Objekte,
-- **Polygone** für Flächen.
-
-Außerdem haben wir in Geoportalen nach geeigneten Datensätzen gesucht und deren Metadaten geprüft. Jetzt führen wir die Daten in QGIS zusammen.
-
-Unsere Leitfrage lautet:
-
-> **Welche Artenbeobachtungen und Gewässer liegen in beziehungsweise schneiden ausgewählte Schutzgebiete?**
+In Unit 11 haben Sie Zeilen anhand eines Werts ausgewählt. Jetzt wählen Sie zuerst Gebiete anhand ihrer Kategorie aus. Danach entscheidet die Lage zu diesen Gebieten darüber, welche Punkte und Gewässerlinien dazugehören.
 
 ## Projekt vorbereiten
 
-Verwenden Sie den entpackten Ordner aus dem [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}):
-
-```text
-marburg_geodaten/
-  data_raw/
-  data_output/
-  documentation/
-  unit12_vectors.qgz
-```
-
-1. Öffnen Sie QGIS und erstellen Sie ein neues Projekt.
-2. Speichern Sie es als **`unit12_vectors.qgz`**.
-3. Stellen Sie das seit Unit 10 verwendete Projekt-CRS ein: **`EPSG:25832`**.
-4. Speichern Sie das Projekt erneut.
-
-Für Messungen in Metern beziehungsweise Quadratmetern benötigen wir ein geeignetes **projiziertes CRS**. Für Daten in Deutschland kann – abhängig vom Untersuchungsgebiet – beispielsweise ein UTM-Koordinatensystem geeignet sein.
-
-<!-- Lehrende: Projekt-CRS verbindlich festlegen, zum Beispiel ETRS89 / UTM Zone 32N (EPSG:25832), und mit allen bereitgestellten Daten testen. -->
+Öffnen Sie in QGIS 3.44.15 ein neues Projekt in `EPSG:25832`. Speichern Sie es im Hauptordner `marburg_geodaten` als `unit12_vectors.qgz`. Öffnen Sie `documentation/unit12.txt` im Editor. [Übungspaket]({{ '/material/marburg.html' | relative_url }}) · [Kurzweg]({{ '/material/qgis-kernpfade.html' | relative_url }}#unit12)
 
 ## Layer laden
 
-Laden Sie diese drei Layer:
+Klappen Sie im QGIS-Browser die GeoPackages auf. Laden Sie die folgenden Layer per Doppelklick.
 
-| Layer | Geometrie | Herkunft |
-|---|---|---|
-| `unit11_results.gpkg/gbif_checked` | Punkt | Ergebnis aus Unit 11 oder schemaidentischer Ersatzlayer |
-| `gewaesser` | Linie | `data_raw/marburg_basis.gpkg` |
-| `schutzgebiete` | Polygon | `data_raw/marburg_basis.gpkg` |
+| Datei | Layer | Geometrie | Zeilen |
+|---|---|---|---:|
+| `data_output/unit11_results.gpkg` | `gbif_checked` | Punkt | 56 |
+| `data_raw/marburg_basis.gpkg` | `gewaesser` | Linie | 412 |
+| `data_raw/marburg_basis.gpkg` | `schutzgebiete` | Polygon | 22 |
 
-Je nach Datenquelle können Sie die Layer über **Layer hinzufügen**, den **Browser** oder die **Datenquellenverwaltung** laden.
-
-Benennen Sie die Layer im Layerfenster eindeutig, zum Beispiel:
-
-- `GBIF – geprüfte Beobachtungen`
-- `Gewässer`
-- `Schutzgebiete`
+Bei fehlender eigener Punktdatei verwenden Sie `ersatz/unit11_results.gpkg`. Vermerken Sie das im Protokoll.
 
 ## Eingangsdaten kontrollieren
 
-Prüfen Sie jeden Layer, bevor Sie ihn weiterverarbeiten.
-
-| Kontrolle | Punktlayer | Linienlayer | Polygonlayer |
-|---|---|---|---|
-| Layername | `[eintragen]` | `[eintragen]` | `[eintragen]` |
-| Geometrietyp | Punkt | Linie | Polygon |
-| CRS | `[eintragen]` | `[eintragen]` | `[eintragen]` |
-| Anzahl Features | `[eintragen]` | `[eintragen]` | `[eintragen]` |
-| wichtiges Attribut | `[eintragen]` | `[eintragen]` | `[eintragen]` |
-| räumliche Ausdehnung plausibel? | ja / nein | ja / nein | ja / nein |
-
-Zoomen Sie auf jeden Layer und öffnen Sie seine Attributtabelle. Ein formal korrekt geladener Layer kann inhaltlich trotzdem ungeeignet sein – etwa weil er ein anderes Gebiet oder einen unerwarteten Datenstand abbildet.
-
-> **Kontrollpunkt:** Im bereitgestellten Snapshot enthält der Punktlayer 56 Features, der Gewässerlayer 412 Features und der Schutzgebietslayer 22 Features. Abweichungen werden vor der Auswahl geklärt.
+Prüfen Sie unter **Eigenschaften → Information** den Geometrietyp und das Layer-CRS `EPSG:25832`. Öffnen Sie die Attributtabellen und vergleichen Sie die Zahlen oben. In `documentation/quellen.txt` finden Sie Herausgeber, Datenstand und Nutzungsbedingungen. Die amtlichen Objekte schneiden das 20-km-Rechteck um Marburg und können darüber hinausreichen.
 
 ## Layer sinnvoll anordnen
 
-Die Reihenfolge im Layerfenster beeinflusst, was sichtbar ist. Eine sinnvolle Reihenfolge ist:
-
-1. Beobachtungspunkte,
-2. Gewässerlinien,
-3. Schutzgebietspolygone,
-4. Hintergrundkarte.
-
-Gestalten Sie die Schutzgebiete mit einer transparenten oder nur leicht gefüllten Fläche, damit darunterliegende Informationen sichtbar bleiben. Verwenden Sie für Gewässer eine gut erkennbare Linienfarbe und für Beobachtungen ein kontrastierendes Punktsymbol.
-
-Wenn ein geeignetes Kategorienfeld vorhanden ist, können Sie Schutzgebiete oder Gewässer **kategorisiert** symbolisieren. Prüfen Sie zuvor, welche Werte tatsächlich im Feld vorkommen.
-
-<!-- Lehrende: Konkrete Feldnamen und sinnvolle Kategorien nach Auswahl der Datensätze ergänzen. -->
+Ziehen Sie im Layerbereich die Punkte nach oben, darunter die Gewässer und zuletzt die Flächen. Zoomen Sie auf den Punktlayer. Ein WMS wie in Unit 10 liefert ein Kartenbild. Die räumliche Auswahl benötigt die Geometrien aus dem GeoPackage.
 
 ## Nach Attributen auswählen
 
-Eine Attributauswahl nutzt Angaben aus der Tabelle. Damit können wir beispielsweise:
+1. Öffnen Sie die Tabelle von `schutzgebiete`. Wählen Sie **Objekte nach Ausdruck wählen** und erstellen Sie mit dem Ausdruck unten eine neue Auswahl.
+2. Prüfen Sie die markierten Zeilen. Zehn der 22 Objekte gehören zur Kategorie FFH (Fauna-Flora-Habitat).
+3. Rechtsklick auf `schutzgebiete` → **Exportieren → Gewählte Objekte speichern als …**. Wählen Sie **GeoPackage**, die Datei `data_output/unit12_results.gpkg`, den Layernamen `schutzgebiete_auswahl` und `EPSG:25832`. Laden Sie die gespeicherte Auswahl ins Projekt. Blenden Sie die 22 ursprünglichen Gebiete aus.
 
-- nur Naturschutzgebiete einer bestimmten Kategorie auswählen,
-- nur Gewässer eines bestimmten Typs anzeigen,
-- Beobachtungen aus einem bestimmten Zeitraum auswählen.
-
-1. Öffnen Sie die Attributtabelle des Polygonlayers.
-2. Untersuchen Sie die Werte des vorgegebenen Feldes **`kategorie`**.
-3. Wählen Sie mit einem Ausdruck die Kategorie **FFH** aus.
-4. Prüfen Sie die Auswahl sowohl in der Tabelle als auch auf der Karte.
-
-Ein beispielhafter Ausdruck sieht so aus:
-
-```text
+```sql
 "kategorie" = 'FFH'
 ```
 
-Die Auswahl umfasst 10 FFH-Features. Exportieren Sie **nur die ausgewählten Features** nach `data_output/unit12_results.gpkg` als `schutzgebiete_auswahl`. Laden Sie diesen Layer und verwenden Sie ihn in den folgenden räumlichen Auswahlen als Vergleichslayer.
+**Für alle weiteren Exporte** wählen Sie dieselbe Datei und jeweils einen neuen Layernamen. Fügen Sie den Layer dem vorhandenen GeoPackage hinzu. Brechen Sie ab, wenn QGIS die gesamte Datei überschreiben würde. [Direkt zur räumlichen Auswahl](#räumlich-auswählen)
 
 ## Längen und Flächen bestimmen
 
-Dieser zusätzliche Arbeitsschritt ist freiwillige Vertiefung. Für die Kernübung gehen wir direkt zur räumlichen Auswahl über.
+**Freiwilliger Anschluss an Unit 09.** Mit **Geometrieattribute hinzufügen** können Sie für den Gewässerlayer die Länge und für die Schutzgebiete die Fläche berechnen. Wählen Sie die Berechnung im Layer-CRS und kontrollieren Sie die Einheiten m und m². Ein Meter als Einheit garantiert keine verzerrungsfreie Messung.
 
-Linien besitzen eine Länge; Polygone besitzen Fläche und Umfang. Diese Größen können wir mit dem Werkzeug **Geometrieattribute hinzufügen** berechnen.
+Für die Beispielstationen Cappel (8,77° O, 50,78° N) und Marbach (8,73° O, 50,82° N) beträgt der geradlinige Abstand im UTM-Gitter EPSG:25832 rund **5 266,0 m**. Die kürzeste Strecke auf dem WGS-84-Ellipsoid beträgt **5 268,1 m**. Wenn Sie für eine Übersicht höchstens 10 m Projektionsabweichung zulassen, liegen die rund 2,1 m Unterschied innerhalb dieser Toleranz. Die gerundeten Stationskoordinaten begrenzen die Aussage über die tatsächlichen Orte zusätzlich.
 
-1. Öffnen Sie die **Verarbeitungswerkzeuge**.
-2. Suchen Sie nach **Geometrieattribute hinzufügen**.
-3. Wählen Sie den Gewässerlayer als Eingabelayer.
-4. Verwenden Sie das im Kurs vorgegebene CRS beziehungsweise die vorgegebenen Maßeinheiten.
-5. Speichern Sie das Ergebnis im Ordner `data_output/` oder in einem GeoPackage.
-6. Wiederholen Sie den Vorgang für die Schutzgebiete.
+![Zwei Referenzflächen von je 100 Quadratkilometern bei 30 und 60 Grad Nord. In Web Mercator erscheinen sie mit 133,8 und 398,7 Quadratkilometern im Kartengitter.]({{ '/assets/images/unit12/flaechenvergleich.svg' | relative_url }})
 
-Kontrollieren Sie anschließend die neuen Attributfelder.
-
-> Zahlen sind nur dann sinnvoll interpretierbar, wenn CRS und Einheit passen. Längen in Grad sind keine Längen in Metern.
+Beide Modellflächen sind im flächentreuen Gitter EPSG:6933 Quadrate mit 10 km Seitenlänge, zentriert auf 10° Ost bei 30° und 60° Nord. Dort bleibt das Verhältnis 1 zu 1 erhalten. In Web Mercator wirkt die nördliche Fläche rund dreimal so groß. Die angegebenen Werte beziehen sich auf die Flächen im jeweiligen Kartengitter.
 
 ## Räumlich auswählen
 
-Eine räumliche Auswahl verwendet nicht die Attributwerte, sondern die **Lage der Geometrien zueinander**.
-
-Wir nutzen das Werkzeug **Nach Position selektieren**. Es benötigt:
-
-- einen Eingabelayer, dessen Features ausgewählt werden,
-- eine räumliche Beziehung,
-- einen Vergleichslayer.
-
 ### Beobachtungen in Schutzgebieten
 
-1. Öffnen Sie **Nach Position selektieren**.
-2. Wählen Sie die GBIF-Beobachtungen als Eingabelayer.
-3. Verwenden Sie die räumliche Beziehung **schneidet** (`intersects`).
-4. Wählen Sie `schutzgebiete_auswahl` als Vergleichslayer.
-5. Führen Sie das Werkzeug aus.
-6. Öffnen Sie die Attributtabelle des Punktlayers und zeigen Sie nur ausgewählte Features an.
-
-Wir verwenden hier zunächst **schneidet**, weil damit auch ein Punkt auf einer Polygongrenze erfasst wird. Die strengere Beziehung **liegt innerhalb** kann Randfälle anders behandeln.
-
-Notieren Sie:
-
-- Anzahl aller Beobachtungen: **`[eintragen]`**
-- Anzahl ausgewählter Beobachtungen: **`[eintragen]`**
-- Anteil ausgewählter Beobachtungen: **`[eintragen]`**
-
-> **Kontrollwert:** Mit der vorgegebenen Auswahlregel werden 4 der 56 Beobachtungen getroffen.
+1. Öffnen Sie **Verarbeitung → Werkzeugkiste** und suchen Sie **Nach Position selektieren**.
+2. Wählen Sie bei **Objekte wählen aus** den Layer `gbif_checked`. Aktivieren Sie nur **schneidet** (`intersects`). Vergleichslayer ist `schutzgebiete_auswahl` mit allen zehn FFH-Objekten. Erstellen Sie eine neue Auswahl.
+3. Prüfen Sie die markierten Punkte in der Attributtabelle. Exportieren Sie nur die Auswahl wie oben in dieselbe Datei, diesmal als `gbif_in_schutzgebieten`.
 
 ### Gewässer, die Schutzgebiete schneiden
 
-Wiederholen Sie die räumliche Auswahl:
-
-1. Gewässer als Eingabelayer,
-2. **schneidet** als räumliche Beziehung,
-3. `schutzgebiete_auswahl` als Vergleichslayer.
-
-Notieren Sie:
-
-- Anzahl aller Gewässer-Features: **`[eintragen]`**
-- Anzahl ausgewählter Gewässer-Features: **`[eintragen]`**
-
-> **Kontrollwert:** Mit der vorgegebenen Auswahlregel werden 106 der 412 Gewässer-Features getroffen.
-
-Ein ausgewähltes Linien-Feature kann ein Schutzgebiet nur kurz berühren oder vollständig hindurchführen. Die Auswahl beantwortet daher zunächst nur, **ob** eine räumliche Beziehung besteht – nicht, wie groß der betroffene Linienabschnitt ist.
+Wiederholen Sie den Lagevergleich mit `gewaesser` als Eingabe und denselben zehn FFH-Objekten. Speichern Sie die markierten Linien als `gewaesser_an_schutzgebieten`. Sie können beide Lagevergleiche in beliebiger Reihenfolge ausführen.
 
 ## Auswahl und Ergebnis unterscheiden
-
-Eine Auswahl markiert vorhandene Features nur vorübergehend. Sie erzeugt noch keinen neuen Datensatz.
-
-Wenn Sie die ausgewählten Features dauerhaft speichern möchten:
-
-1. Klicken Sie mit der rechten Maustaste auf den Layer.
-2. Wählen Sie **Exportieren → Ausgewählte Objekte speichern als …**.
-3. Verwenden Sie `data_output/unit12_results.gpkg`.
-4. Geben Sie dem neuen Layer einen eindeutigen Namen.
-
-Die verbindlichen Layernamen sind:
-
-- `gbif_in_schutzgebieten`
-- `gewaesser_an_schutzgebieten`
-
-Prüfen Sie nach dem Export, ob Featureanzahl, Geometrie und CRS plausibel sind.
 
 [![Dieselbe Linie schneidet dasselbe Polygon. Intersects markiert die vollständige Linie einschließlich der äußeren Abschnitte; Clip erzeugt eine neue, an der Polygongrenze gekürzte Ausgabegeometrie.]({{ '/assets/images/unit12/auswahl-zuschneiden.svg' | relative_url }})]({{ '/assets/images/unit12/auswahl-zuschneiden.svg' | relative_url }})
 
@@ -205,39 +78,30 @@ Prüfen Sie nach dem Export, ob Featureanzahl, Geometrie und CRS plausibel sind.
 
 ## Ergebnisse vorsichtig interpretieren
 
-Die räumliche Auswahl liefert ein technisch eindeutiges Ergebnis. Die fachliche Aussage kann dennoch unsicher sein.
-
-Beachten Sie unter anderem:
-
-- Eine GBIF-Koordinate kann ungenau sein.
-- Die Schutzgebietsgrenze ist ein räumliches Modell und kann generalisiert sein.
-- Datenstände der Layer können voneinander abweichen.
-- Ein Beobachtungspunkt im Schutzgebiet beweist keinen ursächlichen Zusammenhang.
-- Ein Linien-Feature kann mehrfach oder nur zu einem kleinen Teil ein Gebiet schneiden.
-
-Besonders bei Punkten nahe einer Grenze sollte die Koordinatenunsicherheit aus Unit 11 berücksichtigt werden.
+**Schneidet** bedeutet, dass es mindestens einen gemeinsamen Ort gibt. Auch ein Punkt auf dem Rand zählt. **Liegt innerhalb** würde diesen Randpunkt ausschließen. Die Prüfung verwendet die gespeicherte Koordinate. Bei 25 m Unsicherheitsradius kann der tatsächliche Ort außerhalb liegen. Jede markierte Eingabezeile zählt einmal, selbst wenn sie mehrere Gebiete trifft.
 
 ## Häufige Probleme
 
-| Problem | Mögliche Ursache | Kontrolle oder Lösung |
-|---|---|---|
-| Layer liegen nicht übereinander | falsches oder fehlendes CRS | CRS der Layer und des Projekts prüfen |
-| Polygon verdeckt andere Layer | deckende Füllung oder falsche Reihenfolge | Transparenz und Layerreihenfolge ändern |
-| keine Features werden ausgewählt | falsche Layer oder räumliche Beziehung | Eingabe- und Vergleichslayer kontrollieren |
-| Längen oder Flächen sind unplausibel | ungeeignetes CRS oder falsche Einheit | projiziertes CRS und Maßeinheit prüfen |
-| Auswahl verschwindet | Auswahl wurde aufgehoben oder Projekt nicht gespeichert | benötigte Features exportieren |
-| Feldname aus der Anleitung fehlt | anderer Datenstand oder Datensatz | Attributtabelle und Metadaten prüfen |
+| Beobachtung | Kontrolle |
+|---|---|
+| 22 Gebiete im Vergleich | Laden Sie die gespeicherte Auswahl mit zehn FFH-Objekten. |
+| 56 Punkte oder 412 Linien im Export | Prüfen Sie die Markierung und exportieren Sie nur gewählte Objekte. |
+| Ein Ergebnis fehlt | Prüfen Sie, ob der letzte Export die ganze Datei ersetzt hat. Laden Sie bei Bedarf den gleichnamigen Layer aus `ersatz/unit12_results.gpkg` und dokumentieren Sie den Grund. |
 
-## Kurzübung
+<a id="kurzübung"></a>
 
-Beantworten Sie mit den bereitgestellten Daten:
+## Ergebnis erneut öffnen
 
-1. Wie viele Artenbeobachtungen schneiden mindestens ein Schutzgebiet?
-2. Wie viele Gewässer-Features schneiden mindestens ein Schutzgebiet?
-3. Welche Attribute helfen Ihnen, die ausgewählten Features fachlich zu verstehen?
-4. Welche Unsicherheit schränkt Ihre Antwort am stärksten ein?
+Entfernen Sie die drei Ergebnislayer aus dem Projekt und laden Sie sie im Browser aus `data_output/unit12_results.gpkg` neu. Kontrollieren Sie Quellen, CRS und Anzahlen. Halten Sie in `documentation/unit12.txt` die Regel, Zahlen und die Bedeutung einer ausgewählten Linie fest. Speichern Sie Text und Projekt.
 
-Speichern Sie das QGIS-Projekt und exportieren Sie die beiden Auswahlergebnisse in ein GeoPackage.
+<details markdown="1">
+<summary>Vergleich mit dem Kursdatensatz</summary>
+
+Zehn FFH-Objekte, vier Nachweise und 106 vollständige Gewässerlinien. Unter den Treffern ist die Meldung `5017842469`. Ein Abschnitt kann teilweise außerhalb liegen. Die Zahl 106 zählt Linienobjekte. Mehrere können zum selben Fluss gehören.
+
+</details>
+
+Für die Höhenabfrage in Unit 13 bleibt `gbif_checked` mit allen 56 Nachweisen erhalten.
 
 ## Zusammenfassung
 
@@ -252,15 +116,3 @@ Speichern Sie das QGIS-Projekt und exportieren Sie die beiden Auswahlergebnisse 
 - [QGIS-Dokumentation: Nach Position selektieren](https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorselection.html)
 - [QGIS-Dokumentation: Geometrieattribute hinzufügen](https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html)
 - [QGIS-Dokumentation: Eigenschaften von Vektorlayern](https://docs.qgis.org/latest/en/docs/user_manual/working_with_vector/vector_properties.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-TODO Lehrende vor Durchführung:
-- Projektion und EPSG-Code verbindlich festlegen.
-- Dateinamen und Feldnamen an die tatsächlich bereitgestellten Daten anpassen.
-- Erwartete Featurezahlen für die Kontrollpunkte ermitteln.
-- Screenshots für Layerreihenfolge, Symbolisierung, Geometrieattribute und räumliche Auswahl ergänzen.
-- Prüfen, ob die deutsche QGIS-Oberfläche das Werkzeug in der eingesetzten Version als „Nach Position selektieren“ oder leicht abweichend bezeichnet.
-- Optional eine bereits geprüfte GeoPackage-Datei als Ausweichlösung bereitstellen.
--->

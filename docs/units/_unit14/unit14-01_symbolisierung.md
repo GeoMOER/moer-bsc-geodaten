@@ -8,8 +8,6 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Symbolisierung als fachliche Entscheidung und nicht als dekorativen Arbeitsschritt einführen. -->
-
 ## Eine Karte ist eine Auswahl
 
 Eine Karte kann nicht alle Eigenschaften eines Datensatzes gleichzeitig zeigen. Wir wählen aus:
@@ -293,40 +291,14 @@ Speichern Sie wichtige Gestaltungsentscheidungen im QGIS-Projekt. Eine exportier
 | Rot-Grün-Unterscheidung | für manche Personen schwer lesbar | andere Palette und zusätzliche Variable verwenden |
 | unverständliche Layernamen | Legende bleibt technisch | kurze fachliche Bezeichnungen vergeben |
 
-## Kurze Übung
+<a id="kurze-übung"></a>
+<a id="1-palette-auswählen"></a>
+<a id="2-visuelle-hierarchie-herstellen"></a>
+<a id="3-entscheidung-begründen"></a>
 
-### 1. Palette auswählen
+## Am Marburger Beispiel
 
-Welche Palette ist geeignet?
-
-1. Schutzgebietstypen,
-2. Höhe von niedrig nach hoch,
-3. Temperaturabweichung unter und über null,
-4. Landbedeckungsklassen.
-
-### 2. Visuelle Hierarchie herstellen
-
-Verwenden Sie `unit14_start.qgz` mit den vorbereiteten GBIF-Punkten und höchstens dem dort vorhandenen zurückhaltenden Hintergrundlayer. Gestalten Sie die Karte so, dass die Beobachtungspunkte zuerst auffallen und der Hintergrund nur den notwendigen Kontext liefert. Das zusätzliche Laden und Vergleichen von DGM, Schutzgebieten und Gewässern gehört zur freiwilligen Vertiefung.
-
-### 3. Entscheidung begründen
-
-Dokumentieren Sie für jeden sichtbaren Layer:
-
-| Layer | dargestelltes Attribut | Symbolisierung | Begründung |
-|---|---|---|---|
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | `[eintragen]` |
-
-<!-- Lösungshinweise für Lehrende:
-Übung 1:
-1. qualitativ.
-2. sequentiell.
-3. divergierend mit neutralem Mittelpunkt bei 0.
-4. qualitativ.
-
-Übung 2/3:
-- keine eindeutige Musterlösung; Aussageziel und Lesbarkeit müssen begründet werden.
-- DGM zurückhaltend, Punkte kontrastreich, Polygonflächen transparent, Gewässer optional und dezent.
--->
+Im Marburger Beispiel zeigt das Punktsymbol eine Meldung und seine Helligkeit die Höhenklasse. Die Flächenfarbe des Geländes bleibt im Hintergrund. Damit die hellste Klasse sichtbar bleibt, hilft eine dünne dunkle Umrandung. Das FFH-Ergebnis aus Unit 12 würde eine zweite Frage einführen und bleibt hier ausgeblendet.
 
 ## Zusammenfassung
 
@@ -343,20 +315,3 @@ Dokumentieren Sie für jeden sichtbaren Layer:
 * [QGIS-Dokumentation: Eigenschaften und Symbolisierung von Vektorlayern](https://docs.qgis.org/latest/en/docs/user_manual/working_with_vector/vector_properties.html)
 * [QGIS-Übung: Grundlagen der Symbolisierung](https://docs.qgis.org/latest/en/docs/training_manual/basic_map/symbology.html)
 * [QGIS-Dokumentation: Rastereigenschaften und Symbolisierung](https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_properties.html)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Mögliche Abbildungen:
-- qualitative, sequentielle und divergierende Palette nebeneinander
-- Punkt, Linie, Polygon und Raster mit passenden visuellen Variablen
-- dieselbe Karte ohne und mit klarer visueller Hierarchie
-- problematische Rot-Grün-Karte und zugänglichere Alternative
-- deckendes und transparentes Schutzgebietspolygon über einem Raster
-
-Didaktisch wichtig:
-- Symbolisierung nicht mit Klassifizierung vermischen: Hier Grundprinzipien, nächste Seite Klassengrenzen.
-- Einzelsymbol als legitime und oft beste Lösung darstellen.
-- Naturfarbassoziationen nur als mögliche Konvention, nicht als zwingende Regel erklären.
-- Keine feste Pflichtliste sichtbarer Layer vorgeben; Relevanz zur Frage entscheidet.
--->

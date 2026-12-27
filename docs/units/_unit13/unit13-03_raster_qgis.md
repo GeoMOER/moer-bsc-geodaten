@@ -8,294 +8,102 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Rückblick: Welche Inhalte aus den vorherigen Seiten werden benötigt? -->
-
-> **Verbindlicher Praxisweg:** Die [QGIS-Kurzcheckliste für Unit 13]({{ '/material/qgis-kernpfade.html#unit13' | relative_url }}) bündelt Rasterprüfung, Abtasten, Ergebniskontrolle und Ausgabe. Histogramme und weitere Rastervergleiche sind freiwillige Vertiefung.
-
 ## Rückblick
 
-Wir wissen nun, dass ein Raster aus räumlich verorteten Zellen und Zellwerten besteht. Für seine Interpretation benötigen wir unter anderem Zellgröße, CRS, Ausdehnung, Bandbedeutung, Einheit und NoData-Definition.
-
-In QGIS untersuchen wir diese Eigenschaften an einem digitalen Geländemodell und verbinden es anschließend mit dem geprüften GBIF-Punktlayer.
-
-Unsere Leitfrage lautet:
-
-> **Auf welcher Geländehöhe liegen die dokumentierten Artenbeobachtungen?**
+Vier der 56 Nachweise treffen ein FFH-Gebiet. Für die Höhenfrage verwenden wir wieder **alle 56 Nachweise aus Unit 11**. Die Auswahl aus Unit 12 würde die Frage auf Schutzgebiete einschränken.
 
 ## Daten und Projekt vorbereiten
 
-Verwenden Sie den entpackten Ordner aus dem [Marburger Übungspaket und Anleitung]({{ '/material/marburg.html' | relative_url }}):
-
-```text
-marburg_geodaten/
-  data_raw/
-  data_output/
-  documentation/
-  unit13_raster.qgz
-```
-
-Benötigt werden:
-
-| Datensatz | Datenmodell | Verwendung |
-|---|---|---|
-| digitales Geländemodell | kontinuierliches Raster | Geländehöhe |
-| geprüfte GBIF-Beobachtungen | Punktvektor | Positionen der Beobachtungen |
-| optional: Untersuchungsgebiet | Polygonvektor | räumliche Orientierung |
-
-Speichern Sie ein neues QGIS-Projekt als **`unit13_raster.qgz`** und stellen Sie das seit Unit 10 verwendete Projekt-CRS ein: **`EPSG:25832`**.
-
-<!-- Lehrende: DGM-Ausschnitt, Höhenbezug, Einheit, Zellgröße, Lizenz und EPSG-Code verbindlich dokumentieren. -->
+Legen Sie in QGIS 3.44.15 das Projekt `unit13_raster.qgz` mit `EPSG:25832` im Hauptordner `marburg_geodaten` an. Öffnen Sie `documentation/unit13.txt` im Editor. [Übungspaket]({{ '/material/marburg.html' | relative_url }}) · [Kurzweg]({{ '/material/qgis-kernpfade.html' | relative_url }}#unit13)
 
 ## Rasterlayer laden
 
-Das Lehrprodukt enthält 10-m-Mittelwerte aus den DGM1-Kacheln des amtlichen Marburger Downloadpakets. Es deckt nur einen Teil unseres 20-km-Rechtecks ab. Außerhalb der verfügbaren Kacheln steht NoData (-9999); dies ist keine Geländehöhe. Quellen, Befliegungsdaten und Bearbeitung sind in `documentation/quellen.txt` festgehalten.
-
-1. Öffnen Sie die **Datenquellenverwaltung** oder den QGIS-Browser.
-2. Wählen Sie die bereitgestellte Rasterdatei **`data_raw/dgm_marburg_10m.tif`**.
-3. Fügen Sie den Rasterlayer zum Projekt hinzu.
-4. Benennen Sie den Layer im Layerfenster eindeutig, zum Beispiel **`DGM – Geländehöhe`**.
-5. Zoomen Sie auf den Layer.
-
-QGIS wählt zunächst eine Standarddarstellung. Diese Darstellung ist noch keine vollständige fachliche Prüfung des Datensatzes.
+Laden Sie im Browser `data_raw/dgm_marburg_10m.tif` per Doppelklick. Wählen Sie mit der rechten Maustaste **Auf Layer zoomen**.
 
 ## Datenquelle dokumentieren
 
-Ergänzen Sie die Angaben anhand der bereitgestellten Metadaten:
-
-| Merkmal | Angabe |
-|---|---|
-| genauer Titel | `[eintragen]` |
-| Herausgeber | `[eintragen]` |
-| dargestellte Größe | Geländehöhe |
-| Einheit | `[eintragen]` |
-| Zellgröße | `[eintragen]` |
-| CRS | `[eintragen]` |
-| Datenstand | `[eintragen]` |
-| Höhenbezug | `[eintragen]` |
-| NoData-Wert | `[eintragen]` |
-| Lizenz | `[eintragen]` |
-| Quelle/URL | `[eintragen]` |
-
-Digitale Geländemodelle des Landes Hessen werden durch das [Hessen Geodatenmanagement](https://hvbg.hessen.de/landesvermessung/geotopographie/3d-daten/digitale-gelaendemodelle) beschrieben und im Rahmen des hessischen Open-Data-Angebots bereitgestellt. Für die Übung wird ein vorbereiteter Ausschnitt verwendet, damit alle mit demselben Datenstand arbeiten.
+Das Kursraster stammt aus dem ATKIS DGM1 von Hessen Geodatenmanagement (Datenlizenz Deutschland – Zero 2.0). Das Paket mittelt je 10-m-Zelle die verfügbaren DGM1-Werte. Bei unvollständiger Abdeckung können nur Teile der Zelle zum Mittel beitragen. Prüfen Sie den Herkunftsnachweis in `documentation/quellen.txt`.
 
 ## Rastereigenschaften prüfen
 
-Öffnen Sie mit einem Doppelklick auf den Layer seine **Eigenschaften**. Untersuchen Sie insbesondere die Bereiche **Information**, **Quelle** und **Symbolisierung**.
+Öffnen Sie **Layereigenschaften → Information**. Vergleichen Sie die Angaben mit der Dokumentation.
 
-Notieren Sie:
-
-| Eigenschaft | Ergebnis |
+| Eigenschaft | Kursraster |
 |---|---|
-| Breite in Spalten | `[eintragen]` |
-| Höhe in Zeilen | `[eintragen]` |
-| Anzahl Bänder | `[eintragen]` |
-| Datentyp | `[eintragen]` |
-| Zellgröße x | `[eintragen]` |
-| Zellgröße y | `[eintragen]` |
-| räumliche Ausdehnung | `[eintragen]` |
-| CRS | `[eintragen]` |
-| Minimum | `[eintragen]` |
-| Maximum | `[eintragen]` |
-| NoData definiert? | ja / nein; Wert: `[eintragen]` |
-
-Prüfen Sie anschließend:
-
-1. Passen Minimum und Maximum grundsätzlich zur Geländehöhe im Untersuchungsgebiet?
-2. Sind x- und y-Zellgröße gleich?
-3. Ist die Einheit des CRS für die angegebene Zellgröße geeignet?
-4. Deckt das Raster das erwartete Gebiet ab?
-
-Wenn Werte oder Ausdehnung unplausibel erscheinen, setzen Sie die Analyse zunächst nicht fort.
+| Spalten × Zeilen | 2 000 × 2 000 |
+| Zelle | 10 m × 10 m |
+| Ausdehnung in m | Ost 474 000 bis 494 000, Nord 5 619 000 bis 5 639 000 |
+| Lage und Höhenbezug | EPSG:25832, Höhen in Metern über NHN (DHHN2016_NH) |
+| Band | 1, Fließkommazahlen (Float32) |
+| NoData | −9999 kennzeichnet fehlende Werte |
 
 ## Zellstruktur sichtbar machen
 
-Zoomen Sie sehr weit in das Raster hinein, bis einzelne Zellen erkennbar werden.
-
-Beobachten Sie:
-
-* Die Zellgrenzen verlaufen regelmäßig.
-* Innerhalb einer Rasterzelle gilt ein gespeicherter Wert.
-* Die Darstellung kann geglättet erscheinen, obwohl das zugrunde liegende Raster aus diskreten Zellen besteht.
-
-Je nach Darstellungsoption kann QGIS beim Zoomen Werte interpoliert anzeigen. Die gespeicherten Zellwerte bleiben dadurch unverändert.
-
-## Zellwerte abfragen
-
-Aktivieren Sie das Werkzeug **Objekte abfragen** beziehungsweise **Identify Features** und klicken Sie an mehrere Stellen in das Raster.
-
-Notieren Sie drei Beispiele:
-
-| Position oder Ort | Wert in Band 1 | Einheit | plausibel? |
-|---|---:|---|---|
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | ja / nein |
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | ja / nein |
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | ja / nein |
-
-Klicken Sie außerdem außerhalb des gültigen Datenbereichs oder in eine NoData-Zelle. Vergleichen Sie die fehlende Ausgabe mit einem gültigen, niedrigen Höhenwert aus dem DGM. Ein gültiger Zahlenwert bleibt eine Zahl; NoData wird beim Abtasten als `NULL` übernommen. Der Begriffsklärung auf der Seite zu den Rastereigenschaften dient ein schematischer Nullwert, der kein Messwert aus dem Marburger Ausschnitt ist.
+Zoomen Sie weit hinein. Die 20 km breite Rasterdatei enthält auch Zellen ohne gültige Höhe. Die Ausdehnung allein sagt daher wenig über die nutzbare Abdeckung.
 
 ## Höhenwerte darstellen
 
-Für ein einbändiges kontinuierliches Höhenraster eignet sich die Darstellungsart **Einkanal-Pseudofarbe** beziehungsweise **Singleband pseudocolor**.
-
-1. Öffnen Sie **Layereigenschaften → Symbolisierung**.
-2. Wählen Sie die Darstellung **Einkanal-Pseudofarbe**.
-3. Verwenden Sie Band 1.
-4. Laden oder berechnen Sie Minimum und Maximum für den relevanten Datenausschnitt.
-5. Wählen Sie einen gut lesbaren sequentiellen Farbverlauf.
-6. Lassen Sie die Farben zunächst kontinuierlich interpolieren.
-7. Übernehmen Sie die Darstellung.
-
-Beschreiben Sie:
-
-- Welche Farbe steht für niedrige Werte?
-- Welche Farbe steht für hohe Werte?
-- Sind lokale Höhenunterschiede gut erkennbar?
-- Verändert die Farbskala die gespeicherten Werte?
-
-Die letzte Antwort lautet **nein**: Die Symbolisierung verändert nur die sichtbare Darstellung.
-
-<!-- Lehrende: Eine farbenblindheitsfreundliche Farbskala vorgeben oder mehrere Varianten vergleichen lassen. Die systematische Kartenfarblehre folgt in Unit 14. -->
-
-## Histogramm untersuchen
-
-Der ausführliche Histogrammvergleich ist freiwillige Vertiefung. In der Kernübung gehen wir nach der Darstellung zum Hinzufügen und Abtasten der GBIF-Punkte über.
-
-Öffnen Sie in den Rastereigenschaften den Bereich **Histogramm**. Falls nötig, lassen Sie das Histogramm berechnen.
-
-Beantworten Sie:
-
-1. In welchem Höhenbereich liegen besonders viele Zellen?
-2. Gibt es nur wenige sehr niedrige oder sehr hohe Werte?
-3. Könnten extreme Werte oder ein falsch behandelter NoData-Code die Darstellung beeinflussen?
-
-Das Histogramm beschreibt die Verteilung der Zellwerte. Es sagt noch nicht, wo diese Werte im Raum liegen.
+Wählen Sie unter **Eigenschaften → Symbolisierung** eine **Einkanal-Pseudofarbe** für Band 1. Laden Sie Minimum und Maximum aus dem Raster und wählen Sie einen kontinuierlichen Verlauf von hell nach dunkel. Klicken Sie auf **Anwenden**. Wenn −9999 als Minimum erscheint, prüfen Sie zuerst den NoData-Eintrag.
 
 ## GBIF-Punkte hinzufügen
 
-Laden Sie den geprüften GBIF-Punktlayer aus Unit 11 und legen Sie ihn über das Höhenraster.
+Öffnen Sie `data_output/unit11_results.gpkg` und laden Sie `gbif_checked`. Verwenden Sie bei Bedarf `ersatz/unit11_results.gpkg`. Schieben Sie den Punktlayer über das Raster. Kontrollieren Sie die 56 Zeilen und heben Sie frühere Auswahlen auf.
 
-Kontrollieren Sie:
+## Zellwerte abfragen
 
-1. Liegen die Punkte im Gebiet des Rasters?
-2. Besitzen Punktlayer und Raster ein bekanntes CRS?
-3. Ist die räumliche Überlagerung plausibel?
-4. Sind Punkte vorhanden, die außerhalb der gültigen Rasterwerte liegen?
-
-Gestalten Sie die Punkte so, dass sie sich deutlich vom Raster abheben.
+Suchen Sie in der Punktetabelle mit **Objekte nach Ausdruck wählen** die Meldung `"gbifID" = '5012616638'`. Zoomen Sie auf die Auswahl und so weit hinein, dass Sie die Zelle am Mittelpunkt des Symbols erkennen. Aktivieren Sie das DGM. Wählen Sie **Objekte abfragen** für den aktuellen Layer und klicken Sie in diese Zelle. Wiederholen Sie das für `5012778768`. Bei NoData kann die Abfrage ohne Zahlenwert bleiben. Die zweite Meldung liegt fast auf einer Zellgrenze. Zoomen Sie im Zweifel stärker hinein. Für die spätere Kontrolle zählt die gespeicherte Punktkoordinate. Heben Sie danach die Punktauswahl auf.
 
 ## Rasterwerte an Punkten abtasten
 
 ![Ein Beobachtungspunkt liegt in einer Rasterzelle mit dem sichtbaren Wert 228 und erhält diesen Wert beim Abtasten als Attribut hoehe_m.]({{ '/assets/images/unit13/raster-workflow.svg' | relative_url }})
 
-Mit dem Werkzeug **Rasterwerte abtasten** beziehungsweise **Sample raster values** übertragen wir den Höhenwert der jeweils getroffenen Rasterzelle in die Attributtabelle eines neuen Punktlayers.
+*Die 228 m in der Skizze sind ein Beispiel. Die Kontrollwerte des Kurspakets finden Sie unten.*
 
-1. Öffnen Sie die **Verarbeitungswerkzeuge**.
-2. Suchen Sie nach **Rasterwerte abtasten**.
-3. Wählen Sie den geprüften GBIF-Punktlayer als Eingabelayer.
-4. Wählen Sie das DGM als Rasterlayer.
-5. Verwenden Sie als Spaltenpräfix beispielsweise **`hoehe_`**.
-6. Speichern Sie das Ergebnis im GeoPackage:
-
-   ```text
-   data_output/unit13_results.gpkg
-   ```
-
-7. Verwenden Sie den Layernamen:
-
-   ```text
-   gbif_mit_hoehe
-   ```
-
-8. Führen Sie das Werkzeug aus und öffnen Sie die Attributtabelle des Ergebnislayers.
-
-Bei einem einbändigen Raster wird ein neues Feld für Band 1 angelegt. Mit QGIS 3.44.15 und dem Präfix `hoehe_` heißt es **`hoehe_1`**. Prüfen Sie den tatsächlichen Feldnamen. Das verbindliche Feld für die Übergabe an Unit 14 heißt **`hoehe_m`**. Benennen Sie `hoehe_1` in `hoehe_m` um und behalten Sie den Typ Dezimalzahl bei. Dafür können Sie das Werkzeug **Felder überarbeiten** verwenden: Ändern Sie nur diesen Feldnamen und erhalten Sie die übrigen Felder. Falls Sie stattdessen ein neues Feld berechnen, entfernen Sie anschließend das überflüssige Zwischenfeld `hoehe_1`. Dokumentieren Sie den Schritt, damit eigenes Ergebnis und Ersatzlayer dasselbe Schema besitzen.
-
-Für den bereitgestellten Snapshot erwarten wir 35 gültige Höhenwerte und 21 `NULL`-Werte. Alle 56 Punkte bleiben im Ergebnis dieser Unit erhalten. Fehlende Werte werden nicht durch null ersetzt.
-
-> Der Punkt wird durch das Werkzeug nicht verschoben. Er erhält lediglich den Wert der Rasterzelle an seiner Position als zusätzliches Attribut.
+1. Öffnen Sie **Verarbeitung → Werkzeugkiste → Rasterwerte abtasten**. Eingabe ist `gbif_checked` mit allen 56 Zeilen, Raster ist `dgm_marburg_10m.tif`. Lassen Sie die Beschränkung auf ausgewählte Objekte aus.
+2. Setzen Sie das **Ausgabespaltenpräfix** auf `hoehe_`. Erzeugen Sie einen **temporären Layer**. Das Feld `hoehe_1` enthält den Wert von Band 1.
+3. Öffnen Sie **Feld umbenennen** in der Werkzeugkiste. Wählen Sie das soeben erzeugte Ergebnis als Eingabe, `hoehe_1` als umzubenennendes Feld und `hoehe_m` als neuen Feldnamen. Lassen Sie den Typ Dezimalzahl bestehen. Führen Sie das Werkzeug ebenfalls temporär aus.
+4. Rechtsklick auf den **umbenannten Ergebnislayer** → **Exportieren → Objekte speichern als …**. Wählen Sie alle 56 Objekte, Format **GeoPackage**, Datei `data_output/unit13_results.gpkg`, Layer `gbif_mit_hoehe`, CRS `EPSG:25832`. Behalten Sie alle Felder bei.
 
 ## Ergebnis kontrollieren
 
-In der Sitzung prüfen wir einen Punkt mit gültiger Höhe und einen Punkt ohne Höhenwert gemeinsam. Die Kontrolle weiterer Punkte ist freiwillige Vertiefung:
+Entfernen Sie die temporären Layer und die automatisch geladene Exportkopie aus dem Projekt. Laden Sie im Browser **aus der Datei in data_output** den Layer `gbif_mit_hoehe` erneut. Prüfen Sie die Quelle und das Dezimalfeld `hoehe_m`. Speichern Sie das Projekt.
 
-Für den Ersatzlayer sind beispielsweise diese beiden Fälle belegt:
+Prüfen Sie in der Attributtabelle mit **Objekte nach Ausdruck wählen** nacheinander `"hoehe_m" IS NOT NULL` und `"hoehe_m" IS NULL`. Ersetzen Sie jeweils die Auswahl. Vergleichen Sie die Summe mit der Zeilenzahl und beide Beispielpunkte mit Ihrer Rasterabfrage. Heben Sie die Auswahl auf.
 
-| `gbifID` | `hoehe_m` | Kontrolle |
-|---|---:|---|
-| `5012616638` | `291,8 m` | gültiger Rasterwert |
-| `5012778768` | `NULL` | kein gültiger Rasterwert im DGM |
+<details markdown="1">
+<summary>Kontrollwerte aus dem Kursdatensatz</summary>
 
-Die Werte stammen aus dem Layer `gbif_mit_hoehe` in `ersatz/unit13_results.gpkg`. Der Ersatzlayer enthält insgesamt 35 gültige Höhenwerte und 21 `NULL`-Werte. Die Tabelle liefert Kontrollfälle, ersetzt aber nicht die Abfrage im eigenen Ergebnis.
+| gbifID | Geländehöhe | Bedeutung |
+|---|---|---|
+| `5012616638` | rund 291,8 m | Wert der getroffenen 10-m-Zelle |
+| `5012778768` | `NULL` | Zelle ohne gültigen Wert |
 
-1. Wählen Sie einen Punkt in der Karte aus.
-2. Lesen Sie seinen neuen Höhenwert in der Attributtabelle ab.
-3. Fragen Sie das Raster an derselben Position mit **Objekte abfragen** ab.
-4. Vergleichen Sie beide Werte.
+35 Zeilen mit Höhe und 21 ohne Höhe ergeben wieder 56 Meldungen. Im Raster kennzeichnet −9999 eine Lücke, in der Tabelle steht dafür `NULL`. Eine gemessene Höhe von 0 m wäre ein gültiger Wert.
 
-Notieren Sie:
-
-| Punkt-ID | abgetasteter Höhenwert | direkt abgefragter Rasterwert | stimmt überein? |
-|---|---:|---:|---|
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | ja / nein |
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | ja / nein |
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | ja / nein |
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | ja / nein |
-| `[eintragen]` | `[eintragen]` | `[eintragen]` | ja / nein |
-
-Suchen Sie außerdem nach fehlenden Höhenwerten. Ein fehlender Wert kann beispielsweise entstehen, wenn ein Punkt außerhalb des Rasters oder auf einer NoData-Zelle liegt.
+</details>
 
 ## Ergebnisse beschreiben
 
-Ermitteln Sie für die gültigen abgetasteten Höhenwerte:
-
-- kleinsten Wert,
-- größten Wert,
-- einen typischen mittleren Wert, beispielsweise den Median,
-- Anzahl der Punkte ohne gültigen Höhenwert.
-
-Verwenden Sie dafür die Attributtabelle, die Feldstatistik oder die im Kurs vorgegebene Methode.
-
-Formulieren Sie anschließend eine vorsichtige Aussage:
-
-> Die dokumentierten Beobachtungen im verwendeten Datenausschnitt liegen zwischen `[Minimum]` und `[Maximum]` Metern Geländehöhe. Diese Aussage bezieht sich auf die vorliegenden Beobachtungspunkte und den verwendeten DGM-Datensatz.
+Tragen Sie Werkzeug, Umbenennung, Anzahlen, beide Kennungen und die Vergleichswerte in `documentation/unit13.txt` ein. Speichern Sie mit **Strg+S**. Die Höhenkarte in Unit 14 verwendet die 35 Meldungen mit Zahlenwert. Hier bleiben alle 56 erhalten.
 
 ## Unsicherheiten beachten
 
-Der abgetastete Höhenwert ist nicht automatisch die exakt gemessene Höhe des beobachteten Organismus. Zu berücksichtigen sind unter anderem:
-
-* Zellgröße und Genauigkeit des DGM,
-* Entstehungsmethode und Datenstand des Höhenmodells,
-* Koordinatenunsicherheit der GBIF-Beobachtung,
-* mögliche Rundung der Koordinaten,
-* Lage eines Punktes nahe einer starken Geländekante,
-* NoData-Bereiche und
-* Unterschied zwischen Gelände- und Oberflächenhöhe.
-
-Eine Beobachtung mit einer Koordinatenunsicherheit von mehreren Kilometern kann nicht sinnvoll einer einzelnen sehr kleinen DGM-Zelle als exakt bekanntem Ort zugeordnet werden.
+Die Meldungen haben 25 m Unsicherheitsradius. Mehrere 10-m-Zellen kommen damit als tatsächlicher Fundort infrage. Am Hang können sich die Höhen deutlich unterscheiden. Die Nachkommastellen des Zellmittels belegen keine entsprechend genaue Messung am Tier.
 
 ## Häufige Probleme
 
-| Problem | Mögliche Ursache | Kontrolle oder Lösung |
-|---|---|---|
-| Raster erscheint schwarz oder einfarbig | ungeeignete Min-/Max-Werte oder Darstellung | Statistik laden und Symbolisierung prüfen |
-| Raster und Punkte liegen nicht übereinander | falsches oder fehlendes CRS | CRS und Ausdehnung beider Layer prüfen |
-| Werte wirken unplausibel | Einheit, Höhenbezug oder Datensatz falsch verstanden | Metadaten kontrollieren |
-| extreme Werte verzerren Farbskala | NoData-Code oder Ausreißer einbezogen | NoData und Histogramm prüfen |
-| neues Höhenfeld fehlt | falscher Ergebnislayer geöffnet | Ausgabe des Werkzeugs und Attributtabelle kontrollieren |
-| einige Punkte besitzen keinen Höhenwert | außerhalb des Rasters oder auf NoData | Positionen der betroffenen Punkte prüfen |
-| Punktzahl hat sich verändert | falscher Eingabelayer oder nachträglicher Filter | Eingabe und Verarbeitungshistorie prüfen |
+| Befund | Abhilfe |
+|---|---|
+| Nur vier oder eine Zeile | Prüfen Sie Quelle und Auswahl. Verwenden Sie alle 56 Meldungen aus Unit 11. |
+| Nur `hoehe_1` vorhanden | Benennen Sie das Feld um und exportieren Sie den umbenannten Layer. Prüfen Sie die Datei erneut. |
+| Die Stichprobe weicht ab | Prüfen Sie das aktive Band und die Zelle am Mittelpunkt des Symbols. |
+| Kein nutzbarer Export | Laden Sie `gbif_mit_hoehe` aus `ersatz/unit13_results.gpkg` und notieren Sie den Grund. |
 
-## Kurzübung
+## Histogramm untersuchen
 
-Beantworten Sie mit den bereitgestellten Daten:
+**Freiwillig.** Öffnen Sie in den Rastereigenschaften das Histogramm von Band 1. Es beschreibt die gültigen Zellen des gesamten Rasters. Die Verteilung der 35 Höhen an den Nachweisorten beantwortet eine andere Frage.
 
-1. Welche Zellgröße besitzt das DGM?
-2. Welchen Wertebereich deckt es ab?
-3. Wie viele GBIF-Punkte erhalten einen gültigen Höhenwert?
-4. Welcher Punkt besitzt den niedrigsten, welcher den höchsten Wert?
-5. Welche Unsicherheit ist für Ihre Interpretation besonders wichtig?
-
-Speichern Sie das Projekt und den Ergebnislayer `gbif_mit_hoehe`.
+<a id="kurzübung"></a>
 
 ## Zusammenfassung
 
@@ -313,17 +121,3 @@ Speichern Sie das Projekt und den Ergebnislayer `gbif_mit_hoehe`.
 * [QGIS-Dokumentation: Rasterwerte abtasten](https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html#sample-raster-values)
 * [Hessen Geodatenmanagement: Digitale Geländemodelle](https://hvbg.hessen.de/landesvermessung/geotopographie/3d-daten/digitale-gelaendemodelle)
 * [Hessen Geodatenmanagement: Open Data](https://hvbg.hessen.de/geoinformation/open-data)
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-TODO Lehrende vor Durchführung:
-- DGM-Ausschnitt und GBIF-Ersatzlayer festlegen und gemeinsam testen.
-- Projekt-CRS, DGM-CRS, Zellgröße, Einheit und Höhenbezug ergänzen.
-- Dateinamen und Download-/Quellenlink eintragen.
-- tatsächlichen deutschen Namen des Abtastwerkzeugs in der eingesetzten QGIS-Version prüfen.
-- Feldnamen des Ergebnislayers und erwartete Punktzahlen kontrollieren.
-- Beispielwerte für Minimum, Maximum, Median und fehlende Werte ermitteln.
-- Screenshots für Rasterinformation, Zellabfrage, Symbolisierung, Histogramm und Abtastwerkzeug ergänzen.
-- Prüfen, ob Feldstatistik oder ein zuvor eingeführter Tabellenworkflow für die Ergebniszusammenfassung verwendet werden soll.
--->

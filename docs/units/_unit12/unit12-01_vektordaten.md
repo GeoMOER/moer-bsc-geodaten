@@ -8,8 +8,6 @@ header:
   caption: "KI-generierte Illustration, bearbeitet für diesen Kurs"
 ---
 
-<!-- Introtext: Das in Unit 11 behandelte Punktmodell um Linien und Polygone erweitern. -->
-
 ## Das vollständige grundlegende Vektormodell
 
 Das Vektormodell beschreibt räumliche Objekte mithilfe von Koordinaten. In Unit 11 haben wir Punkte als einzelne Positionen untersucht. Nun ergänzen wir die beiden weiteren grundlegenden Geometrietypen:
@@ -36,8 +34,6 @@ Typische Linienfeatures sind:
 * Leitungen,
 * Wander- oder Bewegungsrouten und
 * Grenzen, wenn nur ihr Verlauf betrachtet wird.
-
-<!-- Optional: Eine vereinfachte und eine detaillierte Linie mit sichtbaren Stützpunkten gegenüberstellen. -->
 
 ## Was kann eine Linie beschreiben?
 
@@ -66,8 +62,6 @@ Typische Polygonfeatures sind:
 * Untersuchungsgebiete.
 
 Ein Polygon kann zusätzlich **Löcher** besitzen. Ein Schutzgebiet könnte beispielsweise eine nicht geschützte Fläche vollständig umschließen. Diese Innenfläche gehört dann geometrisch nicht zum Polygon.
-
-<!-- Optional: Polygon mit äußerem Ring und Loch darstellen. -->
 
 ## Multipart-Geometrien
 
@@ -253,47 +247,14 @@ Fehlt eine dieser Dateien oder wird nur `.shp` weitergegeben, kann der Datensatz
 
 > **Praxisregel:** Verwenden Sie für neue Arbeitsergebnisse nach Möglichkeit ein GeoPackage. Behandeln Sie alle Bestandteile eines erhaltenen Shapefiles als eine gemeinsame Dateneinheit.
 
-## Kurze Übung
+<a id="kurze-übung"></a>
+<a id="1-geometrietyp-auswählen"></a>
+<a id="2-räumliche-beziehung-benennen"></a>
+<a id="3-modellgrenzen-erklären"></a>
 
-### 1. Geometrietyp auswählen
+## Am Marburger Beispiel
 
-Wählen Sie für jede Fragestellung einen geeigneten Geometrietyp:
-
-1. Wo mündet ein Nebenfluss in die Lahn?
-2. Wie verläuft ein Gewässer?
-3. Welche Fläche besitzt ein Naturschutzgebiet?
-4. Welche Wanderroute verbindet zwei Orte?
-5. In welchem Landkreis liegt eine Beobachtung?
-
-### 2. Räumliche Beziehung benennen
-
-Formulieren Sie die passende Beziehung:
-
-1. Ein GBIF-Punkt befindet sich vollständig in einem Schutzgebiet.
-2. Ein Gewässer tritt in ein Schutzgebiet ein und verlässt es wieder.
-3. Zwei Gemeindegebiete besitzen eine gemeinsame Grenze.
-
-### 3. Modellgrenzen erklären
-
-Warum kann eine als Linie gespeicherte Straße nicht direkt zur Berechnung ihrer versiegelten Fläche verwendet werden? Welche zusätzliche Information oder Geometrie wäre nötig?
-
-<!-- Lösungshinweise für Lehrende:
-Übung 1:
-1. Punkt.
-2. Linie.
-3. Polygon.
-4. Linie.
-5. Beobachtung als Punkt und Landkreis als Polygon; Antwort über räumliche Beziehung.
-
-Übung 2:
-1. Punkt innerhalb Polygon beziehungsweise Polygon enthält Punkt.
-2. Linie schneidet Polygon.
-3. Polygone berühren sich.
-
-Übung 3:
-- Linie besitzt keine dargestellte Breite oder Fläche.
-- benötigt wird beispielsweise ein Straßenpolygon oder eine fachlich begründete Breite zur Ableitung einer Fläche.
--->
+Ein Beobachtungsort lässt sich als Punkt darstellen, der Verlauf der Lahn als Linie. Für die Frage, wie viel Fläche die Lahn einnimmt, brauchen Sie die Ufer als Begrenzung einer Fläche. Dieselbe Landschaft kann je nach Frage verschiedene Geometrien erfordern.
 
 ## Zusammenfassung
 
@@ -306,23 +267,3 @@ Warum kann eine als Linie gespeicherte Straße nicht direkt zur Berechnung ihrer
 * Räumliche Auswahl markiert Features; Überlagerungsoperationen können neue Geometrien erzeugen.
 * Längen und Flächen müssen in einem geeigneten CRS und mit angemessener Genauigkeit berechnet werden.
 * GeoPackage ist für neue Arbeitsergebnisse meist geeigneter als das ältere Shapefile.
-
-<!-- Notizen: Ab hier folgen Vermerke, welche als Gedankenstütze oder Erinnerung dienen, aber noch nicht in der vorhandenen Form veröffentlicht werden sollen. -->
-
-<!--
-Mögliche Abbildungen:
-- Linie mit Stützpunkten und Segmenten
-- Polygon mit äußerem Ring und Loch
-- Singlepart versus Multipart
-- dieselbe Straße als Linie und Polygon
-- räumliche Beziehungen Punkt/Linie/Polygon
-
-Didaktisch wichtig:
-- Strichbreite und reale Objektbreite unterscheiden.
-- Polygonkante nicht automatisch als exakt interpretieren.
-- „innerhalb“ und „enthält“ als gerichtete Formulierungen üben.
-- Auswahl nicht mit geometrischem Zuschneiden verwechseln.
-
-Anschluss an unit12-02_geoportale.md:
-- Wie finden wir geeignete Linien- und Polygondaten, und welche Metadaten müssen vor dem Einsatz geprüft werden?
--->
